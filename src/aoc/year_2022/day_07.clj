@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2022 Day 7 problem.",
     :url        "http://www.adventofcode.com/2022/day/7",
     :difficulty :s,
+    :theme      :computers,
     :year       2022,
     :day        7,
     :stars      2,

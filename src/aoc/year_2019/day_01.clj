@@ -4,6 +4,7 @@
       :year       2019,
       :day        1,
       :difficulty :xs,
+      :theme      :travel,
       :stars      2,
       :tags       [:formula :recursion]}
     aoc.year-2019.day-01

@@ -3,6 +3,7 @@
    :doc        "Module for solving Advent of Code {{year}} Day {{day}} problem."
    :url        "https://adventofcode.com/{{year}}/day/{{day}}"
    :difficulty :todo
+   :theme      :{{theme}}
    :year       {{year}}
    :day        {{day}}
    :stars      0

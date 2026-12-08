@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2017 Day 25 problem.",
     :url        "http://www.adventofcode.com/2017/day/25",
     :difficulty :todo,
+    :theme      :computers,
     :year       2017,
     :day        25,
     :stars      2,

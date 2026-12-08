@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2023 Day 9 problem.",
     :url        "http://www.adventofcode.com/2023/day/9",
     :difficulty :xs,
+    :theme      :nature,
     :year       2023,
     :day        9,
     :stars      2,

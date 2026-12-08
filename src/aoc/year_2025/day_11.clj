@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2025 Day 11 problem.",
     :url        "http://www.adventofcode.com/2025/day/11",
     :difficulty :m,
+    :theme      :logistics,
     :year       2025,
     :day        11,
     :stars      2,

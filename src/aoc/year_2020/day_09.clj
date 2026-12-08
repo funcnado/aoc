@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2020 Day 9 problem.",
     :url        "http://www.adventofcode.com/2020/day/9",
     :difficulty :m,
+    :theme      :security,
     :year       2020,
     :day        9,
     :stars      2,

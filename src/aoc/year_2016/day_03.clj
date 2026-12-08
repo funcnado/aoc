@@ -2,6 +2,7 @@
       :doc        "Module for solving Advent of Code 2016 Day 3 problem.",
       :url        "http://www.adventofcode.com/2016/day/3",
       :difficulty :xs,
+      :theme      :logistics,
       :year       2016,
       :day        3,
       :stars      2,

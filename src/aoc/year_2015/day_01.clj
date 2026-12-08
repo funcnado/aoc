@@ -4,6 +4,7 @@
       :year       2015,
       :day        1,
       :difficulty :xs,
+      :theme      :north-pole,
       :stars      2,
       :tags       [:reduction]}
     aoc.year-2015.day-01

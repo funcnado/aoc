@@ -2,6 +2,7 @@
       :doc        "Module for solving Advent of Code 2018 Day 2 problem.",
       :url        "http://www.adventofcode.com/2018/day/2",
       :difficulty :s,
+      :theme      :logistics,
       :year       2018,
       :day        2,
       :stars      2,

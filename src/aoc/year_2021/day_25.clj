@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2021 Day 25 problem.",
     :url        "http://www.adventofcode.com/2021/day/25",
     :difficulty :m,
+    :theme      :submarine,
     :year       2021,
     :day        25,
     :stars      2,

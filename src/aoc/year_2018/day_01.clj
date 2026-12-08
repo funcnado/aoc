@@ -4,6 +4,7 @@
       :year       2018,
       :day        1,
       :difficulty :xs,
+      :theme      :north-pole,
       :stars      2,
       :tags       [:infinite-sequence :set]}
     aoc.year-2018.day-01

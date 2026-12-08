@@ -4,6 +4,7 @@
       :year       2015,
       :day        2,
       :difficulty :xs,
+      :theme      :logistics,
       :stars      2,
       :tags       [:geometry]}
     aoc.year-2015.day-02

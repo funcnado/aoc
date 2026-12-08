@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2015 Day 11 problem.",
     :url        "http://www.adventofcode.com/2015/day/11",
     :difficulty :s,
+    :theme      :security,
     :year       2015,
     :day        11,
     :stars      2,

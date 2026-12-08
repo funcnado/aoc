@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2022 Day 2 problem.",
     :url        "http://www.adventofcode.com/2022/day/2",
     :difficulty :xs,
+    :theme      :games,
     :year       2022,
     :day        2,
     :stars      2,

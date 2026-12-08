@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2023 Day 7 problem.",
     :url        "http://www.adventofcode.com/2023/day/7",
     :difficulty :l,
+    :theme      :games,
     :year       2023,
     :day        7,
     :stars      2,

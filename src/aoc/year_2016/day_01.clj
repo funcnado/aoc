@@ -4,6 +4,7 @@
       :year       2016,
       :day        1,
       :difficulty :s,
+      :theme      :travel,
       :stars      2,
       :tags       [:grid :navigation]}
     aoc.year-2016.day-01

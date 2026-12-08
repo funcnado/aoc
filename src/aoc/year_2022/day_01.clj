@@ -4,6 +4,7 @@
       :year       2022,
       :day        1,
       :difficulty :xs,
+      :theme      :north-pole,
       :stars      2,
       :tags       [:parsing :sorting]}
     aoc.year-2022.day-01

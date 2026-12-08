@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2018 Day 5 problem.",
     :url        "http://www.adventofcode.com/2018/day/5",
     :difficulty :xs,
+    :theme      :nature,
     :year       2018,
     :day        5,
     :stars      2,

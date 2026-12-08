@@ -1,6 +1,6 @@
 # Solutions by Tag (79 tags)
 
-[Home](/README.md) | [By Difficulty](/doc/difficulty.md)
+[Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md)
 
 | Tag | Solutions |
 |:---|---:|

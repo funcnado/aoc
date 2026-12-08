@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2026 Day 3 problem.",
     :url        "http://www.adventofcode.com/2026/day/3",
     :difficulty :m,
+    :theme      :nature,
     :year       2026,
     :day        3,
     :stars      2,

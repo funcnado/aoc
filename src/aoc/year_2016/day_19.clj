@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2016 Day 19 problem.",
     :url        "http://www.adventofcode.com/2016/day/19",
     :difficulty :l,
+    :theme      :games,
     :year       2016,
     :day        19,
     :stars      2,

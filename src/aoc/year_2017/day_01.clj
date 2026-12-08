@@ -4,6 +4,7 @@
       :year       2017,
       :day        1,
       :difficulty :xs,
+      :theme      :security,
       :stars      2,
       :tags       [:math]}
     aoc.year-2017.day-01

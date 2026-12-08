@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2017 Day 6 problem.",
     :url        "http://www.adventofcode.com/2017/day/6",
     :difficulty :m,
+    :theme      :computers,
     :year       2017,
     :day        6,
     :stars      2,

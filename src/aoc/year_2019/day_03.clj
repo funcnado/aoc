@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2019 Day 3 problem.",
     :url        "http://www.adventofcode.com/2019/day/3",
     :difficulty :m,
+    :theme      :computers,
     :year       2019,
     :day        3,
     :stars      2,

@@ -25,6 +25,7 @@
   []
   (renderer/generate-yearwise-readmes)
   (renderer/generate-difficulty-doc)
+  (renderer/generate-theme-doc)
   (renderer/generate-tag-docs)
   (renderer/generate-readme)
   "Status updated for all readmes and docs")

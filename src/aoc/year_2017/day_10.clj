@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2017 Day 10 problem.",
     :url        "http://www.adventofcode.com/2017/day/10",
     :difficulty :m,
+    :theme      :security,
     :year       2017,
     :day        10,
     :stars      2,

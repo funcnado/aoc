@@ -18,6 +18,28 @@
 (def total-trophies (reduce + (map days-in-year aoc-years)))
 (def total-stars (* 2 total-trophies))
 
+(def themes
+  "Canonical registry of allowed puzzle themes (ordered for documentation).
+   Each entry is `[theme-key label description]`."
+  [[:computers      "Computers & VM"           "Intcode, assembly, registers, circuits, memory, disks, and hardware"]
+   [:security       "Security & Crypto"        "Passwords, passphrases, MD5/hashing, keypads, locks, and ciphers"]
+   [:travel         "Travel & Navigation"      "Sleigh routes, taxis, flights, passports, trails, bridges, and rockets"]
+   [:submarine      "Submarine & Ocean"        "Sonar, diving, vents, marine life, smoke basins, and piers"]
+   [:logistics      "Logistics & Factory"      "Wrapping, packing, inventory, cranes, printing, gears, and factories"]
+   [:games          "Games & Puzzles"          "Cards, bingo, chess, word searches, Josephus, and playgrounds"]
+   [:communications "Signals & Communications" "Signals, IPv7, radios, antennas, tuning, adapters, and beacons"]
+   [:nature         "Nature & Expedition"      "Snow, forests, gardens, seeds, wastelands, farmland, and alchemy"]
+   [:north-pole     "North Pole & Elves"       "Santa's house, lights, elves, cafeteria, gift shops, and time travel"]])
+
+(def valid-theme-keys
+  "Set of all registered theme keywords."
+  (set (map first themes)))
+
+(defn valid-theme?
+  "Returns true if `theme` is in the canonical `themes` registry."
+  [theme]
+  (contains? valid-theme-keys theme))
+
 (defn get-padded-day
   "Returns padded day, as represented in various codes/docs
    1 becomes 01, 10 remains 10"
@@ -75,4 +97,8 @@
  (valid-year-day? 2026 13) := false
  (valid-year-day? 2027 1) := false
  (valid-year-day? 2011 1) := false
- (valid-year-day? 2024 0) := false)
+ (valid-year-day? 2024 0) := false
+ (valid-theme? :computers) := true
+ (valid-theme? :submarine) := true
+ (valid-theme? :random-made-up-theme) := false
+ (valid-theme? nil) := false)

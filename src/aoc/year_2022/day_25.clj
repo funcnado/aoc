@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2022 Day 25 problem.",
     :url        "http://www.adventofcode.com/2022/day/25",
     :difficulty :m,
+    :theme      :travel,
     :year       2022,
     :day        25,
     :stars      2,

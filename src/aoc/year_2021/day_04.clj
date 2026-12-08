@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2021 Day 4 problem.",
     :url        "http://www.adventofcode.com/2021/day/4",
     :difficulty :l,
+    :theme      :games,
     :year       2021,
     :day        4,
     :stars      2,

@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2024 Day 4 problem.",
     :url        "http://www.adventofcode.com/2024/day/4",
     :difficulty :m,
+    :theme      :games,
     :year       2024,
     :day        4,
     :stars      2,

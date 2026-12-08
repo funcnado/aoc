@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2026 Day 1 problem.",
     :url        "http://www.adventofcode.com/2026/day/1",
     :difficulty :xs,
+    :theme      :north-pole,
     :year       2026,
     :day        1,
     :stars      2,

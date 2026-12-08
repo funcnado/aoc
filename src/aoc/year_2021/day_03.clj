@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2021 Day 3 problem.",
     :url        "http://www.adventofcode.com/2021/day/3",
     :difficulty :s,
+    :theme      :submarine,
     :year       2021,
     :day        3,
     :stars      2,

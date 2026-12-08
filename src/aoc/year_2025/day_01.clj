@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2025 Day 1 problem.",
     :url        "http://www.adventofcode.com/2025/day/1",
     :difficulty :s,
+    :theme      :security,
     :year       2025,
     :day        1,
     :stars      2,

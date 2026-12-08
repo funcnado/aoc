@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2015 Day 25 problem.",
     :url        "http://www.adventofcode.com/2015/day/25",
     :difficulty :xs,
+    :theme      :security,
     :year       2015,
     :day        25,
     :stars      2,

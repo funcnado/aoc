@@ -4,6 +4,7 @@
       :year       2023,
       :day        1,
       :difficulty :s,
+      :theme      :north-pole,
       :stars      2,
       :tags       [:regex :tricky]}
     aoc.year-2023.day-01

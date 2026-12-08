@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2020 Day 5 problem.",
     :url        "http://www.adventofcode.com/2020/day/5",
     :difficulty :xs,
+    :theme      :travel,
     :year       2020,
     :day        5,
     :stars      2,

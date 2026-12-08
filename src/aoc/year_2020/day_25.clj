@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2020 Day 25 problem.",
     :url        "http://www.adventofcode.com/2020/day/25",
     :difficulty :s,
+    :theme      :security,
     :year       2020,
     :day        25,
     :stars      2,

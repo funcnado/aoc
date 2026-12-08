@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2025 Day 4 problem.",
     :url        "http://www.adventofcode.com/2025/day/4",
     :difficulty :s,
+    :theme      :logistics,
     :year       2025,
     :day        4,
     :stars      2,

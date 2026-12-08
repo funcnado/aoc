@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2019 Day 4 problem.",
     :url        "http://www.adventofcode.com/2019/day/4",
     :difficulty :s,
+    :theme      :security,
     :year       2019,
     :day        4,
     :stars      2,

@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2025 Day 3 problem.",
     :url        "http://www.adventofcode.com/2025/day/3",
     :difficulty :m,
+    :theme      :north-pole,
     :year       2025,
     :day        3,
     :stars      2,

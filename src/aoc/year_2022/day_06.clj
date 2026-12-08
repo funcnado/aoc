@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2022 Day 6 problem.",
     :url        "http://www.adventofcode.com/2022/day/6",
     :difficulty :s,
+    :theme      :communications,
     :year       2022,
     :day        6,
     :stars      2,

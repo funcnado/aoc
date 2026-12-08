@@ -2,6 +2,7 @@
       :doc        "Module for solving Advent of Code 2024 Day 2 problem.",
       :url        "http://www.adventofcode.com/2024/day/2",
       :difficulty :s,
+      :theme      :logistics,
       :year       2024,
       :day        2,
       :stars      2,

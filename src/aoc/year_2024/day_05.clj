@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2024 Day 5 problem.",
     :url        "http://www.adventofcode.com/2024/day/5",
     :difficulty :m,
+    :theme      :logistics,
     :year       2024,
     :day        5,
     :stars      2,

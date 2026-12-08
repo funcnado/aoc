@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2025 Day 5 problem.",
     :url        "http://www.adventofcode.com/2025/day/5",
     :difficulty :xs,
+    :theme      :north-pole,
     :year       2025,
     :day        5,
     :stars      2,

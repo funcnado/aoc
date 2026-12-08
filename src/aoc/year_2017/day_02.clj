@@ -2,6 +2,7 @@
       :doc        "Module for solving Advent of Code 2017 Day 2 problem.",
       :url        "http://www.adventofcode.com/2017/day/2",
       :difficulty :xs,
+      :theme      :computers,
       :year       2017,
       :day        2,
       :stars      2,

@@ -1,6 +1,6 @@
 # Tag: `n-sum` (2)
 
-[Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md)
+[Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md)
 
 | Year | Day | Problem | Difficulty | Stars | Links | Tags |
 |:---:|:---:|:---|:---:|:---:|:---:|:---|

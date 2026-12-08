@@ -2,6 +2,7 @@
       :doc        "Module for solving Advent of Code 2017 Day 4 problem.",
       :url        "http://www.adventofcode.com/2017/day/4",
       :difficulty :xs,
+      :theme      :security,
       :year       2017,
       :day        4,
       :stars      2,

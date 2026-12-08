@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2016 Day 18 problem.",
     :url        "http://www.adventofcode.com/2016/day/18",
     :difficulty :xs,
+    :theme      :games,
     :year       2016,
     :day        18,
     :stars      2,

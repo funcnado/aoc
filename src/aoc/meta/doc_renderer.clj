@@ -6,8 +6,11 @@
               days-in-year
               get-padded-day
               max-stars-in-year
+              themes
               total-stars
-              total-trophies]]
+              total-trophies
+              valid-theme?
+              valid-theme-keys]]
             [aoc.helpers.matrix :as mat]
             [clojure.java.io :as io]
             [selmer.parser :as parser]
@@ -237,7 +240,7 @@
                    (str/join "\n" (concat [title "" header] rows)))]
     (str/join "\n\n"
               (concat ["# Solutions by Difficulty"
-                       "[Home](/README.md) | [Browse by Tag](/doc/tags/README.md)"
+                       "[Home](/README.md) | [By Theme](/doc/themes.md) | [By Tag](/doc/tags/README.md)"
                        nav]
                       sections
                       [""]))))
@@ -255,6 +258,61 @@
           (source-md-link year day)
           (render-tags tags)))
 
+(defn validate-themes!
+  "Checks every solution's `:theme` against `aoc.helpers.meta/themes` and prints
+   a `[WARN]` message for any missing or unregistered theme."
+  [solutions]
+  (let [allowed (sort valid-theme-keys)]
+    (doseq [{:keys [year day theme]} solutions]
+      (when-not (valid-theme? theme)
+        (println (format "[WARN] %d/day_%02d has %s :theme %s — allowed themes: %s"
+                         year
+                         day
+                         (if (nil? theme) "missing" "unknown")
+                         (pr-str theme)
+                         allowed))))))
+
+(defn render-theme-doc
+  "Renders `doc/themes.md` with separate tables grouped by the canonical
+   `aoc.helpers.meta/themes` registry (plus an Unclassified section if any)."
+  [solutions]
+  (let [grouped      (group-by :theme solutions)
+        present      (filter (fn [[k _ _]] (seq (get grouped k))) themes)
+        unclassified (remove #(valid-theme? (:theme %)) solutions)
+        nav          (->> (concat (map (fn [[k label _]]
+                                         (format "[%s (%d)](#%s)" label (count (get grouped k)) (name k)))
+                                       present)
+                                  (when (seq unclassified)
+                                    [(format "[Unclassified (%d)](#unclassified)" (count unclassified))]))
+                          (str/join " | "))
+        header       (str/join "\n"
+                               ["| Year | Day | Problem | Difficulty | Stars | Links | Tags |"
+                                "|:---:|:---:|:---|:---:|:---:|:---:|:---|"])
+        sections     (concat
+                      (for [[k label desc] present
+                            :let [sols (get grouped k)
+                                  rows (map render-tag-row sols)]]
+                        (str/join "\n"
+                                  (concat [(format "<a id=\"%s\"></a>\n## %s (%d)" (name k) label (count sols))
+                                           ""
+                                           (str "_" desc "_")
+                                           ""
+                                           header]
+                                          rows)))
+                      (when (seq unclassified)
+                        [(str/join "\n"
+                                   (concat [(format "<a id=\"unclassified\"></a>\n## Unclassified (%d)"
+                                                    (count unclassified))
+                                            ""
+                                            header]
+                                           (map render-tag-row unclassified)))]))]
+    (str/join "\n\n"
+              (concat ["# Solutions by Theme"
+                       "[Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Tag](/doc/tags/README.md)"
+                       nav]
+                      sections
+                      [""]))))
+
 (defn render-tag-page
   "Renders `doc/tags/<tag>.md` listing all solutions carrying `tag`."
   [tag solutions]
@@ -266,7 +324,7 @@
     (str/join "\n"
               (concat [(format "# Tag: `%s` (%d)" tag-name (count solutions))
                        ""
-                       "[Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md)"
+                       "[Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md)"
                        ""
                        header]
                       rows
@@ -286,7 +344,7 @@
     (str/join "\n"
               (concat [(format "# Solutions by Tag (%d tags)" (count by-tag))
                        ""
-                       "[Home](/README.md) | [By Difficulty](/doc/difficulty.md)"
+                       "[Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md)"
                        ""
                        header]
                       rows
@@ -308,6 +366,16 @@
   (let [out-file (io/file "doc/difficulty.md")]
     (io/make-parents out-file)
     (spit out-file (render-difficulty-doc (stats/all-solutions)))))
+
+(defn generate-theme-doc
+  "Validates themes against the canonical registry (warning on any unknown or
+   missing theme) and generates `doc/themes.md`."
+  []
+  (let [solutions (stats/all-solutions)
+        out-file  (io/file "doc/themes.md")]
+    (validate-themes! solutions)
+    (io/make-parents out-file)
+    (spit out-file (render-theme-doc solutions))))
 
 (defn generate-tag-docs
   "Generates `doc/tags/README.md` and one `doc/tags/<tag>.md` per tag, removing

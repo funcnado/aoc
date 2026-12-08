@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2016 Day 10 problem.",
     :url        "http://www.adventofcode.com/2016/day/10",
     :difficulty :s,
+    :theme      :logistics,
     :year       2016,
     :day        10,
     :stars      2,

@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2020 Day 10 problem.",
     :url        "http://www.adventofcode.com/2020/day/10",
     :difficulty :l,
+    :theme      :communications,
     :year       2020,
     :day        10,
     :stars      2,

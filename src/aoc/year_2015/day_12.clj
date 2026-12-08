@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2015 Day 12 problem.",
     :url        "http://www.adventofcode.com/2015/day/12",
     :difficulty :s,
+    :theme      :computers,
     :year       2015,
     :day        12,
     :stars      2,

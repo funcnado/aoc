@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2023 Day 3 problem.",
     :url        "http://www.adventofcode.com/2023/day/3",
     :difficulty :s,
+    :theme      :logistics,
     :year       2023,
     :day        3,
     :stars      2,

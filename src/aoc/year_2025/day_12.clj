@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2025 Day 12 problem.",
     :url        "http://www.adventofcode.com/2025/day/12",
     :difficulty :l,
+    :theme      :nature,
     :year       2025,
     :day        12,
     :stars      2,

@@ -2,6 +2,7 @@
       :doc        "Module for solving Advent of Code 2022 Day 4 problem.",
       :url        "http://www.adventofcode.com/2022/day/4",
       :difficulty :xs,
+      :theme      :nature,
       :year       2022,
       :day        4,
       :stars      2,

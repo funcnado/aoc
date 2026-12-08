@@ -2,6 +2,7 @@
       :doc        "Module for solving Advent of Code 2015 Day 3 problem.",
       :url        "http://www.adventofcode.com/2015/day/3",
       :difficulty :xs,
+      :theme      :travel,
       :year       2015,
       :day        3,
       :stars      2,

@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2015 Day 10 problem.",
     :url        "http://www.adventofcode.com/2015/day/10",
     :difficulty :s,
+    :theme      :games,
     :year       2015,
     :day        10,
     :stars      2,

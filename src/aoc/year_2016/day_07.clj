@@ -2,6 +2,7 @@
       :doc        "Module for solving Advent of Code 2016 Day 7 problem.",
       :url        "http://www.adventofcode.com/2016/day/7",
       :difficulty :s,
+      :theme      :communications,
       :year       2016,
       :day        7,
       :stars      2,

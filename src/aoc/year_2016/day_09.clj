@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2016 Day 9 problem.",
     :url        "http://www.adventofcode.com/2016/day/9",
     :difficulty :m,
+    :theme      :computers,
     :year       2016,
     :day        9,
     :stars      2,

@@ -24,7 +24,7 @@ Puzzle inputs under `resources/inputs/*.txt` are gitignored to respect Advent of
 ## Progress
 ### :star: 239/548 :dart: 309 :trophy: 120/274 :dart: 154
 
-Browse solutions: [By Difficulty](doc/difficulty.md) | [By Tag](doc/tags/README.md)
+Browse solutions: [By Difficulty](doc/difficulty.md) | [By Theme](doc/themes.md) | [By Tag](doc/tags/README.md)
 
 | Day | [2015](src/aoc/year_2015) | [2016](src/aoc/year_2016) | [2017](src/aoc/year_2017) | [2018](src/aoc/year_2018) | [2019](src/aoc/year_2019) | [2020](src/aoc/year_2020) | [2021](src/aoc/year_2021) | [2022](src/aoc/year_2022) | [2023](src/aoc/year_2023) | [2024](src/aoc/year_2024) | [2025](src/aoc/year_2025) | [2026](src/aoc/year_2026) |
 |:---:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|

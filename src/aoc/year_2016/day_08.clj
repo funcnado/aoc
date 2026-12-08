@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2016 Day 8 problem.",
     :url        "http://www.adventofcode.com/2016/day/8",
     :difficulty :s,
+    :theme      :security,
     :year       2016,
     :day        8,
     :stars      2,

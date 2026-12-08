@@ -2,6 +2,7 @@
       :doc        "Module for solving Advent of Code 2016 Day 5 problem.",
       :url        "http://www.adventofcode.com/2016/day/5",
       :difficulty :m,
+      :theme      :security,
       :year       2016,
       :day        5,
       :stars      2,

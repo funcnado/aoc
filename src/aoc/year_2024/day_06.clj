@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2024 Day 6 problem.",
     :url        "http://www.adventofcode.com/2024/day/6",
     :difficulty :m,
+    :theme      :north-pole,
     :year       2024,
     :day        6,
     :stars      2,

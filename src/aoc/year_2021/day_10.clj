@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2021 Day 10 problem.",
     :url        "http://www.adventofcode.com/2021/day/10",
     :difficulty :xs,
+    :theme      :computers,
     :year       2021,
     :day        10,
     :stars      2,

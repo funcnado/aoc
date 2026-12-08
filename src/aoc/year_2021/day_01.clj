@@ -4,6 +4,7 @@
       :year       2021,
       :day        1,
       :difficulty :xs,
+      :theme      :submarine,
       :stars      2,
       :tags       [:sequence]}
     aoc.year-2021.day-01

@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2015 Day 9 problem.",
     :url        "http://www.adventofcode.com/2015/day/9",
     :difficulty :s,
+    :theme      :travel,
     :year       2015,
     :day        9,
     :stars      2,

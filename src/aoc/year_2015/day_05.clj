@@ -2,6 +2,7 @@
       :doc        "Module for solving Advent of Code 2015 Day 5 problem.",
       :url        "http://www.adventofcode.com/2015/day/5",
       :difficulty :s,
+      :theme      :north-pole,
       :year       2015,
       :day        5,
       :stars      2,

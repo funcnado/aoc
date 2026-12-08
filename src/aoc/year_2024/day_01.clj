@@ -4,6 +4,7 @@
       :year       2024,
       :day        1,
       :difficulty :xs,
+      :theme      :north-pole,
       :stars      2,
       :tags       [:sequence]}
     aoc.year-2024.day-01

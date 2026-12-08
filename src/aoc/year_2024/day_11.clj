@@ -3,6 +3,7 @@
     :doc        "Module for solving Advent of Code 2024 Day 11 problem.",
     :url        "http://www.adventofcode.com/2024/day/11",
     :difficulty :m,
+    :theme      :nature,
     :year       2024,
     :day        11,
     :stars      2,
