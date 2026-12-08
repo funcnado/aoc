@@ -1,0 +1,54 @@
+(ns ^{:title      "Rucksack Reorganization",
+      :doc        "Module for solving Advent of Code 2022 Day 3 problem.",
+      :url        "http://www.adventofcode.com/2022/day/3",
+      :difficulty :xs,
+      :year       2022,
+      :day        3,
+      :stars      2,
+      :tags       [:partition :set]}
+    aoc.year-2022.day-03
+  (:require [aoc.helpers.io :as io]
+            [clojure.set :as set]
+            [clojure.string :as str]
+            [hyperfiddle.rcf :as rcf]))
+
+(set! *warn-on-reflection* true)
+
+(defn compartmentalize [rucksack] (split-at (quot (count rucksack) 2) rucksack))
+
+(defn common-item [[a b]] (set/intersection (set a) (set b)))
+
+(defn get-priority
+  [item]
+  (if (Character/isLowerCase (char item))
+    (inc (mod (int item) (int \a)))
+    (+ 27 (mod (int item) (int \A)))))
+
+(def parse str/split-lines)
+
+(defn part-1
+  [input]
+  (->> input
+       (map (comp get-priority first common-item compartmentalize))
+       (reduce +)))
+
+(defn part-2
+  [input]
+  (->> input
+       (partition 3)
+       (map (comp get-priority first #(reduce set/intersection %) #(map set %)))
+       (reduce +)))
+
+(def solve (io/generic-solver part-1 part-2 parse))
+
+(comment
+  "<Explore>"
+  (def input-data (io/read-input-data 2022 3))
+  (def input (parse input-data))
+  (time (solve input-data))
+  "</Explore>")
+
+(rcf/tests
+ (or (not (io/input-exists? 2022 3))
+     (= (solve (io/read-input-data 2022 3))
+        [8233 2821])) := true)

@@ -15,6 +15,8 @@
                          "src"]}},
  :deps
  {org.clojure/clojure      {:mvn/version "1.12.2"},
+  io.github.funcnado/jaal  {:git/url "https://github.com/funcnado/jaal.git"
+                            :git/sha "eae2cd6b7750d26d3b0445cd3bcb9d5e9cab2f4e"},
   org.clojure/core.async   {:mvn/version "1.6.681"},
   org.clojure/math.combinatorics {:mvn/version "0.3.0"},
   generateme/fastmath      {:mvn/version "2.4.0",
