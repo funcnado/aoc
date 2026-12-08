@@ -1,0 +1,8 @@
+# Tag: `formula` (2)
+
+[Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md)
+
+| Year | Day | Problem | Difficulty | Stars | Links | Tags |
+|:---:|:---:|:---|:---:|:---:|:---:|:---|
+| [2019](/src/aoc/year_2019/) | 01 | [The Tyranny of the Rocket Equation](http://www.adventofcode.com/2019/day/1) | :snowflake: | :star2: :star2: | [day_01.clj](/src/aoc/year_2019/day_01.clj) | [formula](/doc/tags/formula.md), [recursion](/doc/tags/recursion.md) |
+| [2021](/src/aoc/year_2021/) | 07 | [The Treachery of Whales](http://www.adventofcode.com/2021/day/7) | :snowflake: | :star2: :star2: | [day_07.clj](/src/aoc/year_2021/day_07.clj) | [formula](/doc/tags/formula.md), [statistics](/doc/tags/statistics.md) |

@@ -24,4 +24,6 @@ Puzzle inputs under `resources/inputs/*.txt` are gitignored to respect Advent of
 ## Progress
 ### :star: {{stars}}/{{total-stars}} :dart: {{target-stars}} :trophy: {{completed}}/{{total-trophies}} :dart: {{target-trophies}}
 
+Browse solutions: [By Difficulty](doc/difficulty.md) | [By Tag](doc/tags/README.md)
+
 {{ table|safe }}

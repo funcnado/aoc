@@ -23,3 +23,12 @@
     {:completed (count (filter #(pos? (:stars % 0)) metadata)),
      :stars     (reduce + 0 (map #(:stars % 0) metadata)),
      :solutions metadata}))
+
+(defn all-solutions
+  "Returns metadata maps for all solved challenges across all years, sorted by
+   `[year day]`."
+  []
+  (->> meta/aoc-years
+       (mapcat (comp :solutions summarize))
+       (sort-by (juxt :year :day))
+       vec))

@@ -6,7 +6,7 @@
 
 | Day | Difficulty | Stars | Links | Tags |
 |:---: | :---: | :---: | :---: | :----: |
-[Dusty Shed](http://www.adventofcode.com/2026/day/1)|:snowflake:|:star2: :star2:|[day_01.clj](/src/aoc/year_2026/day_01.clj)|frequency
-[Fulminating Farmland](http://www.adventofcode.com/2026/day/2)|:snowflake: :snowflake:|:star2: :star2:|[day_02.clj](/src/aoc/year_2026/day_02.clj)|distance,modular-algebra
-[Foggy Forest](http://www.adventofcode.com/2026/day/3)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_03.clj](/src/aoc/year_2026/day_03.clj)|grid
-[Perilous Pier](http://www.adventofcode.com/2026/day/4)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_04.clj](/src/aoc/year_2026/day_04.clj)|string,validation
+[Dusty Shed](http://www.adventofcode.com/2026/day/1)|:snowflake:|:star2: :star2:|[day_01.clj](/src/aoc/year_2026/day_01.clj)|[frequency](/doc/tags/frequency.md)
+[Fulminating Farmland](http://www.adventofcode.com/2026/day/2)|:snowflake: :snowflake:|:star2: :star2:|[day_02.clj](/src/aoc/year_2026/day_02.clj)|[distance](/doc/tags/distance.md), [modular-algebra](/doc/tags/modular-algebra.md)
+[Foggy Forest](http://www.adventofcode.com/2026/day/3)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_03.clj](/src/aoc/year_2026/day_03.clj)|[grid](/doc/tags/grid.md)
+[Perilous Pier](http://www.adventofcode.com/2026/day/4)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_04.clj](/src/aoc/year_2026/day_04.clj)|[string](/doc/tags/string.md), [validation](/doc/tags/validation.md)

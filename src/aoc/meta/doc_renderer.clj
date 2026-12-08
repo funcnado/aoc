@@ -71,18 +71,27 @@
          (mapv render-single-year)
          (str/join " | "))))
 
+(defn render-tags
+  "Renders a collection of keyword tags as comma-separated Markdown links to
+   `/doc/tags/<tag>.md`."
+  [tags]
+  (->> tags
+       (map name)
+       sort
+       (map #(render-md-link % (format "/doc/tags/%s.md" %)))
+       (str/join ", ")))
+
 ;; ----------------------------------------------------- RECORDS
 (defrecord YearwiseRow [title year day url tags stars difficulty]
   IRender
     (render [{:keys [year day title url tags stars difficulty]}]
-      (letfn [(render-tags [tags] (str/join "," (mapv name tags)))]
-        (format "[%s](%s)|%s|%s|%s|%s"
-                title
-                url
-                (render-difficulty difficulty)
-                (render-star stars)
-                (source-md-link year day)
-                (render-tags tags)))))
+      (format "[%s](%s)|%s|%s|%s|%s"
+              title
+              url
+              (render-difficulty difficulty)
+              (render-star stars)
+              (source-md-link year day)
+              (render-tags tags))))
 
 (defrecord YearwiseTable [completed stars solutions]
   IRender
@@ -184,8 +193,107 @@
            render
            (spit "README.md"))))
 
+;; ----------------------------------------------------- Difficulty & Tag Docs
+
+(def ^:private difficulty-sections
+  [[:xs   "XS"   "xs"]
+   [:s    "S"    "s"]
+   [:m    "M"    "m"]
+   [:l    "L"    "l"]
+   [:xl   "XL"   "xl"]
+   [:todo "TODO" "todo"]])
+
+(defn- render-difficulty-row
+  [{:keys [year day title url stars tags]}]
+  (format "| [%d](/src/aoc/year_%d/) | %02d | [%s](%s) | %s | %s | %s |"
+          year
+          year
+          day
+          title
+          url
+          (render-star stars)
+          (source-md-link year day)
+          (render-tags tags)))
+
+(defn render-difficulty-doc
+  "Renders `doc/difficulty.md` with separate tables grouped by difficulty."
+  [solutions]
+  (let [grouped  (group-by :difficulty solutions)
+        present  (filter (fn [[k _ _]] (seq (get grouped k))) difficulty-sections)
+        nav      (->> present
+                      (map (fn [[k label anchor]]
+                             (format "[%s (%d)](#%s)" label (count (get grouped k)) anchor)))
+                      (str/join " | "))
+        header   (str/join "\n"
+                           ["| Year | Day | Problem | Stars | Links | Tags |"
+                            "|:---:|:---:|:---|:---:|:---:|:---|"])
+        sections (for [[k label anchor] present
+                       :let [sols  (get grouped k)
+                             icons (render-difficulty k)
+                             title (if (str/blank? icons)
+                                     (format "<a id=\"%s\"></a>\n## %s (%d)" anchor label (count sols))
+                                     (format "<a id=\"%s\"></a>\n## %s %s (%d)" anchor label icons (count sols)))
+                             rows  (map render-difficulty-row sols)]]
+                   (str/join "\n" (concat [title "" header] rows)))]
+    (str/join "\n\n"
+              (concat ["# Solutions by Difficulty"
+                       "[Home](/README.md) | [Browse by Tag](/doc/tags/README.md)"
+                       nav]
+                      sections
+                      [""]))))
+
+(defn- render-tag-row
+  [{:keys [year day title url difficulty stars tags]}]
+  (format "| [%d](/src/aoc/year_%d/) | %02d | [%s](%s) | %s | %s | %s | %s |"
+          year
+          year
+          day
+          title
+          url
+          (render-difficulty difficulty)
+          (render-star stars)
+          (source-md-link year day)
+          (render-tags tags)))
+
+(defn render-tag-page
+  "Renders `doc/tags/<tag>.md` listing all solutions carrying `tag`."
+  [tag solutions]
+  (let [tag-name (name tag)
+        header   (str/join "\n"
+                           ["| Year | Day | Problem | Difficulty | Stars | Links | Tags |"
+                            "|:---:|:---:|:---|:---:|:---:|:---:|:---|"])
+        rows     (map render-tag-row solutions)]
+    (str/join "\n"
+              (concat [(format "# Tag: `%s` (%d)" tag-name (count solutions))
+                       ""
+                       "[Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md)"
+                       ""
+                       header]
+                      rows
+                      [""]))))
+
+(defn render-tags-index
+  "Renders `doc/tags/README.md` indexing every tag page with its solution count."
+  [by-tag]
+  (let [header (str/join "\n"
+                         ["| Tag | Solutions |"
+                          "|:---|---:|"])
+        rows   (for [[tag sols] (sort-by (comp name key) by-tag)
+                     :let [tag-name (name tag)]]
+                 (format "| %s | %d |"
+                         (render-md-link tag-name (format "/doc/tags/%s.md" tag-name))
+                         (count sols)))]
+    (str/join "\n"
+              (concat [(format "# Solutions by Tag (%d tags)" (count by-tag))
+                       ""
+                       "[Home](/README.md) | [By Difficulty](/doc/difficulty.md)"
+                       ""
+                       header]
+                      rows
+                      [""]))))
+
 ;; ----------------------------------------------------- Public API for
-;; generating READMEs
+;; generating READMEs & Docs
 
 (defn generate-yearwise-readmes
   "Generates year_<year>/README.md with updated status"
@@ -193,6 +301,34 @@
   (->> aoc-years
        (mapv #(->YearwisePage "yearwise_readme" %))
        (mapv generate)))
+
+(defn generate-difficulty-doc
+  "Generates `doc/difficulty.md` with solutions grouped by difficulty."
+  []
+  (let [out-file (io/file "doc/difficulty.md")]
+    (io/make-parents out-file)
+    (spit out-file (render-difficulty-doc (stats/all-solutions)))))
+
+(defn generate-tag-docs
+  "Generates `doc/tags/README.md` and one `doc/tags/<tag>.md` per tag, removing
+   stale tag pages first."
+  []
+  (let [tags-dir  (io/file "doc/tags")
+        solutions (stats/all-solutions)
+        by-tag    (reduce (fn [acc sol]
+                            (reduce (fn [m tag] (update m tag (fnil conj []) sol))
+                                    acc
+                                    (:tags sol)))
+                          {}
+                          solutions)]
+    (.mkdirs tags-dir)
+    (doseq [^java.io.File f (.listFiles tags-dir)
+            :when (and (.isFile f) (str/ends-with? (.getName f) ".md"))]
+      (.delete f))
+    (spit (io/file tags-dir "README.md") (render-tags-index by-tag))
+    (doseq [[tag sols] by-tag]
+      (spit (io/file tags-dir (format "%s.md" (name tag)))
+            (render-tag-page tag sols)))))
 
 (defn generate-readme
   "Generates the main README"
@@ -203,5 +339,7 @@
   "<Explore>"
   (generate-solution-matrix)
   (generate-yearwise-readmes)
+  (generate-difficulty-doc)
+  (generate-tag-docs)
   (generate-readme)
   "</Explore>")

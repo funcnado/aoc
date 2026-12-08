@@ -6,13 +6,13 @@
 
 | Day | Difficulty | Stars | Links | Tags |
 |:---: | :---: | :---: | :---: | :----: |
-[Trebuchet?!](http://www.adventofcode.com/2023/day/1)|:snowflake: :snowflake:|:star2: :star2:|[day_01.clj](/src/aoc/year_2023/day_01.clj)|regex,tricky
-[Cube Conundrum](http://www.adventofcode.com/2023/day/2)|:snowflake: :snowflake:|:star2: :star2:|[day_02.clj](/src/aoc/year_2023/day_02.clj)|parsing
-[Gear Ratios](http://www.adventofcode.com/2023/day/3)|:snowflake: :snowflake:|:star2: :star2:|[day_03.clj](/src/aoc/year_2023/day_03.clj)|grid,reduction,regex
-[Scratchcards](http://www.adventofcode.com/2023/day/4)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_04.clj](/src/aoc/year_2023/day_04.clj)|map,recursion
-[If You Give A Seed A Fertilizer](http://www.adventofcode.com/2023/day/5)|:snowflake: :snowflake: :snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_05.clj](/src/aoc/year_2023/day_05.clj)|needs-improvement,range
-[Wait For It](http://www.adventofcode.com/2023/day/6)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_06.clj](/src/aoc/year_2023/day_06.clj)|math
-[Camel Cards](http://www.adventofcode.com/2023/day/7)|:snowflake: :snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_07.clj](/src/aoc/year_2023/day_07.clj)|pattern-matching,ranking
-[Haunted Wasteland](http://www.adventofcode.com/2023/day/8)|:snowflake: :snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_08.clj](/src/aoc/year_2023/day_08.clj)|lcm,map,tricky
-[Mirage Maintenance](http://www.adventofcode.com/2023/day/9)|:snowflake:|:star2: :star2:|[day_09.clj](/src/aoc/year_2023/day_09.clj)|sequence
-[Snowverload](http://www.adventofcode.com/2023/day/25)|:snowflake: :snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_25.clj](/src/aoc/year_2023/day_25.clj)|graph,jaal,min-cut,partition
+[Trebuchet?!](http://www.adventofcode.com/2023/day/1)|:snowflake: :snowflake:|:star2: :star2:|[day_01.clj](/src/aoc/year_2023/day_01.clj)|[regex](/doc/tags/regex.md), [tricky](/doc/tags/tricky.md)
+[Cube Conundrum](http://www.adventofcode.com/2023/day/2)|:snowflake: :snowflake:|:star2: :star2:|[day_02.clj](/src/aoc/year_2023/day_02.clj)|[parsing](/doc/tags/parsing.md)
+[Gear Ratios](http://www.adventofcode.com/2023/day/3)|:snowflake: :snowflake:|:star2: :star2:|[day_03.clj](/src/aoc/year_2023/day_03.clj)|[grid](/doc/tags/grid.md), [reduction](/doc/tags/reduction.md), [regex](/doc/tags/regex.md)
+[Scratchcards](http://www.adventofcode.com/2023/day/4)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_04.clj](/src/aoc/year_2023/day_04.clj)|[map](/doc/tags/map.md), [recursion](/doc/tags/recursion.md)
+[If You Give A Seed A Fertilizer](http://www.adventofcode.com/2023/day/5)|:snowflake: :snowflake: :snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_05.clj](/src/aoc/year_2023/day_05.clj)|[needs-improvement](/doc/tags/needs-improvement.md), [range](/doc/tags/range.md)
+[Wait For It](http://www.adventofcode.com/2023/day/6)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_06.clj](/src/aoc/year_2023/day_06.clj)|[math](/doc/tags/math.md)
+[Camel Cards](http://www.adventofcode.com/2023/day/7)|:snowflake: :snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_07.clj](/src/aoc/year_2023/day_07.clj)|[pattern-matching](/doc/tags/pattern-matching.md), [ranking](/doc/tags/ranking.md)
+[Haunted Wasteland](http://www.adventofcode.com/2023/day/8)|:snowflake: :snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_08.clj](/src/aoc/year_2023/day_08.clj)|[lcm](/doc/tags/lcm.md), [map](/doc/tags/map.md), [tricky](/doc/tags/tricky.md)
+[Mirage Maintenance](http://www.adventofcode.com/2023/day/9)|:snowflake:|:star2: :star2:|[day_09.clj](/src/aoc/year_2023/day_09.clj)|[sequence](/doc/tags/sequence.md)
+[Snowverload](http://www.adventofcode.com/2023/day/25)|:snowflake: :snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_25.clj](/src/aoc/year_2023/day_25.clj)|[graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md), [min-cut](/doc/tags/min-cut.md), [partition](/doc/tags/partition.md)

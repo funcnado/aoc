@@ -6,14 +6,14 @@
 
 | Day | Difficulty | Stars | Links | Tags |
 |:---: | :---: | :---: | :---: | :----: |
-[Inverse Captcha](http://www.adventofcode.com/2017/day/1)|:snowflake:|:star2: :star2:|[day_01.clj](/src/aoc/year_2017/day_01.clj)|math
-[Corruption Checksum](http://www.adventofcode.com/2017/day/2)|:snowflake:|:star2: :star2:|[day_02.clj](/src/aoc/year_2017/day_02.clj)|checksum
-[Spiral Memory](http://www.adventofcode.com/2017/day/3)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_03.clj](/src/aoc/year_2017/day_03.clj)|grid,spiral
-[High-Entropy Passphrases](http://www.adventofcode.com/2017/day/4)|:snowflake:|:star2: :star2:|[day_04.clj](/src/aoc/year_2017/day_04.clj)|frequency,string
-[A Maze of Twisty Trampolines, All Alike](http://www.adventofcode.com/2017/day/5)|:snowflake: :snowflake:|:star2: :star2:|[day_05.clj](/src/aoc/year_2017/day_05.clj)|array
-[Memory Reallocation](http://www.adventofcode.com/2017/day/6)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_06.clj](/src/aoc/year_2017/day_06.clj)|reduction
-[Recursive Circus](http://www.adventofcode.com/2017/day/7)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_07.clj](/src/aoc/year_2017/day_07.clj)|frequency,graph,jaal,tree
-[I Heard You Like Registers](http://www.adventofcode.com/2017/day/8)|:snowflake:|:star2: :star2:|[day_08.clj](/src/aoc/year_2017/day_08.clj)|opcode
-[Stream Processing](http://www.adventofcode.com/2017/day/9)|:snowflake: :snowflake:|:star2: :star2:|[day_09.clj](/src/aoc/year_2017/day_09.clj)|state-machine
-[Knot Hash](http://www.adventofcode.com/2017/day/10)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_10.clj](/src/aoc/year_2017/day_10.clj)|hashing,needs-improvement
-[The Halting Problem](http://www.adventofcode.com/2017/day/25)||:star2: :star2:|[day_25.clj](/src/aoc/year_2017/day_25.clj)|parsing,slow,state-machine
+[Inverse Captcha](http://www.adventofcode.com/2017/day/1)|:snowflake:|:star2: :star2:|[day_01.clj](/src/aoc/year_2017/day_01.clj)|[math](/doc/tags/math.md)
+[Corruption Checksum](http://www.adventofcode.com/2017/day/2)|:snowflake:|:star2: :star2:|[day_02.clj](/src/aoc/year_2017/day_02.clj)|[checksum](/doc/tags/checksum.md)
+[Spiral Memory](http://www.adventofcode.com/2017/day/3)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_03.clj](/src/aoc/year_2017/day_03.clj)|[grid](/doc/tags/grid.md), [spiral](/doc/tags/spiral.md)
+[High-Entropy Passphrases](http://www.adventofcode.com/2017/day/4)|:snowflake:|:star2: :star2:|[day_04.clj](/src/aoc/year_2017/day_04.clj)|[frequency](/doc/tags/frequency.md), [string](/doc/tags/string.md)
+[A Maze of Twisty Trampolines, All Alike](http://www.adventofcode.com/2017/day/5)|:snowflake: :snowflake:|:star2: :star2:|[day_05.clj](/src/aoc/year_2017/day_05.clj)|[array](/doc/tags/array.md)
+[Memory Reallocation](http://www.adventofcode.com/2017/day/6)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_06.clj](/src/aoc/year_2017/day_06.clj)|[reduction](/doc/tags/reduction.md)
+[Recursive Circus](http://www.adventofcode.com/2017/day/7)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_07.clj](/src/aoc/year_2017/day_07.clj)|[frequency](/doc/tags/frequency.md), [graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md), [tree](/doc/tags/tree.md)
+[I Heard You Like Registers](http://www.adventofcode.com/2017/day/8)|:snowflake:|:star2: :star2:|[day_08.clj](/src/aoc/year_2017/day_08.clj)|[opcode](/doc/tags/opcode.md)
+[Stream Processing](http://www.adventofcode.com/2017/day/9)|:snowflake: :snowflake:|:star2: :star2:|[day_09.clj](/src/aoc/year_2017/day_09.clj)|[state-machine](/doc/tags/state-machine.md)
+[Knot Hash](http://www.adventofcode.com/2017/day/10)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_10.clj](/src/aoc/year_2017/day_10.clj)|[hashing](/doc/tags/hashing.md), [needs-improvement](/doc/tags/needs-improvement.md)
+[The Halting Problem](http://www.adventofcode.com/2017/day/25)||:star2: :star2:|[day_25.clj](/src/aoc/year_2017/day_25.clj)|[parsing](/doc/tags/parsing.md), [slow](/doc/tags/slow.md), [state-machine](/doc/tags/state-machine.md)

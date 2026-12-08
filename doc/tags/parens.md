@@ -1,0 +1,7 @@
+# Tag: `parens` (1)
+
+[Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md)
+
+| Year | Day | Problem | Difficulty | Stars | Links | Tags |
+|:---:|:---:|:---|:---:|:---:|:---:|:---|
+| [2021](/src/aoc/year_2021/) | 10 | [Syntax Scoring](http://www.adventofcode.com/2021/day/10) | :snowflake: | :star2: :star2: | [day_10.clj](/src/aoc/year_2021/day_10.clj) | [parens](/doc/tags/parens.md), [stack](/doc/tags/stack.md) |

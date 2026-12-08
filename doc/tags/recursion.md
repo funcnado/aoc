@@ -1,0 +1,8 @@
+# Tag: `recursion` (2)
+
+[Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md)
+
+| Year | Day | Problem | Difficulty | Stars | Links | Tags |
+|:---:|:---:|:---|:---:|:---:|:---:|:---|
+| [2019](/src/aoc/year_2019/) | 01 | [The Tyranny of the Rocket Equation](http://www.adventofcode.com/2019/day/1) | :snowflake: | :star2: :star2: | [day_01.clj](/src/aoc/year_2019/day_01.clj) | [formula](/doc/tags/formula.md), [recursion](/doc/tags/recursion.md) |
+| [2023](/src/aoc/year_2023/) | 04 | [Scratchcards](http://www.adventofcode.com/2023/day/4) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_04.clj](/src/aoc/year_2023/day_04.clj) | [map](/doc/tags/map.md), [recursion](/doc/tags/recursion.md) |

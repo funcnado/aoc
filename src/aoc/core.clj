@@ -21,11 +21,13 @@
   (g/create-solution-stub year day))
 
 (defn update-stats
-  "This function updates the readmes to reflect the most recent solution status"
+  "This function updates the readmes and doc indexes to reflect the most recent solution status"
   []
   (renderer/generate-yearwise-readmes)
+  (renderer/generate-difficulty-doc)
+  (renderer/generate-tag-docs)
   (renderer/generate-readme)
-  "Status updated for all readmes")
+  "Status updated for all readmes and docs")
 
 (defn -main
   [cmd & args]
