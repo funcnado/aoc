@@ -4,9 +4,9 @@
 
 ## :trophy: 8/50
 
-| Day | Difficulty | Stars | Links | Tags |
-|:---: | :---: | :---: | :---: | :----: |
-[The Tyranny of the Rocket Equation](http://www.adventofcode.com/2019/day/1)|:snowflake:|:star2: :star2:|[day_01.clj](/src/aoc/year_2019/day_01.clj)|[formula](/doc/tags/formula.md), [recursion](/doc/tags/recursion.md)
-[1202 Program Alarm](http://www.adventofcode.com/2019/day/2)|:snowflake:|:star2: :star2:|[day_02.clj](/src/aoc/year_2019/day_02.clj)|[array](/doc/tags/array.md), [intcode](/doc/tags/intcode.md)
-[Crossed Wires](http://www.adventofcode.com/2019/day/3)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_03.clj](/src/aoc/year_2019/day_03.clj)|[geometry](/doc/tags/geometry.md), [grid](/doc/tags/grid.md)
-[Secure Container](http://www.adventofcode.com/2019/day/4)|:snowflake: :snowflake:|:star2: :star2:|[day_04.clj](/src/aoc/year_2019/day_04.clj)|[math](/doc/tags/math.md)
+| Day | Theme | Difficulty | Stars | Links | Tags |
+|:---: | :---: | :---: | :---: | :---: | :----: |
+[The Tyranny of the Rocket Equation](http://www.adventofcode.com/2019/day/1)|[:compass:](/doc/themes.md#travel)|:snowflake:|:star2: :star2:|[day_01.clj](/src/aoc/year_2019/day_01.clj)|[formula](/doc/tags/formula.md), [recursion](/doc/tags/recursion.md)
+[1202 Program Alarm](http://www.adventofcode.com/2019/day/2)|[:computer:](/doc/themes.md#computers)|:snowflake:|:star2: :star2:|[day_02.clj](/src/aoc/year_2019/day_02.clj)|[array](/doc/tags/array.md), [intcode](/doc/tags/intcode.md)
+[Crossed Wires](http://www.adventofcode.com/2019/day/3)|[:computer:](/doc/themes.md#computers)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_03.clj](/src/aoc/year_2019/day_03.clj)|[geometry](/doc/tags/geometry.md), [grid](/doc/tags/grid.md)
+[Secure Container](http://www.adventofcode.com/2019/day/4)|[:lock:](/doc/themes.md#security)|:snowflake: :snowflake:|:star2: :star2:|[day_04.clj](/src/aoc/year_2019/day_04.clj)|[math](/doc/tags/math.md)

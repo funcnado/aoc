@@ -20,16 +20,20 @@
 
 (def themes
   "Canonical registry of allowed puzzle themes (ordered for documentation).
-   Each entry is `[theme-key label description]`."
-  [[:computers      "Computers & VM"           "Intcode, assembly, registers, circuits, memory, disks, and hardware"]
-   [:security       "Security & Crypto"        "Passwords, passphrases, MD5/hashing, keypads, locks, and ciphers"]
-   [:travel         "Travel & Navigation"      "Sleigh routes, taxis, flights, passports, trails, bridges, and rockets"]
-   [:submarine      "Submarine & Ocean"        "Sonar, diving, vents, marine life, smoke basins, and piers"]
-   [:logistics      "Logistics & Factory"      "Wrapping, packing, inventory, cranes, printing, gears, and factories"]
-   [:games          "Games & Puzzles"          "Cards, bingo, chess, word searches, Josephus, and playgrounds"]
-   [:communications "Signals & Communications" "Signals, IPv7, radios, antennas, tuning, adapters, and beacons"]
-   [:nature         "Nature & Expedition"      "Snow, forests, gardens, seeds, wastelands, farmland, and alchemy"]
-   [:north-pole     "North Pole & Elves"       "Santa's house, lights, elves, cafeteria, gift shops, and time travel"]])
+   Each entry is `[theme-key icon label description]`."
+  [[:computers      ":computer:"       "Computers & VM"           "Intcode, assembly, registers, circuits, memory, disks, and hardware"]
+   [:security       ":lock:"           "Security & Crypto"        "Passwords, passphrases, MD5/hashing, keypads, locks, and ciphers"]
+   [:travel         ":compass:"        "Travel & Navigation"      "Sleigh routes, taxis, flights, passports, trails, bridges, and rockets"]
+   [:submarine      ":ocean:"          "Submarine & Ocean"        "Sonar, diving, vents, marine life, smoke basins, and piers"]
+   [:logistics      ":package:"        "Logistics & Factory"      "Wrapping, packing, inventory, cranes, printing, gears, and factories"]
+   [:games          ":game_die:"       "Games & Puzzles"          "Cards, bingo, chess, word searches, Josephus, and playgrounds"]
+   [:communications ":satellite:"      "Signals & Communications" "Signals, IPv7, radios, antennas, tuning, adapters, and beacons"]
+   [:nature         ":evergreen_tree:" "Nature & Expedition"      "Snow, forests, gardens, seeds, wastelands, farmland, and alchemy"]
+   [:north-pole     ":santa:"          "North Pole & Elves"       "Santa's house, lights, elves, cafeteria, gift shops, and time travel"]])
+
+(def theme-icons
+  "Map of theme keyword to GitHub emoji shortcode."
+  (into {} (map (fn [[k icon _ _]] [k icon]) themes)))
 
 (def valid-theme-keys
   "Set of all registered theme keywords."
@@ -100,5 +104,7 @@
  (valid-year-day? 2024 0) := false
  (valid-theme? :computers) := true
  (valid-theme? :submarine) := true
+ (theme-icons :computers) := ":computer:"
+ (theme-icons :submarine) := ":ocean:"
  (valid-theme? :random-made-up-theme) := false
  (valid-theme? nil) := false)

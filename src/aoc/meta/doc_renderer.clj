@@ -6,6 +6,7 @@
               days-in-year
               get-padded-day
               max-stars-in-year
+              theme-icons
               themes
               total-stars
               total-trophies
@@ -74,6 +75,13 @@
          (mapv render-single-year)
          (str/join " | "))))
 
+(defn render-theme
+  "Renders a theme keyword as a clickable icon linking to `/doc/themes.md#<theme>`."
+  [theme]
+  (if-let [icon (get theme-icons theme)]
+    (render-md-link icon (format "/doc/themes.md#%s" (name theme)))
+    "—"))
+
 (defn render-tags
   "Renders a collection of keyword tags as comma-separated Markdown links to
    `/doc/tags/<tag>.md`."
@@ -85,12 +93,13 @@
        (str/join ", ")))
 
 ;; ----------------------------------------------------- RECORDS
-(defrecord YearwiseRow [title year day url tags stars difficulty]
+(defrecord YearwiseRow [title year day url tags stars difficulty theme]
   IRender
-    (render [{:keys [year day title url tags stars difficulty]}]
-      (format "[%s](%s)|%s|%s|%s|%s"
+    (render [{:keys [year day title url tags stars difficulty theme]}]
+      (format "[%s](%s)|%s|%s|%s|%s|%s"
               title
               url
+              (render-theme theme)
               (render-difficulty difficulty)
               (render-star stars)
               (source-md-link year day)
@@ -100,8 +109,8 @@
   IRender
     (render [{:keys [solutions]}]
       (let [header (str/join "\n"
-                             ["| Day | Difficulty | Stars | Links | Tags |"
-                              "|:---: | :---: | :---: | :---: | :----: |"])]
+                             ["| Day | Theme | Difficulty | Stars | Links | Tags |"
+                              "|:---: | :---: | :---: | :---: | :---: | :----: |"])]
         (->> solutions
              (map (comp render map->YearwiseRow))
              (cons header)
@@ -207,13 +216,14 @@
    [:todo "TODO" "todo"]])
 
 (defn- render-difficulty-row
-  [{:keys [year day title url stars tags]}]
-  (format "| [%d](/src/aoc/year_%d/) | %02d | [%s](%s) | %s | %s | %s |"
+  [{:keys [year day title url theme stars tags]}]
+  (format "| [%d](/src/aoc/year_%d/) | %02d | [%s](%s) | %s | %s | %s | %s |"
           year
           year
           day
           title
           url
+          (render-theme theme)
           (render-star stars)
           (source-md-link year day)
           (render-tags tags)))
@@ -228,8 +238,8 @@
                              (format "[%s (%d)](#%s)" label (count (get grouped k)) anchor)))
                       (str/join " | "))
         header   (str/join "\n"
-                           ["| Year | Day | Problem | Stars | Links | Tags |"
-                            "|:---:|:---:|:---|:---:|:---:|:---|"])
+                           ["| Year | Day | Problem | Theme | Stars | Links | Tags |"
+                            "|:---:|:---:|:---|:---:|:---:|:---:|:---|"])
         sections (for [[k label anchor] present
                        :let [sols  (get grouped k)
                              icons (render-difficulty k)
@@ -245,7 +255,7 @@
                       sections
                       [""]))))
 
-(defn- render-tag-row
+(defn- render-theme-row
   [{:keys [year day title url difficulty stars tags]}]
   (format "| [%d](/src/aoc/year_%d/) | %02d | [%s](%s) | %s | %s | %s | %s |"
           year
@@ -253,6 +263,20 @@
           day
           title
           url
+          (render-difficulty difficulty)
+          (render-star stars)
+          (source-md-link year day)
+          (render-tags tags)))
+
+(defn- render-tag-row
+  [{:keys [year day title url theme difficulty stars tags]}]
+  (format "| [%d](/src/aoc/year_%d/) | %02d | [%s](%s) | %s | %s | %s | %s | %s |"
+          year
+          year
+          day
+          title
+          url
+          (render-theme theme)
           (render-difficulty difficulty)
           (render-star stars)
           (source-md-link year day)
@@ -277,10 +301,10 @@
    `aoc.helpers.meta/themes` registry (plus an Unclassified section if any)."
   [solutions]
   (let [grouped      (group-by :theme solutions)
-        present      (filter (fn [[k _ _]] (seq (get grouped k))) themes)
+        present      (filter (fn [[k _ _ _]] (seq (get grouped k))) themes)
         unclassified (remove #(valid-theme? (:theme %)) solutions)
-        nav          (->> (concat (map (fn [[k label _]]
-                                         (format "[%s (%d)](#%s)" label (count (get grouped k)) (name k)))
+        nav          (->> (concat (map (fn [[k icon label _]]
+                                         (format "[%s %s (%d)](#%s)" icon label (count (get grouped k)) (name k)))
                                        present)
                                   (when (seq unclassified)
                                     [(format "[Unclassified (%d)](#unclassified)" (count unclassified))]))
@@ -289,11 +313,11 @@
                                ["| Year | Day | Problem | Difficulty | Stars | Links | Tags |"
                                 "|:---:|:---:|:---|:---:|:---:|:---:|:---|"])
         sections     (concat
-                      (for [[k label desc] present
+                      (for [[k icon label desc] present
                             :let [sols (get grouped k)
-                                  rows (map render-tag-row sols)]]
+                                  rows (map render-theme-row sols)]]
                         (str/join "\n"
-                                  (concat [(format "<a id=\"%s\"></a>\n## %s (%d)" (name k) label (count sols))
+                                  (concat [(format "<a id=\"%s\"></a>\n## %s %s (%d)" (name k) icon label (count sols))
                                            ""
                                            (str "_" desc "_")
                                            ""
@@ -305,7 +329,7 @@
                                                     (count unclassified))
                                             ""
                                             header]
-                                           (map render-tag-row unclassified)))]))]
+                                           (map render-theme-row unclassified)))]))]
     (str/join "\n\n"
               (concat ["# Solutions by Theme"
                        "[Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Tag](/doc/tags/README.md)"
@@ -318,8 +342,8 @@
   [tag solutions]
   (let [tag-name (name tag)
         header   (str/join "\n"
-                           ["| Year | Day | Problem | Difficulty | Stars | Links | Tags |"
-                            "|:---:|:---:|:---|:---:|:---:|:---:|:---|"])
+                           ["| Year | Day | Problem | Theme | Difficulty | Stars | Links | Tags |"
+                            "|:---:|:---:|:---|:---:|:---:|:---:|:---:|:---|"])
         rows     (map render-tag-row solutions)]
     (str/join "\n"
               (concat [(format "# Tag: `%s` (%d)" tag-name (count solutions))

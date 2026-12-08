@@ -4,16 +4,16 @@
 
 ## :trophy: 22/50
 
-| Day | Difficulty | Stars | Links | Tags |
-|:---: | :---: | :---: | :---: | :----: |
-[Calorie Counting](http://www.adventofcode.com/2022/day/1)|:snowflake:|:star2: :star2:|[day_01.clj](/src/aoc/year_2022/day_01.clj)|[parsing](/doc/tags/parsing.md), [sorting](/doc/tags/sorting.md)
-[Rock Paper Scissors](http://www.adventofcode.com/2022/day/2)|:snowflake:|:star2: :star2:|[day_02.clj](/src/aoc/year_2022/day_02.clj)|[tabular](/doc/tags/tabular.md)
-[Rucksack Reorganization](http://www.adventofcode.com/2022/day/3)|:snowflake:|:star2: :star2:|[day_03.clj](/src/aoc/year_2022/day_03.clj)|[partition](/doc/tags/partition.md), [set](/doc/tags/set.md)
-[Camp Cleanup](http://www.adventofcode.com/2022/day/4)|:snowflake:|:star2: :star2:|[day_04.clj](/src/aoc/year_2022/day_04.clj)|[range](/doc/tags/range.md)
-[Supply Stacks](http://www.adventofcode.com/2022/day/5)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_05.clj](/src/aoc/year_2022/day_05.clj)|[parsing](/doc/tags/parsing.md), [stack](/doc/tags/stack.md), [string](/doc/tags/string.md)
-[Tuning Trouble](http://www.adventofcode.com/2022/day/6)|:snowflake: :snowflake:|:star2: :star2:|[day_06.clj](/src/aoc/year_2022/day_06.clj)|[sliding-window](/doc/tags/sliding-window.md)
-[No Space Left On Device](http://www.adventofcode.com/2022/day/7)|:snowflake: :snowflake:|:star2: :star2:|[day_07.clj](/src/aoc/year_2022/day_07.clj)|[file-system](/doc/tags/file-system.md), [tree](/doc/tags/tree.md)
-[Treetop Tree House](http://www.adventofcode.com/2022/day/8)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_08.clj](/src/aoc/year_2022/day_08.clj)|[matrix](/doc/tags/matrix.md)
-[Rope Bridge](http://www.adventofcode.com/2022/day/9)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_09.clj](/src/aoc/year_2022/day_09.clj)|[grid](/doc/tags/grid.md), [needs-improvement](/doc/tags/needs-improvement.md)
-[Cathode-Ray Tube](http://www.adventofcode.com/2022/day/10)|:snowflake: :snowflake:|:star2: :star2:|[day_10.clj](/src/aoc/year_2022/day_10.clj)|[grid](/doc/tags/grid.md), [modular-algebra](/doc/tags/modular-algebra.md), [visual-output](/doc/tags/visual-output.md)
-[Full of Hot Air](http://www.adventofcode.com/2022/day/25)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_25.clj](/src/aoc/year_2022/day_25.clj)|[modular-algebra](/doc/tags/modular-algebra.md), [number-system](/doc/tags/number-system.md)
+| Day | Theme | Difficulty | Stars | Links | Tags |
+|:---: | :---: | :---: | :---: | :---: | :----: |
+[Calorie Counting](http://www.adventofcode.com/2022/day/1)|[:santa:](/doc/themes.md#north-pole)|:snowflake:|:star2: :star2:|[day_01.clj](/src/aoc/year_2022/day_01.clj)|[parsing](/doc/tags/parsing.md), [sorting](/doc/tags/sorting.md)
+[Rock Paper Scissors](http://www.adventofcode.com/2022/day/2)|[:game_die:](/doc/themes.md#games)|:snowflake:|:star2: :star2:|[day_02.clj](/src/aoc/year_2022/day_02.clj)|[tabular](/doc/tags/tabular.md)
+[Rucksack Reorganization](http://www.adventofcode.com/2022/day/3)|[:package:](/doc/themes.md#logistics)|:snowflake:|:star2: :star2:|[day_03.clj](/src/aoc/year_2022/day_03.clj)|[partition](/doc/tags/partition.md), [set](/doc/tags/set.md)
+[Camp Cleanup](http://www.adventofcode.com/2022/day/4)|[:evergreen_tree:](/doc/themes.md#nature)|:snowflake:|:star2: :star2:|[day_04.clj](/src/aoc/year_2022/day_04.clj)|[range](/doc/tags/range.md)
+[Supply Stacks](http://www.adventofcode.com/2022/day/5)|[:package:](/doc/themes.md#logistics)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_05.clj](/src/aoc/year_2022/day_05.clj)|[parsing](/doc/tags/parsing.md), [stack](/doc/tags/stack.md), [string](/doc/tags/string.md)
+[Tuning Trouble](http://www.adventofcode.com/2022/day/6)|[:satellite:](/doc/themes.md#communications)|:snowflake: :snowflake:|:star2: :star2:|[day_06.clj](/src/aoc/year_2022/day_06.clj)|[sliding-window](/doc/tags/sliding-window.md)
+[No Space Left On Device](http://www.adventofcode.com/2022/day/7)|[:computer:](/doc/themes.md#computers)|:snowflake: :snowflake:|:star2: :star2:|[day_07.clj](/src/aoc/year_2022/day_07.clj)|[file-system](/doc/tags/file-system.md), [tree](/doc/tags/tree.md)
+[Treetop Tree House](http://www.adventofcode.com/2022/day/8)|[:evergreen_tree:](/doc/themes.md#nature)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_08.clj](/src/aoc/year_2022/day_08.clj)|[matrix](/doc/tags/matrix.md)
+[Rope Bridge](http://www.adventofcode.com/2022/day/9)|[:compass:](/doc/themes.md#travel)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_09.clj](/src/aoc/year_2022/day_09.clj)|[grid](/doc/tags/grid.md), [needs-improvement](/doc/tags/needs-improvement.md)
+[Cathode-Ray Tube](http://www.adventofcode.com/2022/day/10)|[:computer:](/doc/themes.md#computers)|:snowflake: :snowflake:|:star2: :star2:|[day_10.clj](/src/aoc/year_2022/day_10.clj)|[grid](/doc/tags/grid.md), [modular-algebra](/doc/tags/modular-algebra.md), [visual-output](/doc/tags/visual-output.md)
+[Full of Hot Air](http://www.adventofcode.com/2022/day/25)|[:compass:](/doc/themes.md#travel)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_25.clj](/src/aoc/year_2022/day_25.clj)|[modular-algebra](/doc/tags/modular-algebra.md), [number-system](/doc/tags/number-system.md)

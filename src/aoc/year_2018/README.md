@@ -4,11 +4,11 @@
 
 ## :trophy: 11/50
 
-| Day | Difficulty | Stars | Links | Tags |
-|:---: | :---: | :---: | :---: | :----: |
-[Chronal Calibration](http://www.adventofcode.com/2018/day/1)|:snowflake:|:star2: :star2:|[day_01.clj](/src/aoc/year_2018/day_01.clj)|[infinite-sequence](/doc/tags/infinite-sequence.md), [set](/doc/tags/set.md)
-[Inventory Management System](http://www.adventofcode.com/2018/day/2)|:snowflake: :snowflake:|:star2: :star2:|[day_02.clj](/src/aoc/year_2018/day_02.clj)|[pattern-matching](/doc/tags/pattern-matching.md), [set](/doc/tags/set.md)
-[No Matter How You Slice It](http://www.adventofcode.com/2018/day/3)|:snowflake: :snowflake:|:star2: :star2:|[day_03.clj](/src/aoc/year_2018/day_03.clj)|[brute-force](/doc/tags/brute-force.md), [grid](/doc/tags/grid.md), [range](/doc/tags/range.md)
-[Repose Record](http://www.adventofcode.com/2018/day/4)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_04.clj](/src/aoc/year_2018/day_04.clj)|[grouping](/doc/tags/grouping.md), [needs-improvement](/doc/tags/needs-improvement.md), [time](/doc/tags/time.md)
-[Alchemical Reduction](http://www.adventofcode.com/2018/day/5)|:snowflake:|:star2: :star2:|[day_05.clj](/src/aoc/year_2018/day_05.clj)|[brute-force](/doc/tags/brute-force.md), [stack](/doc/tags/stack.md)
-[The Sum of Its Parts](http://www.adventofcode.com/2018/day/7)|:snowflake: :snowflake: :snowflake: :snowflake: :snowflake:|:star:|[day_07.clj](/src/aoc/year_2018/day_07.clj)|[graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md), [topological-sort](/doc/tags/topological-sort.md)
+| Day | Theme | Difficulty | Stars | Links | Tags |
+|:---: | :---: | :---: | :---: | :---: | :----: |
+[Chronal Calibration](http://www.adventofcode.com/2018/day/1)|[:santa:](/doc/themes.md#north-pole)|:snowflake:|:star2: :star2:|[day_01.clj](/src/aoc/year_2018/day_01.clj)|[infinite-sequence](/doc/tags/infinite-sequence.md), [set](/doc/tags/set.md)
+[Inventory Management System](http://www.adventofcode.com/2018/day/2)|[:package:](/doc/themes.md#logistics)|:snowflake: :snowflake:|:star2: :star2:|[day_02.clj](/src/aoc/year_2018/day_02.clj)|[pattern-matching](/doc/tags/pattern-matching.md), [set](/doc/tags/set.md)
+[No Matter How You Slice It](http://www.adventofcode.com/2018/day/3)|[:package:](/doc/themes.md#logistics)|:snowflake: :snowflake:|:star2: :star2:|[day_03.clj](/src/aoc/year_2018/day_03.clj)|[brute-force](/doc/tags/brute-force.md), [grid](/doc/tags/grid.md), [range](/doc/tags/range.md)
+[Repose Record](http://www.adventofcode.com/2018/day/4)|[:santa:](/doc/themes.md#north-pole)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_04.clj](/src/aoc/year_2018/day_04.clj)|[grouping](/doc/tags/grouping.md), [needs-improvement](/doc/tags/needs-improvement.md), [time](/doc/tags/time.md)
+[Alchemical Reduction](http://www.adventofcode.com/2018/day/5)|[:evergreen_tree:](/doc/themes.md#nature)|:snowflake:|:star2: :star2:|[day_05.clj](/src/aoc/year_2018/day_05.clj)|[brute-force](/doc/tags/brute-force.md), [stack](/doc/tags/stack.md)
+[The Sum of Its Parts](http://www.adventofcode.com/2018/day/7)|[:package:](/doc/themes.md#logistics)|:snowflake: :snowflake: :snowflake: :snowflake: :snowflake:|:star:|[day_07.clj](/src/aoc/year_2018/day_07.clj)|[graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md), [topological-sort](/doc/tags/topological-sort.md)

@@ -2,10 +2,10 @@
 
 [Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Tag](/doc/tags/README.md)
 
-[Computers & VM (21)](#computers) | [Security & Crypto (17)](#security) | [Travel & Navigation (14)](#travel) | [Submarine & Ocean (9)](#submarine) | [Logistics & Factory (16)](#logistics) | [Games & Puzzles (12)](#games) | [Signals & Communications (7)](#communications) | [Nature & Expedition (10)](#nature) | [North Pole & Elves (14)](#north-pole)
+[:computer: Computers & VM (21)](#computers) | [:lock: Security & Crypto (17)](#security) | [:compass: Travel & Navigation (14)](#travel) | [:ocean: Submarine & Ocean (9)](#submarine) | [:package: Logistics & Factory (16)](#logistics) | [:game_die: Games & Puzzles (12)](#games) | [:satellite: Signals & Communications (7)](#communications) | [:evergreen_tree: Nature & Expedition (10)](#nature) | [:santa: North Pole & Elves (14)](#north-pole)
 
 <a id="computers"></a>
-## Computers & VM (21)
+## :computer: Computers & VM (21)
 
 _Intcode, assembly, registers, circuits, memory, disks, and hardware_
 
@@ -34,7 +34,7 @@ _Intcode, assembly, registers, circuits, memory, disks, and hardware_
 | [2025](/src/aoc/year_2025/) | 07 | [Laboratories](http://www.adventofcode.com/2025/day/7) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_07.clj](/src/aoc/year_2025/day_07.clj) | [dynamic-programming](/doc/tags/dynamic-programming.md), [grid](/doc/tags/grid.md) |
 
 <a id="security"></a>
-## Security & Crypto (17)
+## :lock: Security & Crypto (17)
 
 _Passwords, passphrases, MD5/hashing, keypads, locks, and ciphers_
 
@@ -59,7 +59,7 @@ _Passwords, passphrases, MD5/hashing, keypads, locks, and ciphers_
 | [2025](/src/aoc/year_2025/) | 01 | [Secret Entrance](http://www.adventofcode.com/2025/day/1) | :snowflake: :snowflake: | :star2: :star2: | [day_01.clj](/src/aoc/year_2025/day_01.clj) | [modular-algebra](/doc/tags/modular-algebra.md) |
 
 <a id="travel"></a>
-## Travel & Navigation (14)
+## :compass: Travel & Navigation (14)
 
 _Sleigh routes, taxis, flights, passports, trails, bridges, and rockets_
 
@@ -81,7 +81,7 @@ _Sleigh routes, taxis, flights, passports, trails, bridges, and rockets_
 | [2024](/src/aoc/year_2024/) | 10 | [Hoof It](http://www.adventofcode.com/2024/day/10) | :snowflake: :snowflake: | :star2: :star2: | [day_10.clj](/src/aoc/year_2024/day_10.clj) | [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [traversal](/doc/tags/traversal.md) |
 
 <a id="submarine"></a>
-## Submarine & Ocean (9)
+## :ocean: Submarine & Ocean (9)
 
 _Sonar, diving, vents, marine life, smoke basins, and piers_
 
@@ -98,7 +98,7 @@ _Sonar, diving, vents, marine life, smoke basins, and piers_
 | [2026](/src/aoc/year_2026/) | 04 | [Perilous Pier](http://www.adventofcode.com/2026/day/4) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_04.clj](/src/aoc/year_2026/day_04.clj) | [string](/doc/tags/string.md), [validation](/doc/tags/validation.md) |
 
 <a id="logistics"></a>
-## Logistics & Factory (16)
+## :package: Logistics & Factory (16)
 
 _Wrapping, packing, inventory, cranes, printing, gears, and factories_
 
@@ -122,7 +122,7 @@ _Wrapping, packing, inventory, cranes, printing, gears, and factories_
 | [2025](/src/aoc/year_2025/) | 11 | [Reactor](http://www.adventofcode.com/2025/day/11) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_11.clj](/src/aoc/year_2025/day_11.clj) | [dag](/doc/tags/dag.md), [dynamic-programming](/doc/tags/dynamic-programming.md), [graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md) |
 
 <a id="games"></a>
-## Games & Puzzles (12)
+## :game_die: Games & Puzzles (12)
 
 _Cards, bingo, chess, word searches, Josephus, and playgrounds_
 
@@ -142,7 +142,7 @@ _Cards, bingo, chess, word searches, Josephus, and playgrounds_
 | [2025](/src/aoc/year_2025/) | 09 | [Movie Theater](http://www.adventofcode.com/2025/day/9) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_09.clj](/src/aoc/year_2025/day_09.clj) | [geometry](/doc/tags/geometry.md), [polygon](/doc/tags/polygon.md) |
 
 <a id="communications"></a>
-## Signals & Communications (7)
+## :satellite: Signals & Communications (7)
 
 _Signals, IPv7, radios, antennas, tuning, adapters, and beacons_
 
@@ -157,7 +157,7 @@ _Signals, IPv7, radios, antennas, tuning, adapters, and beacons_
 | [2024](/src/aoc/year_2024/) | 08 | [Resonant Collinearity](http://www.adventofcode.com/2024/day/8) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_08.clj](/src/aoc/year_2024/day_08.clj) | [geometry](/doc/tags/geometry.md), [needs-improvement](/doc/tags/needs-improvement.md) |
 
 <a id="nature"></a>
-## Nature & Expedition (10)
+## :evergreen_tree: Nature & Expedition (10)
 
 _Snow, forests, gardens, seeds, wastelands, farmland, and alchemy_
 
@@ -175,7 +175,7 @@ _Snow, forests, gardens, seeds, wastelands, farmland, and alchemy_
 | [2026](/src/aoc/year_2026/) | 03 | [Foggy Forest](http://www.adventofcode.com/2026/day/3) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_03.clj](/src/aoc/year_2026/day_03.clj) | [grid](/doc/tags/grid.md) |
 
 <a id="north-pole"></a>
-## North Pole & Elves (14)
+## :santa: North Pole & Elves (14)
 
 _Santa's house, lights, elves, cafeteria, gift shops, and time travel_
 
