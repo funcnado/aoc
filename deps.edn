@@ -22,6 +22,7 @@
   generateme/fastmath      {:mvn/version "2.4.0",
                             :exclusions  [com.github.haifengl/smile-mkl]},
   cheshire/cheshire        {:mvn/version "6.1.0"},
+  criterium/criterium      {:mvn/version "0.4.6"},
   com.hyperfiddle/rcf      {:mvn/version "20220926-202227"},
   instaparse/instaparse    {:mvn/version "1.5.0"},
   dev.weavejester/medley   {:mvn/version "1.8.1"},

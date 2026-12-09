@@ -250,7 +250,7 @@
                    (str/join "\n" (concat [title "" header] rows)))]
     (str/join "\n\n"
               (concat ["# Solutions by Difficulty"
-                       "[Home](/README.md) | [By Theme](/doc/themes.md) | [By Tag](/doc/tags/README.md)"
+                       "[Home](/README.md) | [By Theme](/doc/themes.md) | [By Tag](/doc/tags/README.md) | [Benchmarks](/doc/benchmarks.md)"
                        nav]
                       sections
                       [""]))))
@@ -332,7 +332,7 @@
                                            (map render-theme-row unclassified)))]))]
     (str/join "\n\n"
               (concat ["# Solutions by Theme"
-                       "[Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Tag](/doc/tags/README.md)"
+                       "[Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Tag](/doc/tags/README.md) | [Benchmarks](/doc/benchmarks.md)"
                        nav]
                       sections
                       [""]))))
@@ -348,7 +348,7 @@
     (str/join "\n"
               (concat [(format "# Tag: `%s` (%d)" tag-name (count solutions))
                        ""
-                       "[Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md)"
+                       "[Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md) | [Benchmarks](/doc/benchmarks.md)"
                        ""
                        header]
                       rows
@@ -368,7 +368,7 @@
     (str/join "\n"
               (concat [(format "# Solutions by Tag (%d tags)" (count by-tag))
                        ""
-                       "[Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md)"
+                       "[Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md) | [Benchmarks](/doc/benchmarks.md)"
                        ""
                        header]
                       rows

@@ -4,4 +4,5 @@
     :test-paths  ["src"],
     :ns-patterns ["aoc.year-20\\d\\d.day-\\d{2}$"
                   "aoc.helpers"
-                  "aoc.algorithms"]}]}
+                  "aoc.algorithms"
+                  "aoc.meta.benchmark"]}]}

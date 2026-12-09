@@ -1,6 +1,6 @@
 # Solutions by Theme
 
-[Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Tag](/doc/tags/README.md)
+[Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Tag](/doc/tags/README.md) | [Benchmarks](/doc/benchmarks.md)
 
 [:computer: Computers & VM (21)](#computers) | [:lock: Security & Crypto (17)](#security) | [:compass: Travel & Navigation (14)](#travel) | [:ocean: Submarine & Ocean (9)](#submarine) | [:package: Logistics & Factory (16)](#logistics) | [:game_die: Games & Puzzles (12)](#games) | [:satellite: Signals & Communications (7)](#communications) | [:evergreen_tree: Nature & Expedition (10)](#nature) | [:santa: North Pole & Elves (14)](#north-pole)
 

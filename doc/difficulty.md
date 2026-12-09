@@ -1,6 +1,6 @@
 # Solutions by Difficulty
 
-[Home](/README.md) | [By Theme](/doc/themes.md) | [By Tag](/doc/tags/README.md)
+[Home](/README.md) | [By Theme](/doc/themes.md) | [By Tag](/doc/tags/README.md) | [Benchmarks](/doc/benchmarks.md)
 
 [XS (36)](#xs) | [S (34)](#s) | [M (30)](#m) | [L (16)](#l) | [XL (3)](#xl) | [TODO (1)](#todo)
 

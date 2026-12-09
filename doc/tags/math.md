@@ -1,6 +1,6 @@
 # Tag: `math` (5)
 
-[Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md)
+[Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md) | [Benchmarks](/doc/benchmarks.md)
 
 | Year | Day | Problem | Theme | Difficulty | Stars | Links | Tags |
 |:---:|:---:|:---|:---:|:---:|:---:|:---:|:---|
