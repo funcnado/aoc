@@ -1,4 +1,4 @@
-# Tag: `string` (8)
+# Tag: `string` (9)
 
 [Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md) | [Benchmarks](/doc/benchmarks.md)
 
@@ -12,3 +12,4 @@
 | [2022](/src/aoc/year_2022/) | 05 | [Supply Stacks](http://www.adventofcode.com/2022/day/5) | [:package:](/doc/themes.md#logistics) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_05.clj](/src/aoc/year_2022/day_05.clj) | [parsing](/doc/tags/parsing.md), [stack](/doc/tags/stack.md), [string](/doc/tags/string.md) |
 | [2025](/src/aoc/year_2025/) | 02 | [Gift Shop](http://www.adventofcode.com/2025/day/2) | [:santa:](/doc/themes.md#north-pole) | :snowflake: :snowflake: | :star2: :star2: | [day_02.clj](/src/aoc/year_2025/day_02.clj) | [regex](/doc/tags/regex.md), [string](/doc/tags/string.md) |
 | [2026](/src/aoc/year_2026/) | 04 | [Perilous Pier](http://www.adventofcode.com/2026/day/4) | [:ocean:](/doc/themes.md#submarine) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_04.clj](/src/aoc/year_2026/day_04.clj) | [string](/doc/tags/string.md), [validation](/doc/tags/validation.md) |
+| [2026](/src/aoc/year_2026/) | 08 | [Word Pass](https://adventofcode.com/2026/day/8) | [:lock:](/doc/themes.md#security) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_08.clj](/src/aoc/year_2026/day_08.clj) | [formula](/doc/tags/formula.md), [math](/doc/tags/math.md), [recursion](/doc/tags/recursion.md), [string](/doc/tags/string.md) |

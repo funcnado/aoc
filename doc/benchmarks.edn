@@ -668,6 +668,11 @@
    :max-ms 66.9471,
    :samples 5,
    :method :sampled},
+  [2026 8]
+  {:mean-ms 0.0091,
+   :lower-q-ms 0.0077,
+   :upper-q-ms 0.01,
+   :method :criterium},
   [2026 9]
   {:mean-ms 437.648,
    :median-ms 448.9176,

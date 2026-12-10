@@ -2,7 +2,7 @@
 
 [Home](/README.md) | [By Theme](/doc/themes.md) | [By Tag](/doc/tags/README.md) | [Benchmarks](/doc/benchmarks.md)
 
-[XS (36)](#xs) | [S (34)](#s) | [M (32)](#m) | [L (18)](#l) | [XL (3)](#xl) | [TODO (1)](#todo)
+[XS (36)](#xs) | [S (34)](#s) | [M (33)](#m) | [L (18)](#l) | [XL (3)](#xl) | [TODO (1)](#todo)
 
 <a id="xs"></a>
 ## XS :snowflake: (36)
@@ -87,7 +87,7 @@
 | [2026](/src/aoc/year_2026/) | 02 | [Fulminating Farmland](http://www.adventofcode.com/2026/day/2) | [:evergreen_tree:](/doc/themes.md#nature) | :star2: :star2: | [day_02.clj](/src/aoc/year_2026/day_02.clj) | [distance](/doc/tags/distance.md), [modular-algebra](/doc/tags/modular-algebra.md) |
 
 <a id="m"></a>
-## M :snowflake: :snowflake: :snowflake: (32)
+## M :snowflake: :snowflake: :snowflake: (33)
 
 | Year | Day | Problem | Theme | Stars | Links | Tags |
 |:---:|:---:|:---|:---:|:---:|:---:|:---|
@@ -123,6 +123,7 @@
 | [2026](/src/aoc/year_2026/) | 04 | [Perilous Pier](http://www.adventofcode.com/2026/day/4) | [:ocean:](/doc/themes.md#submarine) | :star2: :star2: | [day_04.clj](/src/aoc/year_2026/day_04.clj) | [string](/doc/tags/string.md), [validation](/doc/tags/validation.md) |
 | [2026](/src/aoc/year_2026/) | 05 | [Rhythmic Factory](http://www.adventofcode.com/2026/day/5) | [:package:](/doc/themes.md#logistics) | :star2: :star2: | [day_05.clj](/src/aoc/year_2026/day_05.clj) | [graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md), [parsing](/doc/tags/parsing.md), [traversal](/doc/tags/traversal.md) |
 | [2026](/src/aoc/year_2026/) | 06 | [Obscured Airfield](http://www.adventofcode.com/2026/day/6) | [:compass:](/doc/themes.md#travel) | :star2: :star2: | [day_06.clj](/src/aoc/year_2026/day_06.clj) | [geometry](/doc/tags/geometry.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [traversal](/doc/tags/traversal.md) |
+| [2026](/src/aoc/year_2026/) | 08 | [Word Pass](https://adventofcode.com/2026/day/8) | [:lock:](/doc/themes.md#security) | :star2: :star2: | [day_08.clj](/src/aoc/year_2026/day_08.clj) | [formula](/doc/tags/formula.md), [math](/doc/tags/math.md), [recursion](/doc/tags/recursion.md), [string](/doc/tags/string.md) |
 
 <a id="l"></a>
 ## L :snowflake: :snowflake: :snowflake: :snowflake: (18)

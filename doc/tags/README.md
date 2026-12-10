@@ -20,7 +20,7 @@
 | [dynamic-programming](/doc/tags/dynamic-programming.md) | 3 |
 | [file-system](/doc/tags/file-system.md) | 1 |
 | [flood-fill](/doc/tags/flood-fill.md) | 1 |
-| [formula](/doc/tags/formula.md) | 2 |
+| [formula](/doc/tags/formula.md) | 3 |
 | [frequency](/doc/tags/frequency.md) | 8 |
 | [geometry](/doc/tags/geometry.md) | 7 |
 | [graph](/doc/tags/graph.md) | 17 |
@@ -37,7 +37,7 @@
 | [kruskal](/doc/tags/kruskal.md) | 1 |
 | [lcm](/doc/tags/lcm.md) | 1 |
 | [map](/doc/tags/map.md) | 2 |
-| [math](/doc/tags/math.md) | 6 |
+| [math](/doc/tags/math.md) | 7 |
 | [matrix](/doc/tags/matrix.md) | 3 |
 | [md5](/doc/tags/md5.md) | 3 |
 | [memoization](/doc/tags/memoization.md) | 2 |
@@ -57,7 +57,7 @@
 | [polygon](/doc/tags/polygon.md) | 1 |
 | [range](/doc/tags/range.md) | 5 |
 | [ranking](/doc/tags/ranking.md) | 1 |
-| [recursion](/doc/tags/recursion.md) | 2 |
+| [recursion](/doc/tags/recursion.md) | 3 |
 | [reduction](/doc/tags/reduction.md) | 5 |
 | [regex](/doc/tags/regex.md) | 4 |
 | [sequence](/doc/tags/sequence.md) | 4 |
@@ -70,7 +70,7 @@
 | [stack](/doc/tags/stack.md) | 3 |
 | [state-machine](/doc/tags/state-machine.md) | 3 |
 | [statistics](/doc/tags/statistics.md) | 1 |
-| [string](/doc/tags/string.md) | 8 |
+| [string](/doc/tags/string.md) | 9 |
 | [tabular](/doc/tags/tabular.md) | 1 |
 | [time](/doc/tags/time.md) | 1 |
 | [topological-sort](/doc/tags/topological-sort.md) | 5 |

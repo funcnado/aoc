@@ -2,7 +2,7 @@
 
 [Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Tag](/doc/tags/README.md) | [Benchmarks](/doc/benchmarks.md)
 
-[:computer: Computers & VM (22)](#computers) | [:lock: Security & Crypto (17)](#security) | [:compass: Travel & Navigation (15)](#travel) | [:ocean: Submarine & Ocean (9)](#submarine) | [:package: Logistics & Factory (17)](#logistics) | [:game_die: Games & Puzzles (12)](#games) | [:satellite: Signals & Communications (7)](#communications) | [:evergreen_tree: Nature & Expedition (11)](#nature) | [:santa: North Pole & Elves (14)](#north-pole)
+[:computer: Computers & VM (22)](#computers) | [:lock: Security & Crypto (18)](#security) | [:compass: Travel & Navigation (15)](#travel) | [:ocean: Submarine & Ocean (9)](#submarine) | [:package: Logistics & Factory (17)](#logistics) | [:game_die: Games & Puzzles (12)](#games) | [:satellite: Signals & Communications (7)](#communications) | [:evergreen_tree: Nature & Expedition (11)](#nature) | [:santa: North Pole & Elves (14)](#north-pole)
 
 <a id="computers"></a>
 ## :computer: Computers & VM (22)
@@ -35,7 +35,7 @@ _Intcode, assembly, registers, circuits, memory, disks, and hardware_
 | [2026](/src/aoc/year_2026/) | 09 | [Peaceful Parlor](http://www.adventofcode.com/2026/day/9) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_09.clj](/src/aoc/year_2026/day_09.clj) | [backtracking](/doc/tags/backtracking.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md) |
 
 <a id="security"></a>
-## :lock: Security & Crypto (17)
+## :lock: Security & Crypto (18)
 
 _Passwords, passphrases, MD5/hashing, keypads, locks, and ciphers_
 
@@ -58,6 +58,7 @@ _Passwords, passphrases, MD5/hashing, keypads, locks, and ciphers_
 | [2020](/src/aoc/year_2020/) | 25 | [Combo Breaker](http://www.adventofcode.com/2020/day/25) | :snowflake: :snowflake: | :star2: :star2: | [day_25.clj](/src/aoc/year_2020/day_25.clj) | [cryptography](/doc/tags/cryptography.md), [modular-algebra](/doc/tags/modular-algebra.md) |
 | [2024](/src/aoc/year_2024/) | 25 | [Code Chronicle](http://www.adventofcode.com/2024/day/25) | :snowflake: | :star2: :star2: | [day_25.clj](/src/aoc/year_2024/day_25.clj) | [transpose](/doc/tags/transpose.md) |
 | [2025](/src/aoc/year_2025/) | 01 | [Secret Entrance](http://www.adventofcode.com/2025/day/1) | :snowflake: :snowflake: | :star2: :star2: | [day_01.clj](/src/aoc/year_2025/day_01.clj) | [modular-algebra](/doc/tags/modular-algebra.md) |
+| [2026](/src/aoc/year_2026/) | 08 | [Word Pass](https://adventofcode.com/2026/day/8) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_08.clj](/src/aoc/year_2026/day_08.clj) | [formula](/doc/tags/formula.md), [math](/doc/tags/math.md), [recursion](/doc/tags/recursion.md), [string](/doc/tags/string.md) |
 
 <a id="travel"></a>
 ## :compass: Travel & Navigation (15)
