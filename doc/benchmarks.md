@@ -2,15 +2,15 @@
 
 [Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md) | [By Tag](/doc/tags/README.md)
 
-_Measured on Linux amd64 · OpenJDK 64-Bit Server VM 25.0.5.1 · Clojure 1.12.2 · 20 CPUs · Updated 2026-12-08 (pre-loaded inputs; Criterium for < 50 ms, warmed sampling for slower puzzles)_
+_Measured on Linux amd64 · OpenJDK 64-Bit Server VM 25.0.5.1 · Clojure 1.12.2 · 20 CPUs · Updated 2026-12-09 (pre-loaded inputs; Criterium for < 50 ms, warmed sampling for slower puzzles)_
 
-## Summary (120/120 solutions — total 58.56 s)
+## Summary (124/124 solutions — total 59.06 s)
 
 | Vibe | Tier | Range | Solutions |
 |:---:|:---|:---|---:|
-| :zap: | Instant | < 10 ms | 72 |
-| :rocket: | Fast | 10–50 ms | 21 |
-| :runner: | Brisk | 50–500 ms | 14 |
+| :zap: | Instant | < 10 ms | 73 |
+| :rocket: | Fast | 10–50 ms | 23 |
+| :runner: | Brisk | 50–500 ms | 15 |
 | :walking: | Moderate | 500–1000 ms | 7 |
 | :turtle: | Slow | 1–2 s | 2 |
 | :snail: | Glacial | 2 s+ | 4 |
@@ -30,7 +30,7 @@ _Measured on Linux amd64 · OpenJDK 64-Bit Server VM 25.0.5.1 · Clojure 1.12.2 
 | 9 | [2025](/src/aoc/year_2025/) | 09 | [Movie Theater](http://www.adventofcode.com/2025/day/9) | [:game_die:](/doc/themes.md#games) | 815.04 ms | :walking: | [day_09.clj](/src/aoc/year_2025/day_09.clj) | [geometry](/doc/tags/geometry.md), [polygon](/doc/tags/polygon.md) |
 | 10 | [2024](/src/aoc/year_2024/) | 06 | [Guard Gallivant](http://www.adventofcode.com/2024/day/6) | [:santa:](/doc/themes.md#north-pole) | 728.04 ms | :walking: | [day_06.clj](/src/aoc/year_2024/day_06.clj) | [grid](/doc/tags/grid.md), [traversal](/doc/tags/traversal.md) |
 
-[2015 (13)](#y2015) | [2016 (14)](#y2016) | [2017 (11)](#y2017) | [2018 (6)](#y2018) | [2019 (4)](#y2019) | [2020 (12)](#y2020) | [2021 (11)](#y2021) | [2022 (11)](#y2022) | [2023 (10)](#y2023) | [2024 (12)](#y2024) | [2025 (12)](#y2025) | [2026 (4)](#y2026)
+[2015 (13)](#y2015) | [2016 (14)](#y2016) | [2017 (11)](#y2017) | [2018 (6)](#y2018) | [2019 (4)](#y2019) | [2020 (12)](#y2020) | [2021 (11)](#y2021) | [2022 (11)](#y2022) | [2023 (10)](#y2023) | [2024 (12)](#y2024) | [2025 (12)](#y2025) | [2026 (8)](#y2026)
 
 <a id="y2015"></a>
 ## 2015 (13 solutions — 4.11 s)
@@ -215,7 +215,7 @@ _Measured on Linux amd64 · OpenJDK 64-Bit Server VM 25.0.5.1 · Clojure 1.12.2 
 | 12 | [Christmas Tree Farm](http://www.adventofcode.com/2025/day/12) | [:evergreen_tree:](/doc/themes.md#nature) | 2.08 ms | :zap: | [day_12.clj](/src/aoc/year_2025/day_12.clj) |
 
 <a id="y2026"></a>
-## 2026 (4 solutions — 28.08 ms)
+## 2026 (8 solutions — 525.03 ms)
 
 | Day | Problem | Theme | Time | Vibe | Links |
 |:---:|:---|:---:|---:|:---:|:---:|
@@ -223,4 +223,8 @@ _Measured on Linux amd64 · OpenJDK 64-Bit Server VM 25.0.5.1 · Clojure 1.12.2 
 | 02 | [Fulminating Farmland](http://www.adventofcode.com/2026/day/2) | [:evergreen_tree:](/doc/themes.md#nature) | 1.01 ms | :zap: | [day_02.clj](/src/aoc/year_2026/day_02.clj) |
 | 03 | [Foggy Forest](http://www.adventofcode.com/2026/day/3) | [:evergreen_tree:](/doc/themes.md#nature) | 25.03 ms | :rocket: | [day_03.clj](/src/aoc/year_2026/day_03.clj) |
 | 04 | [Perilous Pier](http://www.adventofcode.com/2026/day/4) | [:ocean:](/doc/themes.md#submarine) | 1.53 ms | :zap: | [day_04.clj](/src/aoc/year_2026/day_04.clj) |
+| 05 | [Rhythmic Factory](http://www.adventofcode.com/2026/day/5) | [:package:](/doc/themes.md#logistics) | 11.11 ms | :rocket: | [day_05.clj](/src/aoc/year_2026/day_05.clj) |
+| 06 | [Obscured Airfield](http://www.adventofcode.com/2026/day/6) | [:compass:](/doc/themes.md#travel) | 6.54 ms | :zap: | [day_06.clj](/src/aoc/year_2026/day_06.clj) |
+| 07 | [Lava Flows](http://www.adventofcode.com/2026/day/7) | [:evergreen_tree:](/doc/themes.md#nature) | 41.66 ms | :rocket: | [day_07.clj](/src/aoc/year_2026/day_07.clj) |
+| 09 | [Peaceful Parlor](http://www.adventofcode.com/2026/day/9) | [:computer:](/doc/themes.md#computers) | 437.65 ms | :runner: | [day_09.clj](/src/aoc/year_2026/day_09.clj) |
 

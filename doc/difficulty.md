@@ -2,7 +2,7 @@
 
 [Home](/README.md) | [By Theme](/doc/themes.md) | [By Tag](/doc/tags/README.md) | [Benchmarks](/doc/benchmarks.md)
 
-[XS (36)](#xs) | [S (34)](#s) | [M (30)](#m) | [L (16)](#l) | [XL (3)](#xl) | [TODO (1)](#todo)
+[XS (36)](#xs) | [S (34)](#s) | [M (32)](#m) | [L (18)](#l) | [XL (3)](#xl) | [TODO (1)](#todo)
 
 <a id="xs"></a>
 ## XS :snowflake: (36)
@@ -87,7 +87,7 @@
 | [2026](/src/aoc/year_2026/) | 02 | [Fulminating Farmland](http://www.adventofcode.com/2026/day/2) | [:evergreen_tree:](/doc/themes.md#nature) | :star2: :star2: | [day_02.clj](/src/aoc/year_2026/day_02.clj) | [distance](/doc/tags/distance.md), [modular-algebra](/doc/tags/modular-algebra.md) |
 
 <a id="m"></a>
-## M :snowflake: :snowflake: :snowflake: (30)
+## M :snowflake: :snowflake: :snowflake: (32)
 
 | Year | Day | Problem | Theme | Stars | Links | Tags |
 |:---:|:---:|:---|:---:|:---:|:---:|:---|
@@ -121,9 +121,11 @@
 | [2025](/src/aoc/year_2025/) | 11 | [Reactor](http://www.adventofcode.com/2025/day/11) | [:package:](/doc/themes.md#logistics) | :star2: :star2: | [day_11.clj](/src/aoc/year_2025/day_11.clj) | [dag](/doc/tags/dag.md), [dynamic-programming](/doc/tags/dynamic-programming.md), [graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md) |
 | [2026](/src/aoc/year_2026/) | 03 | [Foggy Forest](http://www.adventofcode.com/2026/day/3) | [:evergreen_tree:](/doc/themes.md#nature) | :star2: :star2: | [day_03.clj](/src/aoc/year_2026/day_03.clj) | [grid](/doc/tags/grid.md) |
 | [2026](/src/aoc/year_2026/) | 04 | [Perilous Pier](http://www.adventofcode.com/2026/day/4) | [:ocean:](/doc/themes.md#submarine) | :star2: :star2: | [day_04.clj](/src/aoc/year_2026/day_04.clj) | [string](/doc/tags/string.md), [validation](/doc/tags/validation.md) |
+| [2026](/src/aoc/year_2026/) | 05 | [Rhythmic Factory](http://www.adventofcode.com/2026/day/5) | [:package:](/doc/themes.md#logistics) | :star2: :star2: | [day_05.clj](/src/aoc/year_2026/day_05.clj) | [graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md), [parsing](/doc/tags/parsing.md), [traversal](/doc/tags/traversal.md) |
+| [2026](/src/aoc/year_2026/) | 06 | [Obscured Airfield](http://www.adventofcode.com/2026/day/6) | [:compass:](/doc/themes.md#travel) | :star2: :star2: | [day_06.clj](/src/aoc/year_2026/day_06.clj) | [geometry](/doc/tags/geometry.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [traversal](/doc/tags/traversal.md) |
 
 <a id="l"></a>
-## L :snowflake: :snowflake: :snowflake: :snowflake: (16)
+## L :snowflake: :snowflake: :snowflake: :snowflake: (18)
 
 | Year | Day | Problem | Theme | Stars | Links | Tags |
 |:---:|:---:|:---|:---:|:---:|:---:|:---|
@@ -143,6 +145,8 @@
 | [2025](/src/aoc/year_2025/) | 07 | [Laboratories](http://www.adventofcode.com/2025/day/7) | [:computer:](/doc/themes.md#computers) | :star2: :star2: | [day_07.clj](/src/aoc/year_2025/day_07.clj) | [dynamic-programming](/doc/tags/dynamic-programming.md), [grid](/doc/tags/grid.md) |
 | [2025](/src/aoc/year_2025/) | 09 | [Movie Theater](http://www.adventofcode.com/2025/day/9) | [:game_die:](/doc/themes.md#games) | :star2: :star2: | [day_09.clj](/src/aoc/year_2025/day_09.clj) | [geometry](/doc/tags/geometry.md), [polygon](/doc/tags/polygon.md) |
 | [2025](/src/aoc/year_2025/) | 12 | [Christmas Tree Farm](http://www.adventofcode.com/2025/day/12) | [:evergreen_tree:](/doc/themes.md#nature) | :star2: :star2: | [day_12.clj](/src/aoc/year_2025/day_12.clj) | [backtracking](/doc/tags/backtracking.md), [geometry](/doc/tags/geometry.md) |
+| [2026](/src/aoc/year_2026/) | 07 | [Lava Flows](http://www.adventofcode.com/2026/day/7) | [:evergreen_tree:](/doc/themes.md#nature) | :star2: :star2: | [day_07.clj](/src/aoc/year_2026/day_07.clj) | [dag](/doc/tags/dag.md), [graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md), [math](/doc/tags/math.md), [parsing](/doc/tags/parsing.md), [topological-sort](/doc/tags/topological-sort.md) |
+| [2026](/src/aoc/year_2026/) | 09 | [Peaceful Parlor](http://www.adventofcode.com/2026/day/9) | [:computer:](/doc/themes.md#computers) | :star2: :star2: | [day_09.clj](/src/aoc/year_2026/day_09.clj) | [backtracking](/doc/tags/backtracking.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md) |
 
 <a id="xl"></a>
 ## XL :snowflake: :snowflake: :snowflake: :snowflake: :snowflake: (3)

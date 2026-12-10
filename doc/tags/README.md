@@ -6,7 +6,7 @@
 |:---|---:|
 | [array](/doc/tags/array.md) | 2 |
 | [assembly](/doc/tags/assembly.md) | 1 |
-| [backtracking](/doc/tags/backtracking.md) | 2 |
+| [backtracking](/doc/tags/backtracking.md) | 3 |
 | [bignum](/doc/tags/bignum.md) | 1 |
 | [binary-decomposition](/doc/tags/binary-decomposition.md) | 1 |
 | [bitwise](/doc/tags/bitwise.md) | 1 |
@@ -14,7 +14,7 @@
 | [checksum](/doc/tags/checksum.md) | 2 |
 | [combinatorics](/doc/tags/combinatorics.md) | 1 |
 | [cryptography](/doc/tags/cryptography.md) | 1 |
-| [dag](/doc/tags/dag.md) | 2 |
+| [dag](/doc/tags/dag.md) | 3 |
 | [decoding](/doc/tags/decoding.md) | 1 |
 | [distance](/doc/tags/distance.md) | 1 |
 | [dynamic-programming](/doc/tags/dynamic-programming.md) | 3 |
@@ -22,22 +22,22 @@
 | [flood-fill](/doc/tags/flood-fill.md) | 1 |
 | [formula](/doc/tags/formula.md) | 2 |
 | [frequency](/doc/tags/frequency.md) | 8 |
-| [geometry](/doc/tags/geometry.md) | 6 |
-| [graph](/doc/tags/graph.md) | 13 |
+| [geometry](/doc/tags/geometry.md) | 7 |
+| [graph](/doc/tags/graph.md) | 17 |
 | [greedy](/doc/tags/greedy.md) | 1 |
-| [grid](/doc/tags/grid.md) | 20 |
+| [grid](/doc/tags/grid.md) | 22 |
 | [grouping](/doc/tags/grouping.md) | 1 |
 | [hashing](/doc/tags/hashing.md) | 4 |
 | [indexed](/doc/tags/indexed.md) | 1 |
 | [infinite-sequence](/doc/tags/infinite-sequence.md) | 1 |
 | [intcode](/doc/tags/intcode.md) | 1 |
-| [jaal](/doc/tags/jaal.md) | 12 |
+| [jaal](/doc/tags/jaal.md) | 16 |
 | [json](/doc/tags/json.md) | 1 |
 | [k-core](/doc/tags/k-core.md) | 1 |
 | [kruskal](/doc/tags/kruskal.md) | 1 |
 | [lcm](/doc/tags/lcm.md) | 1 |
 | [map](/doc/tags/map.md) | 2 |
-| [math](/doc/tags/math.md) | 5 |
+| [math](/doc/tags/math.md) | 6 |
 | [matrix](/doc/tags/matrix.md) | 3 |
 | [md5](/doc/tags/md5.md) | 3 |
 | [memoization](/doc/tags/memoization.md) | 2 |
@@ -50,7 +50,7 @@
 | [opcode](/doc/tags/opcode.md) | 2 |
 | [parens](/doc/tags/parens.md) | 1 |
 | [parity-matching](/doc/tags/parity-matching.md) | 1 |
-| [parsing](/doc/tags/parsing.md) | 8 |
+| [parsing](/doc/tags/parsing.md) | 10 |
 | [partition](/doc/tags/partition.md) | 4 |
 | [pattern-matching](/doc/tags/pattern-matching.md) | 3 |
 | [pen-and-paper](/doc/tags/pen-and-paper.md) | 1 |
@@ -73,9 +73,9 @@
 | [string](/doc/tags/string.md) | 8 |
 | [tabular](/doc/tags/tabular.md) | 1 |
 | [time](/doc/tags/time.md) | 1 |
-| [topological-sort](/doc/tags/topological-sort.md) | 4 |
+| [topological-sort](/doc/tags/topological-sort.md) | 5 |
 | [transpose](/doc/tags/transpose.md) | 3 |
-| [traversal](/doc/tags/traversal.md) | 3 |
+| [traversal](/doc/tags/traversal.md) | 5 |
 | [tree](/doc/tags/tree.md) | 3 |
 | [tricky](/doc/tags/tricky.md) | 3 |
 | [tsp](/doc/tags/tsp.md) | 1 |

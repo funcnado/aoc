@@ -1,4 +1,4 @@
-# Tag: `grid` (20)
+# Tag: `grid` (22)
 
 [Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md) | [Benchmarks](/doc/benchmarks.md)
 
@@ -24,3 +24,5 @@
 | [2025](/src/aoc/year_2025/) | 04 | [Printing Department](http://www.adventofcode.com/2025/day/4) | [:package:](/doc/themes.md#logistics) | :snowflake: :snowflake: | :star2: :star2: | [day_04.clj](/src/aoc/year_2025/day_04.clj) | [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [k-core](/doc/tags/k-core.md) |
 | [2025](/src/aoc/year_2025/) | 07 | [Laboratories](http://www.adventofcode.com/2025/day/7) | [:computer:](/doc/themes.md#computers) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_07.clj](/src/aoc/year_2025/day_07.clj) | [dynamic-programming](/doc/tags/dynamic-programming.md), [grid](/doc/tags/grid.md) |
 | [2026](/src/aoc/year_2026/) | 03 | [Foggy Forest](http://www.adventofcode.com/2026/day/3) | [:evergreen_tree:](/doc/themes.md#nature) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_03.clj](/src/aoc/year_2026/day_03.clj) | [grid](/doc/tags/grid.md) |
+| [2026](/src/aoc/year_2026/) | 06 | [Obscured Airfield](http://www.adventofcode.com/2026/day/6) | [:compass:](/doc/themes.md#travel) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_06.clj](/src/aoc/year_2026/day_06.clj) | [geometry](/doc/tags/geometry.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [traversal](/doc/tags/traversal.md) |
+| [2026](/src/aoc/year_2026/) | 09 | [Peaceful Parlor](http://www.adventofcode.com/2026/day/9) | [:computer:](/doc/themes.md#computers) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_09.clj](/src/aoc/year_2026/day_09.clj) | [backtracking](/doc/tags/backtracking.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md) |

@@ -1,6 +1,8 @@
 {:aliases {:clj-paths ["src"],
            :resource-paths ["resources"],
            :dev {:extra-deps {zprint/zprint {:mvn/version "1.3.0"}}},
+           :fmt {:extra-deps {zprint/zprint {:mvn/version "1.3.0"}},
+                 :main-opts  ["-m" "aoc.meta.format"]},
            :test {:exec-args   {},
                   :exec-fn     kaocha.runner/exec-fn,
                   :extra-deps  {lambdaisland/kaocha {:mvn/version

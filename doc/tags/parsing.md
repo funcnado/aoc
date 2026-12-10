@@ -1,4 +1,4 @@
-# Tag: `parsing` (8)
+# Tag: `parsing` (10)
 
 [Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md) | [Benchmarks](/doc/benchmarks.md)
 
@@ -12,3 +12,5 @@
 | [2022](/src/aoc/year_2022/) | 05 | [Supply Stacks](http://www.adventofcode.com/2022/day/5) | [:package:](/doc/themes.md#logistics) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_05.clj](/src/aoc/year_2022/day_05.clj) | [parsing](/doc/tags/parsing.md), [stack](/doc/tags/stack.md), [string](/doc/tags/string.md) |
 | [2023](/src/aoc/year_2023/) | 02 | [Cube Conundrum](http://www.adventofcode.com/2023/day/2) | [:game_die:](/doc/themes.md#games) | :snowflake: :snowflake: | :star2: :star2: | [day_02.clj](/src/aoc/year_2023/day_02.clj) | [parsing](/doc/tags/parsing.md) |
 | [2025](/src/aoc/year_2025/) | 06 | [Trash Compactor](http://www.adventofcode.com/2025/day/6) | [:package:](/doc/themes.md#logistics) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_06.clj](/src/aoc/year_2025/day_06.clj) | [parsing](/doc/tags/parsing.md), [transpose](/doc/tags/transpose.md) |
+| [2026](/src/aoc/year_2026/) | 05 | [Rhythmic Factory](http://www.adventofcode.com/2026/day/5) | [:package:](/doc/themes.md#logistics) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_05.clj](/src/aoc/year_2026/day_05.clj) | [graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md), [parsing](/doc/tags/parsing.md), [traversal](/doc/tags/traversal.md) |
+| [2026](/src/aoc/year_2026/) | 07 | [Lava Flows](http://www.adventofcode.com/2026/day/7) | [:evergreen_tree:](/doc/themes.md#nature) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_07.clj](/src/aoc/year_2026/day_07.clj) | [dag](/doc/tags/dag.md), [graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md), [math](/doc/tags/math.md), [parsing](/doc/tags/parsing.md), [topological-sort](/doc/tags/topological-sort.md) |

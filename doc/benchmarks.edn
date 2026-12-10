@@ -3,7 +3,7 @@
   :jvm "OpenJDK 64-Bit Server VM 25.0.5.1",
   :clojure "1.12.2",
   :cpus 20,
-  :updated "2026-12-08"},
+  :updated "2026-12-09"},
  :results
  {[2015 1]
   {:mean-ms 1.1284,
@@ -650,4 +650,28 @@
   {:mean-ms 1.527,
    :lower-q-ms 1.2486,
    :upper-q-ms 1.8792,
-   :method :criterium}}}
+   :method :criterium},
+  [2026 5]
+  {:mean-ms 11.1072,
+   :lower-q-ms 10.1399,
+   :upper-q-ms 13.3875,
+   :method :criterium},
+  [2026 6]
+  {:mean-ms 6.5379,
+   :lower-q-ms 5.9769,
+   :upper-q-ms 7.7534,
+   :method :criterium},
+  [2026 7]
+  {:mean-ms 41.656,
+   :median-ms 38.0976,
+   :min-ms 30.9457,
+   :max-ms 66.9471,
+   :samples 5,
+   :method :sampled},
+  [2026 9]
+  {:mean-ms 437.648,
+   :median-ms 448.9176,
+   :min-ms 404.4037,
+   :max-ms 459.6227,
+   :samples 3,
+   :method :sampled}}}
