@@ -662,10 +662,10 @@
    :upper-q-ms 7.7534,
    :method :criterium},
   [2026 7]
-  {:mean-ms 41.656,
-   :median-ms 38.0976,
-   :min-ms 30.9457,
-   :max-ms 66.9471,
+  {:mean-ms 41.7466,
+   :median-ms 45.0422,
+   :min-ms 30.5041,
+   :max-ms 50.1912,
    :samples 5,
    :method :sampled},
   [2026 8]
