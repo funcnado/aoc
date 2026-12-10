@@ -1,4 +1,4 @@
-# Tag: `slow` (7)
+# Tag: `slow` (8)
 
 [Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md) | [Benchmarks](/doc/benchmarks.md)
 
@@ -11,3 +11,4 @@
 | [2016](/src/aoc/year_2016/) | 18 | [Like a Rogue](http://www.adventofcode.com/2016/day/18) | [:game_die:](/doc/themes.md#games) | :snowflake: | :star2: :star2: | [day_18.clj](/src/aoc/year_2016/day_18.clj) | [needs-improvement](/doc/tags/needs-improvement.md), [partition](/doc/tags/partition.md), [slow](/doc/tags/slow.md) |
 | [2017](/src/aoc/year_2017/) | 25 | [The Halting Problem](http://www.adventofcode.com/2017/day/25) | [:computer:](/doc/themes.md#computers) |  | :star2: :star2: | [day_25.clj](/src/aoc/year_2017/day_25.clj) | [parsing](/doc/tags/parsing.md), [slow](/doc/tags/slow.md), [state-machine](/doc/tags/state-machine.md) |
 | [2021](/src/aoc/year_2021/) | 25 | [Sea Cucumber](http://www.adventofcode.com/2021/day/25) | [:ocean:](/doc/themes.md#submarine) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_25.clj](/src/aoc/year_2021/day_25.clj) | [simulation](/doc/tags/simulation.md), [slow](/doc/tags/slow.md) |
+| [2026](/src/aoc/year_2026/) | 10 | [Icy Expanse](https://adventofcode.com/2026/day/10) | [:compass:](/doc/themes.md#travel) | :snowflake: :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_10.clj](/src/aoc/year_2026/day_10.clj) | [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [matching](/doc/tags/matching.md), [search](/doc/tags/search.md), [slow](/doc/tags/slow.md) |

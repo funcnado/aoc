@@ -1,4 +1,4 @@
-# Tag: `jaal` (16)
+# Tag: `jaal` (17)
 
 [Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md) | [Benchmarks](/doc/benchmarks.md)
 
@@ -20,3 +20,4 @@
 | [2026](/src/aoc/year_2026/) | 06 | [Obscured Airfield](http://www.adventofcode.com/2026/day/6) | [:compass:](/doc/themes.md#travel) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_06.clj](/src/aoc/year_2026/day_06.clj) | [geometry](/doc/tags/geometry.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [traversal](/doc/tags/traversal.md) |
 | [2026](/src/aoc/year_2026/) | 07 | [Lava Flows](http://www.adventofcode.com/2026/day/7) | [:evergreen_tree:](/doc/themes.md#nature) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_07.clj](/src/aoc/year_2026/day_07.clj) | [dag](/doc/tags/dag.md), [graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md), [math](/doc/tags/math.md), [parsing](/doc/tags/parsing.md), [topological-sort](/doc/tags/topological-sort.md) |
 | [2026](/src/aoc/year_2026/) | 09 | [Peaceful Parlor](http://www.adventofcode.com/2026/day/9) | [:computer:](/doc/themes.md#computers) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_09.clj](/src/aoc/year_2026/day_09.clj) | [backtracking](/doc/tags/backtracking.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md) |
+| [2026](/src/aoc/year_2026/) | 10 | [Icy Expanse](https://adventofcode.com/2026/day/10) | [:compass:](/doc/themes.md#travel) | :snowflake: :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_10.clj](/src/aoc/year_2026/day_10.clj) | [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [matching](/doc/tags/matching.md), [search](/doc/tags/search.md), [slow](/doc/tags/slow.md) |

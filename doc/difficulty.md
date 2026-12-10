@@ -2,7 +2,7 @@
 
 [Home](/README.md) | [By Theme](/doc/themes.md) | [By Tag](/doc/tags/README.md) | [Benchmarks](/doc/benchmarks.md)
 
-[XS (36)](#xs) | [S (34)](#s) | [M (33)](#m) | [L (18)](#l) | [XL (3)](#xl) | [TODO (1)](#todo)
+[XS (36)](#xs) | [S (34)](#s) | [M (33)](#m) | [L (18)](#l) | [XL (4)](#xl) | [TODO (1)](#todo)
 
 <a id="xs"></a>
 ## XS :snowflake: (36)
@@ -150,13 +150,14 @@
 | [2026](/src/aoc/year_2026/) | 09 | [Peaceful Parlor](http://www.adventofcode.com/2026/day/9) | [:computer:](/doc/themes.md#computers) | :star2: :star2: | [day_09.clj](/src/aoc/year_2026/day_09.clj) | [backtracking](/doc/tags/backtracking.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md) |
 
 <a id="xl"></a>
-## XL :snowflake: :snowflake: :snowflake: :snowflake: :snowflake: (3)
+## XL :snowflake: :snowflake: :snowflake: :snowflake: :snowflake: (4)
 
 | Year | Day | Problem | Theme | Stars | Links | Tags |
 |:---:|:---:|:---|:---:|:---:|:---:|:---|
 | [2018](/src/aoc/year_2018/) | 07 | [The Sum of Its Parts](http://www.adventofcode.com/2018/day/7) | [:package:](/doc/themes.md#logistics) | :star: | [day_07.clj](/src/aoc/year_2018/day_07.clj) | [graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md), [topological-sort](/doc/tags/topological-sort.md) |
 | [2023](/src/aoc/year_2023/) | 05 | [If You Give A Seed A Fertilizer](http://www.adventofcode.com/2023/day/5) | [:evergreen_tree:](/doc/themes.md#nature) | :star2: :star2: | [day_05.clj](/src/aoc/year_2023/day_05.clj) | [needs-improvement](/doc/tags/needs-improvement.md), [range](/doc/tags/range.md) |
 | [2025](/src/aoc/year_2025/) | 10 | [Factory](http://www.adventofcode.com/2025/day/10) | [:package:](/doc/themes.md#logistics) | :star2: :star2: | [day_10.clj](/src/aoc/year_2025/day_10.clj) | [binary-decomposition](/doc/tags/binary-decomposition.md), [parity-matching](/doc/tags/parity-matching.md), [tricky](/doc/tags/tricky.md) |
+| [2026](/src/aoc/year_2026/) | 10 | [Icy Expanse](https://adventofcode.com/2026/day/10) | [:compass:](/doc/themes.md#travel) | :star2: :star2: | [day_10.clj](/src/aoc/year_2026/day_10.clj) | [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [matching](/doc/tags/matching.md), [search](/doc/tags/search.md), [slow](/doc/tags/slow.md) |
 
 <a id="todo"></a>
 ## TODO (1)

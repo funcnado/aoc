@@ -2,7 +2,7 @@
 
 [Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Tag](/doc/tags/README.md) | [Benchmarks](/doc/benchmarks.md)
 
-[:computer: Computers & VM (22)](#computers) | [:lock: Security & Crypto (18)](#security) | [:compass: Travel & Navigation (15)](#travel) | [:ocean: Submarine & Ocean (9)](#submarine) | [:package: Logistics & Factory (17)](#logistics) | [:game_die: Games & Puzzles (12)](#games) | [:satellite: Signals & Communications (7)](#communications) | [:evergreen_tree: Nature & Expedition (11)](#nature) | [:santa: North Pole & Elves (14)](#north-pole)
+[:computer: Computers & VM (22)](#computers) | [:lock: Security & Crypto (18)](#security) | [:compass: Travel & Navigation (16)](#travel) | [:ocean: Submarine & Ocean (9)](#submarine) | [:package: Logistics & Factory (17)](#logistics) | [:game_die: Games & Puzzles (12)](#games) | [:satellite: Signals & Communications (7)](#communications) | [:evergreen_tree: Nature & Expedition (11)](#nature) | [:santa: North Pole & Elves (14)](#north-pole)
 
 <a id="computers"></a>
 ## :computer: Computers & VM (22)
@@ -61,7 +61,7 @@ _Passwords, passphrases, MD5/hashing, keypads, locks, and ciphers_
 | [2026](/src/aoc/year_2026/) | 08 | [Word Pass](https://adventofcode.com/2026/day/8) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_08.clj](/src/aoc/year_2026/day_08.clj) | [formula](/doc/tags/formula.md), [math](/doc/tags/math.md), [recursion](/doc/tags/recursion.md), [string](/doc/tags/string.md) |
 
 <a id="travel"></a>
-## :compass: Travel & Navigation (15)
+## :compass: Travel & Navigation (16)
 
 _Sleigh routes, taxis, flights, passports, trails, bridges, and rockets_
 
@@ -82,6 +82,7 @@ _Sleigh routes, taxis, flights, passports, trails, bridges, and rockets_
 | [2024](/src/aoc/year_2024/) | 07 | [Bridge Repair](http://www.adventofcode.com/2024/day/7) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_07.clj](/src/aoc/year_2024/day_07.clj) | [backtracking](/doc/tags/backtracking.md), [math](/doc/tags/math.md), [needs-improvement](/doc/tags/needs-improvement.md) |
 | [2024](/src/aoc/year_2024/) | 10 | [Hoof It](http://www.adventofcode.com/2024/day/10) | :snowflake: :snowflake: | :star2: :star2: | [day_10.clj](/src/aoc/year_2024/day_10.clj) | [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [traversal](/doc/tags/traversal.md) |
 | [2026](/src/aoc/year_2026/) | 06 | [Obscured Airfield](http://www.adventofcode.com/2026/day/6) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_06.clj](/src/aoc/year_2026/day_06.clj) | [geometry](/doc/tags/geometry.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [traversal](/doc/tags/traversal.md) |
+| [2026](/src/aoc/year_2026/) | 10 | [Icy Expanse](https://adventofcode.com/2026/day/10) | :snowflake: :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_10.clj](/src/aoc/year_2026/day_10.clj) | [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [matching](/doc/tags/matching.md), [search](/doc/tags/search.md), [slow](/doc/tags/slow.md) |
 
 <a id="submarine"></a>
 ## :ocean: Submarine & Ocean (9)

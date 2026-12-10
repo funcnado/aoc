@@ -1,4 +1,4 @@
-# Solutions by Tag (79 tags)
+# Solutions by Tag (81 tags)
 
 [Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md) | [Benchmarks](/doc/benchmarks.md)
 
@@ -23,20 +23,21 @@
 | [formula](/doc/tags/formula.md) | 3 |
 | [frequency](/doc/tags/frequency.md) | 8 |
 | [geometry](/doc/tags/geometry.md) | 7 |
-| [graph](/doc/tags/graph.md) | 17 |
+| [graph](/doc/tags/graph.md) | 18 |
 | [greedy](/doc/tags/greedy.md) | 1 |
-| [grid](/doc/tags/grid.md) | 22 |
+| [grid](/doc/tags/grid.md) | 23 |
 | [grouping](/doc/tags/grouping.md) | 1 |
 | [hashing](/doc/tags/hashing.md) | 4 |
 | [indexed](/doc/tags/indexed.md) | 1 |
 | [infinite-sequence](/doc/tags/infinite-sequence.md) | 1 |
 | [intcode](/doc/tags/intcode.md) | 1 |
-| [jaal](/doc/tags/jaal.md) | 16 |
+| [jaal](/doc/tags/jaal.md) | 17 |
 | [json](/doc/tags/json.md) | 1 |
 | [k-core](/doc/tags/k-core.md) | 1 |
 | [kruskal](/doc/tags/kruskal.md) | 1 |
 | [lcm](/doc/tags/lcm.md) | 1 |
 | [map](/doc/tags/map.md) | 2 |
+| [matching](/doc/tags/matching.md) | 1 |
 | [math](/doc/tags/math.md) | 7 |
 | [matrix](/doc/tags/matrix.md) | 3 |
 | [md5](/doc/tags/md5.md) | 3 |
@@ -60,11 +61,12 @@
 | [recursion](/doc/tags/recursion.md) | 3 |
 | [reduction](/doc/tags/reduction.md) | 5 |
 | [regex](/doc/tags/regex.md) | 4 |
+| [search](/doc/tags/search.md) | 1 |
 | [sequence](/doc/tags/sequence.md) | 4 |
 | [set](/doc/tags/set.md) | 7 |
 | [simulation](/doc/tags/simulation.md) | 4 |
 | [sliding-window](/doc/tags/sliding-window.md) | 2 |
-| [slow](/doc/tags/slow.md) | 7 |
+| [slow](/doc/tags/slow.md) | 8 |
 | [sorting](/doc/tags/sorting.md) | 3 |
 | [spiral](/doc/tags/spiral.md) | 1 |
 | [stack](/doc/tags/stack.md) | 3 |
