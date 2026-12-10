@@ -24,44 +24,47 @@
   (let [rows (->> (str/split-lines raw-input)
                   (mapv (fn [line]
                           (mapv #(Character/getNumericValue (char %)) line))))
-        g    (grid/to-graph
-              (grid/from-2d rows {:kind      :directed
-                                  :topology  :rook
-                                  :can-move? (fn [h1 h2] (= (inc h1) h2))}))]
-    {:graph      g
-     :dag        (dag/from-graph g)
+        g    (grid/to-graph (grid/from-2d rows
+                                          {:kind      :directed,
+                                           :topology  :rook,
+                                           :can-move? (fn [h1 h2]
+                                                        (= (inc h1) h2))}))]
+    {:graph      g,
+     :dag        (dag/from-graph g),
      :trailheads (keep (fn [[u h]] (when (zero? h) u)) (:nodes g))}))
 
 (defn part-1
   "Sum of distinct height-9 peaks reachable from each trailhead."
   [{:keys [graph trailheads]}]
   (reduce (fn [acc h]
-            (+ acc (count (filter #(= 9 (jaal/node-data graph %))
-                                  (trav/bfs graph h)))))
-          0
-          trailheads))
+            (+ acc
+               (count (filter #(= 9 (jaal/node-data graph %))
+                        (trav/bfs graph h)))))
+    0
+    trailheads))
 
 (defn part-2
   "Total number of distinct hiking trails from all trailheads to height-9 peaks."
   [{:keys [graph dag trailheads]}]
   (reduce (fn [acc h]
             (let [peaks (filter #(= 9 (jaal/node-data graph %))
-                                (trav/bfs graph h))]
+                          (trav/bfs graph h))]
               (reduce (fn [s p] (+ s (dag/path-count dag h p))) acc peaks)))
-          0
-          trailheads))
+    0
+    trailheads))
 
 (def solve (io/generic-solver part-1 part-2 parse))
-
-(rcf/tests
- (or (not (io/input-exists? 2024 10))
-     (= (solve (io/read-input-data 2024 10))
-        [617 1477])) := true)
 
 (comment
   "<Explore>"
   (def raw-input (io/read-input-data 2024 10))
-
   (parse raw-input)
   (time (solve raw-input))
   "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
+(rcf/tests
+ (or (not (io/input-exists? 2024 10))
+     (= (solve (io/read-input-data 2024 10))
+        [617 1477])) := true)

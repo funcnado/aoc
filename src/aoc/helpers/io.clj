@@ -33,8 +33,7 @@
 (defn line
   "Extracts the single line of s. If `by` is given, then it
    transforms each lines accordingly"
-  ([by s]
-   (by (str/trim s)))
+  ([by s] (by (str/trim s)))
   ([s] (line identity s)))
 
 (defn collect-ints
@@ -56,8 +55,7 @@
    Runs [part-1 part-2] in parallel over the parsed input."
   [part-1 part-2 parse]
   (fn [input]
-    (let [data (parse input)]
-      (vec (pmap #(% data) [part-1 part-2])))))
+    (let [data (parse input)] (vec (pmap #(% data) [part-1 part-2])))))
 
 ;!zprint {:format :off}
 (rcf/enable! false)

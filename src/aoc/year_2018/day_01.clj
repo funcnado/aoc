@@ -32,7 +32,7 @@
                        (reduced new-freq)
                        [new-freq (conj visited new-freq)]))
                    [x (conj visited x)]))
-               [nil #{}])))
+         [nil #{}])))
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
@@ -43,6 +43,8 @@
   (time (solve raw-input))
   "REPL Exploration end")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2018 1))
      (= (solve (io/read-input-data 2018 1))

@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Like a Rogue",
-    :doc        "Module for solving Advent of Code 2016 Day 18 problem.",
-    :url        "http://www.adventofcode.com/2016/day/18",
-    :difficulty :xs,
-    :theme      :games,
-    :year       2016,
-    :day        18,
-    :stars      2,
-    :tags       [:needs-improvement :partition :slow]}
-  aoc.year-2016.day-18
+(ns ^{:title      "Like a Rogue",
+      :doc        "Module for solving Advent of Code 2016 Day 18 problem.",
+      :url        "http://www.adventofcode.com/2016/day/18",
+      :difficulty :xs,
+      :theme      :games,
+      :year       2016,
+      :day        18,
+      :stars      2,
+      :tags       [:needs-improvement :partition :slow]}
+    aoc.year-2016.day-18
   (:require [aoc.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]))
 
@@ -17,14 +16,11 @@
 ;; This one is slow, should use the bit-math version
 ;; See:
 ;; https://github.com/code-shoily/advent-of-scala/blob/main/src/main/scala/advent_of_scala/year_2016/Day18.scala
-(defn count-safe
-  [tiles]
-  (count (filter #(= \. %) tiles)))
+(defn count-safe [tiles] (count (filter #(= \. %) tiles)))
 
 (defn with-safe-edges [line] (str "." line "."))
 
-(def trap-guide
-  #{[\^ \^ \.] [\. \^ \^] [\^ \. \.] [\. \. \^]})
+(def trap-guide #{[\^ \^ \.] [\. \^ \^] [\^ \. \.] [\. \. \^]})
 
 (defn get-next-tile
   [current-tile]
@@ -53,14 +49,13 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2016 18))
+  (def raw-input (io/read-input-data 2016 18))
   (time (solve raw-input))
   "</Explore>")
 
 ;!zprint {:format :off}
 (rcf/enable! false)
-#_(rcf/tests
+(rcf/tests
  (or (not (io/input-exists? 2016 18))
      (= (solve (io/read-input-data 2016 18))
         [1951 20002936])) := true)

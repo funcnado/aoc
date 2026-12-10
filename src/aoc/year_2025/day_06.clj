@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Trash Compactor",
-    :doc        "Module for solving Advent of Code 2025 Day 6 problem.",
-    :url        "http://www.adventofcode.com/2025/day/6",
-    :difficulty :l,
-    :theme      :logistics,
-    :year       2025,
-    :day        6,
-    :stars      2,
-    :tags       [:parsing :transpose]}
-  aoc.year-2025.day-06
+(ns ^{:title      "Trash Compactor",
+      :doc        "Module for solving Advent of Code 2025 Day 6 problem.",
+      :url        "http://www.adventofcode.com/2025/day/6",
+      :difficulty :l,
+      :theme      :logistics,
+      :year       2025,
+      :day        6,
+      :stars      2,
+      :tags       [:parsing :transpose]}
+    aoc.year-2025.day-06
   (:require [aoc.helpers.io :as io]
             [aoc.helpers.matrix :refer [transpose]]
             [clojure.string :as str]
@@ -73,12 +72,9 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2025 6))
-
+  (def raw-input (io/read-input-data 2025 6))
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
 ;!zprint {:format :off}
 (rcf/enable! false)

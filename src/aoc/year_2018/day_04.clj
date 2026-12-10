@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Repose Record",
-    :doc        "Module for solving Advent of Code 2018 Day 4 problem.",
-    :url        "http://www.adventofcode.com/2018/day/4",
-    :difficulty :m,
-    :theme      :north-pole,
-    :year       2018,
-    :day        4,
-    :stars      2,
-    :tags       [:grouping :needs-improvement :time]}
-  aoc.year-2018.day-04
+(ns ^{:title      "Repose Record",
+      :doc        "Module for solving Advent of Code 2018 Day 4 problem.",
+      :url        "http://www.adventofcode.com/2018/day/4",
+      :difficulty :m,
+      :theme      :north-pole,
+      :year       2018,
+      :day        4,
+      :stars      2,
+      :tags       [:grouping :needs-improvement :time]}
+    aoc.year-2018.day-04
   (:require [aoc.helpers.io :as io]
             [clojure.core.match :refer [match]]
             [clojure.instant :as instant]
@@ -52,12 +51,13 @@
   [logs]
   (->> logs
        (sort-by :timestamp)
-       (reduce
-        (fn [[acc last-guard] log]
-          (let [current-guard (if (nil? (log :guard)) last-guard (log :guard))
-                current-log   (assoc log :guard current-guard)]
-            [(conj acc current-log) current-guard]))
-        [[] nil])
+       (reduce (fn [[acc last-guard] log]
+                 (let [current-guard (if (nil? (log :guard))
+                                       last-guard
+                                       (log :guard))
+                       current-log   (assoc log :guard current-guard)]
+                   [(conj acc current-log) current-guard]))
+         [[] nil])
        first))
 
 (defn get-minutes
@@ -74,8 +74,7 @@
   [[start stop]]
   (let [start-minute (get-minutes start)
         duration     (- stop start)
-        tally        (for [i (range 0 duration)]
-                       (mod (+ i start-minute) 60))]
+        tally        (for [i (range 0 duration)] (mod (+ i start-minute) 60))]
     [duration (frequencies tally)]))
 
 (defn get-sleep-range
@@ -88,7 +87,7 @@
       [{:status :awake} & rest] (recur rest res)
       [{:status :sleeping, :timestamp sleep-ts}
        {:status :awake, :timestamp awake-ts} & rest]
-      (recur rest (conj res (sleep-session-summary [sleep-ts awake-ts]))))))
+        (recur rest (conj res (sleep-session-summary [sleep-ts awake-ts]))))))
 
 (defn most-frequent-minute [freq] (first (sort-by second > freq)))
 
@@ -98,7 +97,7 @@
     [0 {0 0}]
     (reduce (fn [[a-tot a-tally] [x-tot x-tally]]
               [(+ a-tot x-tot) (merge-with + a-tally x-tally)])
-            ranges)))
+      ranges)))
 
 (defn aggregate-sleep-sessions
   "Total statistics of a guard's sleep info."
@@ -136,14 +135,13 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2018 4))
-
+  (def raw-input (io/read-input-data 2018 4))
   (def input (parse raw-input))
-
   (time (solve raw-input))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2018 4))
      (= (solve (io/read-input-data 2018 4))

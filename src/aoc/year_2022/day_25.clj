@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Full of Hot Air",
-    :doc        "Module for solving Advent of Code 2022 Day 25 problem.",
-    :url        "http://www.adventofcode.com/2022/day/25",
-    :difficulty :m,
-    :theme      :travel,
-    :year       2022,
-    :day        25,
-    :stars      2,
-    :tags       [:modular-algebra :number-system]}
-  aoc.year-2022.day-25
+(ns ^{:title      "Full of Hot Air",
+      :doc        "Module for solving Advent of Code 2022 Day 25 problem.",
+      :url        "http://www.adventofcode.com/2022/day/25",
+      :difficulty :m,
+      :theme      :travel,
+      :year       2022,
+      :day        25,
+      :stars      2,
+      :tags       [:modular-algebra :number-system]}
+    aoc.year-2022.day-25
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -49,18 +48,14 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2022 25))
-
+  (def raw-input (io/read-input-data 2022 25))
   (def input (parse raw-input))
-
   (->> input)
-
   (time (solve raw-input))
+  "</Explore>")
 
-  "</Explore>"
-)
-
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2022 25))
      (= (solve (io/read-input-data 2022 25))

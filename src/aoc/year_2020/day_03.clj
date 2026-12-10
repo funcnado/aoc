@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Toboggan Trajectory",
-    :doc        "Module for solving Advent of Code 2020 Day 3 problem.",
-    :url        "http://www.adventofcode.com/2020/day/3",
-    :difficulty :xs,
-    :theme      :travel,
-    :year       2020,
-    :day        3,
-    :stars      2,
-    :tags       [:grid]}
-  aoc.year-2020.day-03
+(ns ^{:title      "Toboggan Trajectory",
+      :doc        "Module for solving Advent of Code 2020 Day 3 problem.",
+      :url        "http://www.adventofcode.com/2020/day/3",
+      :difficulty :xs,
+      :theme      :travel,
+      :year       2020,
+      :day        3,
+      :stars      2,
+      :tags       [:grid]}
+    aoc.year-2020.day-03
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -21,14 +20,10 @@
 
 (defrecord Terrain [grid width height])
 
-(defrecord Trajectory
-  [slope current finished? trees]
+(defrecord Trajectory [slope current finished? trees]
   IToboggan
-    (update-slope
-      [this [down right]]
-      (assoc this :slope [down right]))
-    (move
-      [_ {:keys [grid width height]}]
+    (update-slope [this [down right]] (assoc this :slope [down right]))
+    (move [_ {:keys [grid width height]}]
       (let [next-move (let [[down right] slope
                             [v h]        current]
                         [(+ v down) (mod (+ h right) width)])
@@ -50,9 +45,7 @@
     (:trees trajectory)
     (recur (move trajectory terrain) terrain)))
 
-(defn parse
-  [input]
-  (build (mapv vec (str/split-lines input))))
+(defn parse [input] (build (mapv vec (str/split-lines input))))
 
 (defn part-1
   [[terrain trajectory]]
@@ -71,14 +64,13 @@
 
 (comment
   "<Explore>"
-  (def input-data
-    (io/read-input-data 2020 3))
-
+  (def input-data (io/read-input-data 2020 3))
   (def input (parse input-data))
-
   (time (solve input-data))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2020 3))
      (= (solve (io/read-input-data 2020 3))

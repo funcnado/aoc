@@ -26,8 +26,7 @@
   "src inc/dec upd if dep pred? comp-val becomes a quadruplet with functions
    turning into closures."
   [[src op upd _ dep pred? val]]
-  [src (as-fun op) (parse-long upd) dep (as-fun pred?)
-   (parse-long val)])
+  [src (as-fun op) (parse-long upd) dep (as-fun pred?) (parse-long val)])
 
 (defn update-register
   "Resolves the statement and updates the src to either correct
@@ -47,7 +46,7 @@
   (->> input
        (reduce (fn [regs [key & _ :as v]]
                  (assoc regs key (update-register regs v)))
-               {})
+         {})
        vals
        (apply max)))
 

@@ -15,9 +15,7 @@
   "Checks if val is strictly between a and b (exclusive).
    Returns false if val equals a or b."
   [val a b]
-  (let [mn (min a b)
-        mx (max a b)]
-    (< mn val mx)))
+  (let [mn (min a b) mx (max a b)] (< mn val mx)))
 
 (defn overlaps?
   "Checks if interval [a1, a2] strictly overlaps with [b1, b2].
@@ -38,33 +36,23 @@
   "Returns true if a polygon edge strictly slices through the rectangle's interior.
    Edges that only touch the boundary of the rectangle return false."
   [[x1 y1 x2 y2 :as _rect] [[ex1 ey1] [ex2 ey2] :as _edge]]
-  (cond
-    (= ex1 ex2)
-    (and (inside-interval? ex1 x1 x2)
-         (overlaps? ey1 ey2 y1 y2))
-
-    (= ey1 ey2)
-    (and (inside-interval? ey1 y1 y2)
-         (overlaps? ex1 ex2 x1 x2))
-    :else false))
+  (cond (= ex1 ex2) (and (inside-interval? ex1 x1 x2) (overlaps? ey1 ey2 y1 y2))
+        (= ey1 ey2) (and (inside-interval? ey1 y1 y2) (overlaps? ex1 ex2 x1 x2))
+        :else       false))
 
 (defn point-in-polygon?
   "Determines if a point is inside a polygon using the Ray Casting algorithm (Even-Odd rule).
    Casts a ray to the right (+x) and computes exact edge intersections."
   [[x y] edges]
   (let [intersections
-        (reduce (fn [cnt [[x1 y1] [x2 y2]]]
-                  (if (and (not= y1 y2)
-                           (<= (min y1 y2) y)
-                           (< y (max y1 y2)))
-                    (let [x-intersect (+ x1 (/ (* (- y y1) (- x2 x1))
-                                               (- y2 y1)))]
-                      (if (> x-intersect x)
-                        (inc cnt)
-                        cnt))
-                    cnt))
-                0
-                edges)]
+          (reduce (fn [cnt [[x1 y1] [x2 y2]]]
+                    (if (and (not= y1 y2) (<= (min y1 y2) y) (< y (max y1 y2)))
+                      (let [x-intersect
+                              (+ x1 (/ (* (- y y1) (- x2 x1)) (- y2 y1)))]
+                        (if (> x-intersect x) (inc cnt) cnt))
+                      cnt))
+            0
+            edges)]
     (odd? intersections)))
 
 ;!zprint {:format :off}

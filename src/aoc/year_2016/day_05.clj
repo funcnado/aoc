@@ -10,7 +10,7 @@
     aoc.year-2016.day-05
   (:require [aoc.algorithms.hash :as hash]
             [aoc.helpers.io :as io]
-            #_[hyperfiddle.rcf :as rcf]
+            [hyperfiddle.rcf :as rcf]
             [medley.core :as m]))
 
 (set! *warn-on-reflection* true)
@@ -62,8 +62,8 @@
   "</Explore>")
 
 ;!zprint {:format :off}
-#_(rcf/enable! false)
-#_(rcf/tests
+(rcf/enable! false)
+(rcf/tests
  (or (not (io/input-exists? 2016 5))
      (= (solve (io/read-input-data 2016 5))
         ["f77a0e6e" "999828ec"])) := true)

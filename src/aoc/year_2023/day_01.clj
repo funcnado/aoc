@@ -45,7 +45,7 @@
                  "eight" 8,
                  "nine"  9}
         regex ; #"(?=(one|two..|\d))"
-        (re-pattern (str "(?=(" (str/join "|" (keys numbers)) "|\\d))"))
+          (re-pattern (str "(?=(" (str/join "|" (keys numbers)) "|\\d))"))
         to-num  #(if-let [num (get numbers %)]
                    num
                    (parse-long %))]
@@ -57,14 +57,16 @@
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
-(rcf/tests
- (or (not (io/input-exists? 2023 1))
-     (= (solve (io/read-input-data 2023 1))
-        [53194 54249])) := true)
-
 (comment
   "<Explore>"
   (def input-data (io/read-input-data 2023 1))
   (def input (parse input-data))
   (time (solve input-data))
   "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
+(rcf/tests
+ (or (not (io/input-exists? 2023 1))
+     (= (solve (io/read-input-data 2023 1))
+        [53194 54249])) := true)

@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Passport Processing",
-    :doc        "Module for solving Advent of Code 2020 Day 4 problem.",
-    :url        "http://www.adventofcode.com/2020/day/4",
-    :difficulty :xs,
-    :theme      :travel,
-    :year       2020,
-    :day        4,
-    :stars      2,
-    :tags       [:validation]}
-  aoc.year-2020.day-04
+(ns ^{:title      "Passport Processing",
+      :doc        "Module for solving Advent of Code 2020 Day 4 problem.",
+      :url        "http://www.adventofcode.com/2020/day/4",
+      :difficulty :xs,
+      :theme      :travel,
+      :year       2020,
+      :day        4,
+      :stars      2,
+      :tags       [:validation]}
+    aoc.year-2020.day-04
   (:require [aoc.helpers.io :as io]
             [clojure.spec.alpha :as s]
             [clojure.string :as str]
@@ -17,8 +16,7 @@
 (set! *warn-on-reflection* true)
 
 (s/def ::passport-v1
-  (s/keys :req-un [::byr ::iyr ::eyr ::hgt ::hcl ::ecl ::pid]
-          :opt-un [::cid]))
+  (s/keys :req-un [::byr ::iyr ::eyr ::hgt ::hcl ::ecl ::pid] :opt-un [::cid]))
 
 (s/def :v2/byr (s/and int? #(<= 1920 % 2002)))
 (s/def :v2/iyr (s/and int? #(<= 2010 % 2020)))
@@ -33,21 +31,16 @@
 (s/def :v2/hcl
   (s/and #(= \# (first %))
          #(every? (fn [ch]
-                    (or (Character/isDigit (char ch)) (#{\a \b \c \d \e \f} ch)))
+                    (or (Character/isDigit (char ch))
+                        (#{\a \b \c \d \e \f} ch)))
                   (rest %))))
 
 (s/def :v2/ecl #{"amb" "blu" "brn" "gry" "grn" "hzl" "oth"})
-(s/def :v2/pid (s/and #(= (count %) 9)
-                      #(every? (fn [ch] (Character/isDigit (char ch))) %)))
+(s/def :v2/pid
+  (s/and #(= (count %) 9) #(every? (fn [ch] (Character/isDigit (char ch))) %)))
 
 (s/def ::passport-v2
-  (s/keys :req-un [:v2/byr
-                   :v2/iyr
-                   :v2/eyr
-                   :v2/hgt
-                   :v2/hcl
-                   :v2/ecl
-                   :v2/pid]
+  (s/keys :req-un [:v2/byr :v2/iyr :v2/eyr :v2/hgt :v2/hcl :v2/ecl :v2/pid]
           :opt-un [:v2/cid]))
 
 (defn str->hgt
@@ -97,6 +90,8 @@
   (time (solve input-data))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2020 4))
      (= (solve (io/read-input-data 2020 4))

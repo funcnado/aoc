@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Gift Shop",
-    :doc        "Module for solving Advent of Code 2025 Day 2 problem.",
-    :url        "http://www.adventofcode.com/2025/day/2",
-    :difficulty :s,
-    :theme      :north-pole,
-    :year       2025,
-    :day        2,
-    :stars      2,
-    :tags       [:regex :string]}
-  aoc.year-2025.day-02
+(ns ^{:title      "Gift Shop",
+      :doc        "Module for solving Advent of Code 2025 Day 2 problem.",
+      :url        "http://www.adventofcode.com/2025/day/2",
+      :difficulty :s,
+      :theme      :north-pole,
+      :year       2025,
+      :day        2,
+      :stars      2,
+      :tags       [:regex :string]}
+    aoc.year-2025.day-02
   (:require [aoc.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]
             [clojure.string :as str]))
@@ -22,8 +21,7 @@
 
 (defn has-consecutive-repeat?
   [s]
-  (let [mid (quot (count s) 2)]
-    (= (subs s 0 mid) (subs s mid))))
+  (let [mid (quot (count s) 2)] (= (subs s 0 mid) (subs s mid))))
 
 (def comprised-of-repeats? (partial re-matches #"^(\d+)\1+$"))
 
@@ -31,9 +29,7 @@
   [pred [i f]]
   (letfn [(leading-zero? [s] (str/starts-with? s "0"))]
     (when-not (or (leading-zero? i) (leading-zero? f))
-      (filter #(pred (str %))
-              (range (parse-long i)
-                     (inc (parse-long f)))))))
+      (filter #(pred (str %)) (range (parse-long i) (inc (parse-long f)))))))
 
 (defn solve
   [raw-input]
@@ -47,11 +43,8 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2025 2))
-
+  (def raw-input (io/read-input-data 2025 2))
   (def input (parse raw-input))
-
   (time (solve raw-input))
   "</Explore>")
 

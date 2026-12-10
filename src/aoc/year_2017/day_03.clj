@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Spiral Memory",
-    :doc        "Module for solving Advent of Code 2017 Day 3 problem.",
-    :url        "http://www.adventofcode.com/2017/day/3",
-    :difficulty :m,
-    :theme      :computers,
-    :year       2017,
-    :day        3,
-    :stars      2,
-    :tags       [:grid :spiral]}
-  aoc.year-2017.day-03
+(ns ^{:title      "Spiral Memory",
+      :doc        "Module for solving Advent of Code 2017 Day 3 problem.",
+      :url        "http://www.adventofcode.com/2017/day/3",
+      :difficulty :m,
+      :theme      :computers,
+      :year       2017,
+      :day        3,
+      :stars      2,
+      :tags       [:grid :spiral]}
+    aoc.year-2017.day-03
   (:require [aoc.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]))
 
@@ -71,25 +70,19 @@
 (defn part-2
   [input]
   (->> (encoded-movements)
-       (reduce
-        (fn [[m coord] dir]
-          (let [pos (next-pos coord dir)
-                val (get-adjacent-sum m pos)]
-            (if (> val input) (reduced val) [(assoc m pos val) pos])))
-        [{[0 0] 1} [0 0]])))
+       (reduce (fn [[m coord] dir]
+                 (let [pos (next-pos coord dir)
+                       val (get-adjacent-sum m pos)]
+                   (if (> val input) (reduced val) [(assoc m pos val) pos])))
+         [{[0 0] 1} [0 0]])))
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2017 3))
-
-
+  (def raw-input (io/read-input-data 2017 3))
   (def input (parse raw-input))
-
   (->> input)
-
   (time (solve raw-input))
   "</Explore>")
 

@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Treetop Tree House",
-    :doc        "Module for solving Advent of Code 2022 Day 8 problem.",
-    :url        "http://www.adventofcode.com/2022/day/8",
-    :difficulty :m,
-    :theme      :nature,
-    :year       2022,
-    :day        8,
-    :stars      2,
-    :tags       [:matrix]}
-  aoc.year-2022.day-08
+(ns ^{:title      "Treetop Tree House",
+      :doc        "Module for solving Advent of Code 2022 Day 8 problem.",
+      :url        "http://www.adventofcode.com/2022/day/8",
+      :difficulty :m,
+      :theme      :nature,
+      :year       2022,
+      :day        8,
+      :stars      2,
+      :tags       [:matrix]}
+    aoc.year-2022.day-08
   (:require [aoc.helpers.io :as io]
             [aoc.helpers.matrix :as mat]
             [clojure.string :as str]
@@ -24,10 +23,9 @@
 
 (defn visible-from-outside?
   [tree all-dirs]
-  (reduce (fn [acc dir]
-            (if (every? #(< % tree) dir) (reduced true) acc))
-          false
-          all-dirs))
+  (reduce (fn [acc dir] (if (every? #(< % tree) dir) (reduced true) acc))
+    false
+    all-dirs))
 
 (defn viewing-distance
   "Viewing distance of the tree at a particular direction"
@@ -36,8 +34,8 @@
             (if (< tree' tree)
               (inc dist)
               (reduced (min (count trees-at-dir) (inc dist)))))
-          0
-          trees-at-dir))
+    0
+    trees-at-dir))
 
 (defn survey-trees
   "Quadcopter's survey of the grid map and creating a result grid
@@ -67,14 +65,13 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2022 8))
-
+  (def raw-input (io/read-input-data 2022 8))
   (def input (parse raw-input))
-
   (time (solve raw-input))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2022 8))
      (= (solve (io/read-input-data 2022 8))

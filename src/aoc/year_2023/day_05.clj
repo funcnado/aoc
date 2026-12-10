@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "If You Give A Seed A Fertilizer",
-    :doc        "Module for solving Advent of Code 2023 Day 5 problem.",
-    :url        "http://www.adventofcode.com/2023/day/5",
-    :difficulty :xl,
-    :theme      :nature,
-    :year       2023,
-    :day        5,
-    :stars      2,
-    :tags       [:needs-improvement :range]}
-  aoc.year-2023.day-05
+(ns ^{:title      "If You Give A Seed A Fertilizer",
+      :doc        "Module for solving Advent of Code 2023 Day 5 problem.",
+      :url        "http://www.adventofcode.com/2023/day/5",
+      :difficulty :xl,
+      :theme      :nature,
+      :year       2023,
+      :day        5,
+      :stars      2,
+      :tags       [:needs-improvement :range]}
+    aoc.year-2023.day-05
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -26,17 +25,14 @@
   (->> (str/split line #"\s")
        (map parse-long)
        ((fn [[dst src len]]
-          {:lo   src,
-           :hi   (+ src (dec len)),
-           :diff (- dst src)}))))
+          {:lo src, :hi (+ src (dec len)), :diff (- dst src)}))))
 
 (defn parse-mappings
   [paragraphs]
   (->> paragraphs
        (partition-by #{""})
        (remove #{(list "")})
-       (map (comp (partial sort-by :lo)
-                  #(mapv parse-ranges (rest %))))))
+       (map (comp (partial sort-by :lo) #(mapv parse-ranges (rest %))))))
 
 (defn parse
   "Parse raw string input into a processable data structure"
@@ -46,25 +42,18 @@
 
 (defn convert-number
   [seed mapping]
-  (reduce
-   (fn [acc {:keys [lo hi diff]}]
-     (if (<= lo acc hi)
-       (reduced (+ acc diff))
-       acc))
-   seed
-   mapping))
+  (reduce (fn [acc {:keys [lo hi diff]}]
+            (if (<= lo acc hi) (reduced (+ acc diff)) acc))
+    seed
+    mapping))
 
-(defn convert-1
-  [seeds mapping]
-  (map #(convert-number % mapping) seeds))
+(defn convert-1 [seeds mapping] (map #(convert-number % mapping) seeds))
 
 (defn seed-ranges
   [seeds]
-  (sort-by
-   :start
-   (for [[start len] (partition 2 seeds)]
-     {:start start,
-      :stop  (+ start (dec len))})))
+  (sort-by :start
+           (for [[start len] (partition 2 seeds)]
+             {:start start, :stop (+ start (dec len))})))
 
 (defn convert-2
   [seeds mapping]
@@ -73,33 +62,25 @@
          result []]
     (if (or (empty? seeds) (empty? mapping))
       (sort-by :start (reduce conj result seeds))
-      (cond
-        (> start hi) (recur seeds rem-mapping result)
-        (< stop lo) (recur rem-seeds
-                           mapping
-                           (conj result
-                                 {:start start,
-                                  :stop  stop}))
-        (<= lo start stop hi) (recur rem-seeds
-                                     mapping
-                                     (conj result
-                                           {:start (+ diff start),
-                                            :stop  (+ diff stop)}))
-        (<= lo start hi stop) (recur (conj rem-seeds
-                                           {:start (inc hi),
-                                            :stop  stop})
-                                     rem-mapping
-                                     (conj result
-                                           {:start (+ diff start),
-                                            :stop  (+ diff hi)}))
-        (<= start lo stop hi) (recur rem-seeds
-                                     mapping
-                                     (-> result
-                                         (conj {:start start,
-                                                :stop  (dec lo)})
-                                         (conj {:start (+ diff lo),
-                                                :stop  (+ diff stop)})))
-        :else (recur rem-seeds mapping (conj result {:start hi, :stop lo}))))))
+      (cond (> start hi) (recur seeds rem-mapping result)
+            (< stop lo)
+              (recur rem-seeds mapping (conj result {:start start, :stop stop}))
+            (<= lo start stop hi)
+              (recur rem-seeds
+                     mapping
+                     (conj result {:start (+ diff start), :stop (+ diff stop)}))
+            (<= lo start hi stop)
+              (recur (conj rem-seeds {:start (inc hi), :stop stop})
+                     rem-mapping
+                     (conj result {:start (+ diff start), :stop (+ diff hi)}))
+            (<= start lo stop hi)
+              (recur rem-seeds
+                     mapping
+                     (-> result
+                         (conj {:start start, :stop (dec lo)})
+                         (conj {:start (+ diff lo), :stop (+ diff stop)})))
+            :else
+              (recur rem-seeds mapping (conj result {:start hi, :stop lo}))))))
 
 (defn part-1
   [[seeds mappings]]
@@ -116,17 +97,16 @@
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
+(comment
+  "<Explore>"
+  (def raw-input (io/read-input-data 2023 5))
+  (def input (parse raw-input))
+  (time (solve raw-input))
+  "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2023 5))
      (= (solve (io/read-input-data 2023 5))
         [3374647 6082852])) := true)
-
-(comment
-  "<Explore>"
-  (def raw-input
-    (io/read-input-data 2023 5))
-
-  (def input (parse raw-input))
-
-  (time (solve raw-input))
-  "</Explore>")

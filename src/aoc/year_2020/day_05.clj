@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Binary Boarding",
-    :doc        "Module for solving Advent of Code 2020 Day 5 problem.",
-    :url        "http://www.adventofcode.com/2020/day/5",
-    :difficulty :xs,
-    :theme      :travel,
-    :year       2020,
-    :day        5,
-    :stars      2,
-    :tags       [:number-system]}
-  aoc.year-2020.day-05
+(ns ^{:title      "Binary Boarding",
+      :doc        "Module for solving Advent of Code 2020 Day 5 problem.",
+      :url        "http://www.adventofcode.com/2020/day/5",
+      :difficulty :xs,
+      :theme      :travel,
+      :year       2020,
+      :day        5,
+      :stars      2,
+      :tags       [:number-system]}
+    aoc.year-2020.day-05
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]
@@ -30,11 +29,10 @@
 (defn parse
   [input]
   (->> (str/split-lines input)
-       (map (comp
-             get-seat-number
-             (partial map encode)
-             (partial map #(apply str %))
-             (partial partition-by #(or (= % \B) (= % \F)))))))
+       (map (comp get-seat-number
+                  (partial map encode)
+                  (partial map #(apply str %))
+                  (partial partition-by #(or (= % \B) (= % \F)))))))
 
 (defn part-1 [input] (apply max input))
 
@@ -50,16 +48,14 @@
 
 (comment
   "<Explore>"
-  (def input-data
-    (io/read-input-data 2020 5))
-
+  (def input-data (io/read-input-data 2020 5))
   (def input (parse input-data))
-
   input
-
   (time (solve input-data))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2020 5))
      (= (solve (io/read-input-data 2020 5))

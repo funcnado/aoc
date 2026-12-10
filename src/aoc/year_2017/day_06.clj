@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Memory Reallocation",
-    :doc        "Module for solving Advent of Code 2017 Day 6 problem.",
-    :url        "http://www.adventofcode.com/2017/day/6",
-    :difficulty :m,
-    :theme      :computers,
-    :year       2017,
-    :day        6,
-    :stars      2,
-    :tags       [:reduction]}
-  aoc.year-2017.day-06
+(ns ^{:title      "Memory Reallocation",
+      :doc        "Module for solving Advent of Code 2017 Day 6 problem.",
+      :url        "http://www.adventofcode.com/2017/day/6",
+      :difficulty :m,
+      :theme      :computers,
+      :year       2017,
+      :day        6,
+      :stars      2,
+      :tags       [:reduction]}
+    aoc.year-2017.day-06
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]
@@ -19,9 +18,7 @@
 (defn parse
   "Parse raw string input into a processable data structure"
   [raw-input]
-  (as-> (io/line raw-input) _
-    (str/split _ #"\t")
-    (mapv parse-long _)))
+  (as-> (io/line raw-input) _ (str/split _ #"\t") (mapv parse-long _)))
 
 (defn max-index
   "Returns the index of the largest value. In case of multiple largest
@@ -30,9 +27,8 @@
   [coll]
   (->> coll
        m/indexed
-       (reduce (fn [[_ max :as acc] [i v]]
-                 (if (> v max) [i v] acc))
-               [0 (first coll)])
+       (reduce (fn [[_ max :as acc] [i v]] (if (> v max) [i v] acc))
+         [0 (first coll)])
        first))
 
 (defn redistribute-max
@@ -58,9 +54,8 @@
                  (let [redistributed-banks (redistribute-max banks)]
                    (if (visited redistributed-banks)
                      (reduced [(inc idx) banks])
-                     [redistributed-banks
-                      (conj visited redistributed-banks)])))
-               [input #{}])))
+                     [redistributed-banks (conj visited redistributed-banks)])))
+         [input #{}])))
 
 (defn solve
   [raw-input]
@@ -73,16 +68,11 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2017 6))
-
+  (def raw-input (io/read-input-data 2017 6))
   (def input (parse raw-input))
-
   (->> input)
-
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
 ;!zprint {:format :off}
 (rcf/enable! false)

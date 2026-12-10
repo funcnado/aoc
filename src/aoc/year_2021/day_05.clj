@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Hydrothermal Venture",
-    :doc        "Module for solving Advent of Code 2021 Day 5 problem.",
-    :url        "http://www.adventofcode.com/2021/day/5",
-    :difficulty :xs,
-    :theme      :submarine,
-    :year       2021,
-    :day        5,
-    :stars      2,
-    :tags       [:range]}
-  aoc.year-2021.day-05
+(ns ^{:title      "Hydrothermal Venture",
+      :doc        "Module for solving Advent of Code 2021 Day 5 problem.",
+      :url        "http://www.adventofcode.com/2021/day/5",
+      :difficulty :xs,
+      :theme      :submarine,
+      :year       2021,
+      :day        5,
+      :stars      2,
+      :tags       [:range]}
+    aoc.year-2021.day-05
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -30,15 +29,10 @@
            result []]
       (if (> iter len)
         result
-        (recur [(inc i) (y-fun j)]
-               (inc iter)
-               (conj result [i j]))))))
+        (recur [(inc i) (y-fun j)] (inc iter) (conj result [i j]))))))
 
 
-(def get-range
-  (partial mapv
-           (comp #(mapv parse-long %)
-                 #(str/split % #","))))
+(def get-range (partial mapv (comp #(mapv parse-long %) #(str/split % #","))))
 
 (defn parse
   [raw-input]
@@ -51,10 +45,9 @@
    positioning. Due to part 1, including diagonally oriented points 
    is optional"
   [with-diagonal? [[a b] [x y] :as points]]
-  (cond
-    (= a x) (for [i (range (inc (abs (- y b))))] [a (+ (min y b) i)])
-    (= b y) (for [i (range (inc (abs (- x a))))] [(+ (min x a) i) b])
-    :else   (if with-diagonal? (diagonals points) nil)))
+  (cond (= a x) (for [i (range (inc (abs (- y b))))] [a (+ (min y b) i)])
+        (= b y) (for [i (range (inc (abs (- x a))))] [(+ (min x a) i) b])
+        :else   (if with-diagonal? (diagonals points) nil)))
 
 (defn get-overlaps
   [with-diagonal? ranges]
@@ -72,19 +65,17 @@
 
 (defn solve
   [raw-input]
-  (let [input (parse raw-input)]
-    (into [] (pmap #(% input) [part-1 part-2]))))
+  (let [input (parse raw-input)] (into [] (pmap #(% input) [part-1 part-2]))))
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2021 5))
-
+  (def raw-input (io/read-input-data 2021 5))
   (def input (parse raw-input))
-
   (time (solve raw-input))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2021 5))
      (= (solve (io/read-input-data 2021 5))

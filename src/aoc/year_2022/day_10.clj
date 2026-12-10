@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Cathode-Ray Tube",
-    :doc        "Module for solving Advent of Code 2022 Day 10 problem.",
-    :url        "http://www.adventofcode.com/2022/day/10",
-    :difficulty :s,
-    :theme      :computers,
-    :year       2022,
-    :day        10,
-    :stars      2,
-    :tags       [:grid :modular-algebra :visual-output]}
-  aoc.year-2022.day-10
+(ns ^{:title      "Cathode-Ray Tube",
+      :doc        "Module for solving Advent of Code 2022 Day 10 problem.",
+      :url        "http://www.adventofcode.com/2022/day/10",
+      :difficulty :s,
+      :theme      :computers,
+      :year       2022,
+      :day        10,
+      :stars      2,
+      :tags       [:grid :modular-algebra :visual-output]}
+    aoc.year-2022.day-10
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -18,14 +17,11 @@
 (defn parse-cmds
   "Pad `0` in between to set the values apart to their cycle interval"
   [lines]
-  (reduce
-   (fn [acc line]
-     (let [[instr amt] (str/split line #" ")]
-       (if (= instr "addx")
-         (conj acc 0 (parse-long amt))
-         (conj acc 0))))
-   []
-   lines))
+  (reduce (fn [acc line]
+            (let [[instr amt] (str/split line #" ")]
+              (if (= instr "addx") (conj acc 0 (parse-long amt)) (conj acc 0))))
+    []
+    lines))
 
 (defn parse
   "Parse the command into a stream of register values matching their
@@ -57,16 +53,14 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2022 10))
-
+  (def raw-input (io/read-input-data 2022 10))
   (def input (parse raw-input))
-
   (->> input)
-
   (time (solve raw-input))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2022 10))
      (= (solve (io/read-input-data 2022 10))

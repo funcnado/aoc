@@ -13,16 +13,10 @@
 
 (set! *warn-on-reflection* true)
 
-(def keypad1
-  [[1 2 3]
-   [4 5 6]
-   [7 8 9]])
+(def keypad1 [[1 2 3] [4 5 6] [7 8 9]])
 
 (def keypad2
-  [[nil nil \1 nil nil]
-   [nil \2 \3 \4 nil]
-   [\5 \6 \7 \8 \9]
-   [nil \A \B \C nil]
+  [[nil nil \1 nil nil] [nil \2 \3 \4 nil] [\5 \6 \7 \8 \9] [nil \A \B \C nil]
    [nil nil \D nil nil]])
 
 (defn move
@@ -41,7 +35,7 @@
   (letfn [(decode-key [directions]
             (->> directions
                  (reduce (fn [[cur _] dir] (move dir cur grid))
-                         [init (get-in grid init)])
+                   [init (get-in grid init)])
                  second))]
     (->> directions
          (map decode-key)

@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Encoding Error",
-    :doc        "Module for solving Advent of Code 2020 Day 9 problem.",
-    :url        "http://www.adventofcode.com/2020/day/9",
-    :difficulty :m,
-    :theme      :security,
-    :year       2020,
-    :day        9,
-    :stars      2,
-    :tags       [:n-sum :sliding-window]}
-  aoc.year-2020.day-09
+(ns ^{:title      "Encoding Error",
+      :doc        "Module for solving Advent of Code 2020 Day 9 problem.",
+      :url        "http://www.adventofcode.com/2020/day/9",
+      :difficulty :m,
+      :theme      :security,
+      :year       2020,
+      :day        9,
+      :stars      2,
+      :tags       [:n-sum :sliding-window]}
+    aoc.year-2020.day-09
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -31,10 +30,9 @@
            right-idx (dec (count coll))]
       (let [sum (+ (coll left-idx) (coll right-idx))]
         (when (< left-idx right-idx)
-          (cond
-            (> sum n) (recur left-idx (dec right-idx))
-            (< sum n) (recur (inc left-idx) right-idx)
-            (= sum n) true))))))
+          (cond (> sum n) (recur left-idx (dec right-idx))
+                (< sum n) (recur (inc left-idx) right-idx)
+                (= sum n) true))))))
 
 (defn subvec-sum-to
   "Uses sliding window to find a subvector of `coll` that sums to `target`."
@@ -43,19 +41,15 @@
     (loop [left  0
            right 0
            sum   0]
-      (cond
-        (= sum target) (subvec nums left right)
-
-        (< sum target) (if (< right (count nums))
-                         (recur left
-                                (inc right)
-                                (+ sum (long (nums right))))
-                         nil)
-        (> sum target) (if (< left right)
-                         (recur (inc left)
-                                right
-                                (- sum (long (nums left))))
-                         (recur (inc left) (inc left) 0))))))
+      (cond (= sum target) (subvec nums left right)
+            (< sum target) (if (< right (count nums))
+                             (recur left
+                                    (inc right)
+                                    (+ sum (long (nums right))))
+                             nil)
+            (> sum target) (if (< left right)
+                             (recur (inc left) right (- sum (long (nums left))))
+                             (recur (inc left) (inc left) 0))))))
 
 (defn get-first-invalid
   [[init nums]]
@@ -82,14 +76,13 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2020 9))
-
+  (def raw-input (io/read-input-data 2020 9))
   (def input (parse raw-input))
-
   (time (solve raw-input))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2020 9))
      (= (solve (io/read-input-data 2020 9))

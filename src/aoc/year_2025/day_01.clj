@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Secret Entrance",
-    :doc        "Module for solving Advent of Code 2025 Day 1 problem.",
-    :url        "http://www.adventofcode.com/2025/day/1",
-    :difficulty :s,
-    :theme      :security,
-    :year       2025,
-    :day        1,
-    :stars      2,
-    :tags       [:modular-algebra]}
-  aoc.year-2025.day-01
+(ns ^{:title      "Secret Entrance",
+      :doc        "Module for solving Advent of Code 2025 Day 1 problem.",
+      :url        "http://www.adventofcode.com/2025/day/1",
+      :difficulty :s,
+      :theme      :security,
+      :year       2025,
+      :day        1,
+      :stars      2,
+      :tags       [:modular-algebra]}
+    aoc.year-2025.day-01
   (:require [aoc.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]))
 
@@ -31,36 +30,28 @@
 
 (defn part-1
   [input]
-  (second
-   (reduce (fn [[cur pwd] move]
-             (let [[nxt _] (rotate move cur)
-                   pwd*    (if (zero? nxt) (inc pwd) pwd)]
-               [nxt pwd*]))
-           [50 0]
-           input)))
+  (second (reduce (fn [[cur pwd] move]
+                    (let [[nxt _] (rotate move cur)
+                          pwd*    (if (zero? nxt) (inc pwd) pwd)]
+                      [nxt pwd*]))
+            [50 0]
+            input)))
 
 (defn part-2
   [input]
-  (second
-   (reduce
-    (fn [[cur pwd] move]
-      (let [[nxt zeroes] (rotate move cur)]
-        [nxt (+ pwd zeroes)]))
-    [50 0]
-    input)))
+  (second (reduce (fn [[cur pwd] move]
+                    (let [[nxt zeroes] (rotate move cur)] [nxt (+ pwd zeroes)]))
+            [50 0]
+            input)))
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2025 1))
-
+  (def raw-input (io/read-input-data 2025 1))
   (def input (parse raw-input))
-
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 ;!zprint {:format :off}
 (rcf/enable! false)
 (rcf/tests

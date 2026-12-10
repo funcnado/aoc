@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Bridge Repair",
-    :doc        "Module for solving Advent of Code 2024 Day 7 problem.",
-    :url        "http://www.adventofcode.com/2024/day/7",
-    :difficulty :l,
-    :theme      :travel,
-    :year       2024,
-    :day        7,
-    :stars      2,
-    :tags       [:backtracking :math :needs-improvement]}
-  aoc.year-2024.day-07
+(ns ^{:title      "Bridge Repair",
+      :doc        "Module for solving Advent of Code 2024 Day 7 problem.",
+      :url        "http://www.adventofcode.com/2024/day/7",
+      :difficulty :l,
+      :theme      :travel,
+      :year       2024,
+      :day        7,
+      :stars      2,
+      :tags       [:backtracking :math :needs-improvement]}
+    aoc.year-2024.day-07
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -29,19 +28,16 @@
 (defn solves?
   [res [x1 x2 & xs] concat?]
   (letfn [(solves-for? [op] (solves? res (conj xs (op x1 x2)) concat?))]
-    (cond
-      (nil? x2)  (when (= res x1) res)
-      (> x1 res) nil
-      :else      (or (solves-for? +)
-                     (solves-for? *)
-                     (when concat? (solves-for? (comp parse-long str)))))))
+    (cond (nil? x2)  (when (= res x1) res)
+          (> x1 res) nil
+          :else      (or (solves-for? +)
+                         (solves-for? *)
+                         (when concat? (solves-for? (comp parse-long str)))))))
 
 (defn get-calibration-value
   [concat? input]
   (reduce +
-          (keep identity
-                (pmap (fn [[res vals]] (solves? res vals concat?))
-                      input))))
+    (keep identity (pmap (fn [[res vals]] (solves? res vals concat?)) input))))
 
 (def part-1 (partial get-calibration-value false))
 
@@ -49,20 +45,18 @@
 
 (defn solve
   [raw-input]
-  (let [input (parse raw-input)]
-    (vec (pmap #(% input) [part-1 part-2]))))
+  (let [input (parse raw-input)] (vec (pmap #(% input) [part-1 part-2]))))
 
+(comment
+  "<Explore>"
+  (def raw-input (io/read-input-data 2024 7))
+  (def input (parse raw-input))
+  (time (solve raw-input))
+  "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2024 7))
      (= (solve (io/read-input-data 2024 7))
         [882304362421 145149066755184])) := true)
-
-(comment
-  "<Explore>"
-  (def raw-input
-    (io/read-input-data 2024 7))
-
-  (def input (parse raw-input))
-
-  (time (solve raw-input))
-  "</Explore>")

@@ -1,8 +1,7 @@
 (ns aoc.algorithms.hash
   (:import [java.security MessageDigest]
            [java.math BigInteger])
-  (:require
-    [hyperfiddle.rcf :as rcf]))
+  (:require [hyperfiddle.rcf :as rcf]))
 
 (defn md5
   "Returns md5 hash. Currently using digest but keeping it here for easy

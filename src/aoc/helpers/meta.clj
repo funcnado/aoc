@@ -21,15 +21,24 @@
 (def themes
   "Canonical registry of allowed puzzle themes (ordered for documentation).
    Each entry is `[theme-key icon label description]`."
-  [[:computers      ":computer:"       "Computers & VM"           "Intcode, assembly, registers, circuits, memory, disks, and hardware"]
-   [:security       ":lock:"           "Security & Crypto"        "Passwords, passphrases, MD5/hashing, keypads, locks, and ciphers"]
-   [:travel         ":compass:"        "Travel & Navigation"      "Sleigh routes, taxis, flights, passports, trails, bridges, and rockets"]
-   [:submarine      ":ocean:"          "Submarine & Ocean"        "Sonar, diving, vents, marine life, smoke basins, and piers"]
-   [:logistics      ":package:"        "Logistics & Factory"      "Wrapping, packing, inventory, cranes, printing, gears, and factories"]
-   [:games          ":game_die:"       "Games & Puzzles"          "Cards, bingo, chess, word searches, Josephus, and playgrounds"]
-   [:communications ":satellite:"      "Signals & Communications" "Signals, IPv7, radios, antennas, tuning, adapters, and beacons"]
-   [:nature         ":evergreen_tree:" "Nature & Expedition"      "Snow, forests, gardens, seeds, wastelands, farmland, and alchemy"]
-   [:north-pole     ":santa:"          "North Pole & Elves"       "Santa's house, lights, elves, cafeteria, gift shops, and time travel"]])
+  [[:computers ":computer:" "Computers & VM"
+    "Intcode, assembly, registers, circuits, memory, disks, and hardware"]
+   [:security ":lock:" "Security & Crypto"
+    "Passwords, passphrases, MD5/hashing, keypads, locks, and ciphers"]
+   [:travel ":compass:" "Travel & Navigation"
+    "Sleigh routes, taxis, flights, passports, trails, bridges, and rockets"]
+   [:submarine ":ocean:" "Submarine & Ocean"
+    "Sonar, diving, vents, marine life, smoke basins, and piers"]
+   [:logistics ":package:" "Logistics & Factory"
+    "Wrapping, packing, inventory, cranes, printing, gears, and factories"]
+   [:games ":game_die:" "Games & Puzzles"
+    "Cards, bingo, chess, word searches, Josephus, and playgrounds"]
+   [:communications ":satellite:" "Signals & Communications"
+    "Signals, IPv7, radios, antennas, tuning, adapters, and beacons"]
+   [:nature ":evergreen_tree:" "Nature & Expedition"
+    "Snow, forests, gardens, seeds, wastelands, farmland, and alchemy"]
+   [:north-pole ":santa:" "North Pole & Elves"
+    "Santa's house, lights, elves, cafeteria, gift shops, and time travel"]])
 
 (def theme-icons
   "Map of theme keyword to GitHub emoji shortcode."
@@ -61,8 +70,7 @@
   "Check if the year and day are valid.
   Year should be between 2015 and current-year, and day should be valid for that year."
   [year day]
-  (and (<= 2015 year current-year)
-       (<= 1 day (days-in-year year))))
+  (and (<= 2015 year current-year) (<= 1 day (days-in-year year))))
 
 (defn get-input-file-name
   "Construct the input file name based on year and day.

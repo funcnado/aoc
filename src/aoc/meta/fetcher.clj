@@ -5,9 +5,7 @@
 
 (defonce session-key (System/getenv "AOC_SESSION_KEY"))
 
-(def user-agent
-  (or (System/getenv "AOC_USER_AGENT")
-      "github.com/funcnado/aoc"))
+(def user-agent (or (System/getenv "AOC_USER_AGENT") "github.com/funcnado/aoc"))
 
 (defn fetch-problem-title
   "Fetches the title of the problem from Advent of Code page.
@@ -29,12 +27,12 @@
    Returns nil if AOC_SESSION_KEY is unset or if the request fails."
   [year day]
   (if (str/blank? session-key)
-    (do (println "AOC_SESSION_KEY is not set; skipping input download.")
-        nil)
+    (do (println "AOC_SESSION_KEY is not set; skipping input download.") nil)
     (try (-> "https://adventofcode.com/%d/day/%d/input"
              (format year day)
-             (http/get {:headers {"User-Agent" user-agent
-                                  :cookie      (format "session=%s" session-key)}})
+             (http/get {:headers {"User-Agent" user-agent,
+                                  :cookie      (format "session=%s"
+                                                       session-key)}})
              :body)
          (catch Exception e
            (println (format "Could not fetch input for %d/%d: %s"

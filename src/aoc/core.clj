@@ -41,22 +41,21 @@
 
 (defn -main
   [cmd & args]
-  (letfn [(extract-year-day [[year day]] [(parse-long year)
-                                          (parse-long day)])]
-    (try
-      (case cmd
-        "update-stats" (println (update-stats))
-        "solve"        (time (println (apply solve (extract-year-day args))))
-        "gen"          (apply generate (extract-year-day args))
-        "bench"        (println (case (count args)
-                                  0 (benchmark)
-                                  1 (benchmark (parse-long (first args)))
-                                  2 (apply benchmark (extract-year-day args))
-                                  "[Usage] clj -M -m aoc.core bench [<year> [<day>]]"))
-        (println
-         (str "[Usage]\n\tGenerate Stub: clj -M -m aoc.core gen <year> <day>"
-              "\n\tRun Solution: clj -M -m aoc.core solve <year> <day>"
-              "\n\tUpdate READMEs: clj -M -m aoc.core update-stats"
-              "\n\tBenchmark: clj -M -m aoc.core bench [<year> [<day>]]")))
-      (finally
-        (shutdown-agents)))))
+  (letfn [(extract-year-day [[year day]] [(parse-long year) (parse-long day)])]
+    (try (case cmd
+           "update-stats" (println (update-stats))
+           "solve" (time (println (apply solve (extract-year-day args))))
+           "gen" (apply generate (extract-year-day args))
+           "bench" (println
+                     (case (count args)
+                       0 (benchmark)
+                       1 (benchmark (parse-long (first args)))
+                       2 (apply benchmark (extract-year-day args))
+                       "[Usage] clj -M -m aoc.core bench [<year> [<day>]]"))
+           (println
+             (str
+               "[Usage]\n\tGenerate Stub: clj -M -m aoc.core gen <year> <day>"
+                 "\n\tRun Solution: clj -M -m aoc.core solve <year> <day>"
+               "\n\tUpdate READMEs: clj -M -m aoc.core update-stats"
+                 "\n\tBenchmark: clj -M -m aoc.core bench [<year> [<day>]]")))
+         (finally (shutdown-agents)))))

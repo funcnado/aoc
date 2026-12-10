@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Code Chronicle",
-    :doc        "Module for solving Advent of Code 2024 Day 25 problem.",
-    :url        "http://www.adventofcode.com/2024/day/25",
-    :difficulty :xs,
-    :theme      :security,
-    :year       2024,
-    :day        25,
-    :stars      2,
-    :tags       [:transpose]}
-  aoc.year-2024.day-25
+(ns ^{:title      "Code Chronicle",
+      :doc        "Module for solving Advent of Code 2024 Day 25 problem.",
+      :url        "http://www.adventofcode.com/2024/day/25",
+      :difficulty :xs,
+      :theme      :security,
+      :year       2024,
+      :day        25,
+      :stars      2,
+      :tags       [:transpose]}
+    aoc.year-2024.day-25
   (:require [aoc.helpers.io :as io]
             [aoc.helpers.matrix :as mat]
             [clojure.math.combinatorics :as comb]
@@ -23,20 +22,15 @@
                    (mapv vec)
                    mat/transpose)
         lock? (= \. (get-in parts [0 0]))]
-    [lock?
-     (mapv (comp dec
-                 count
-                 (partial filter #(= % \#)))
-           parts)]))
+    [lock? (mapv (comp dec count (partial filter #(= % \#))) parts)]))
 
 (defn fits?
   [[lock key]]
   (loop [[l & ls] lock
          [k & ks] key]
-    (cond
-      (nil? l)      true
-      (< 5 (+ l k)) false
-      :else         (recur ls ks))))
+    (cond (nil? l)      true
+          (< 5 (+ l k)) false
+          :else         (recur ls ks))))
 
 (defn parse
   "Parse raw string input into a processable data structure"
@@ -47,7 +41,7 @@
                  (if lock?
                    [(conj locks heights) keys]
                    [locks (conj keys heights)]))
-               [[] []])))
+         [[] []])))
 
 (defn fitting-pairs
   "Solve part 1 -"
@@ -64,17 +58,16 @@
        parse
        fitting-pairs) :🎉])
 
+(comment
+  "<Explore>"
+  (def raw-input (io/read-input-data 2024 25))
+  (def input (parse raw-input))
+  (time (solve raw-input))
+  "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2024 25))
      (= (solve (io/read-input-data 2024 25))
         [3146 :🎉])) := true)
-
-(comment
-  "<Explore>"
-  (def raw-input
-    (io/read-input-data 2024 25))
-
-  (def input (parse raw-input))
-
-  (time (solve raw-input))
-  "</Explore>")

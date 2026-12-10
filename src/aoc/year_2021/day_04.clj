@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Giant Squid",
-    :doc        "Module for solving Advent of Code 2021 Day 4 problem.",
-    :url        "http://www.adventofcode.com/2021/day/4",
-    :difficulty :l,
-    :theme      :games,
-    :year       2021,
-    :day        4,
-    :stars      2,
-    :tags       [:grid :parsing :reduction]}
-  aoc.year-2021.day-04
+(ns ^{:title      "Giant Squid",
+      :doc        "Module for solving Advent of Code 2021 Day 4 problem.",
+      :url        "http://www.adventofcode.com/2021/day/4",
+      :difficulty :l,
+      :theme      :games,
+      :year       2021,
+      :day        4,
+      :stars      2,
+      :tags       [:grid :parsing :reduction]}
+    aoc.year-2021.day-04
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]
@@ -71,36 +70,31 @@
   "Solve part 1 - Score of the first winning board"
   [[draws boards]]
   (->> draws
-       (reduce
-        (fn [boards draw]
-          (let [updated-boards (update-boards boards draw)]
-            (if-let [winner (m/find-first :won? updated-boards)]
-              (reduced (get-score draw winner))
-              updated-boards)))
-        boards)))
+       (reduce (fn [boards draw]
+                 (let [updated-boards (update-boards boards draw)]
+                   (if-let [winner (m/find-first :won? updated-boards)]
+                     (reduced (get-score draw winner))
+                     updated-boards)))
+         boards)))
 
 (defn update-board-state
   "Mark all the boards for a given draw value. If the board is the last
    one, then return the score"
   [winners boards draw]
   (->> boards
-       (reduce
-        (fn [acc x]
-          (let [board  (update-board x draw)
-                id     (:id board)
-                won?   (board :won?)
-                new?   (nil? (@winners id))
-                final? (= 99 (count @winners))
-                _upd   (when won?
-                         (swap! winners conj id))]
-            (if (and won? new? final?)
-              (reduced (get-score draw board))
-              (conj acc board))))
-        [])))
+       (reduce (fn [acc x]
+                 (let [board  (update-board x draw)
+                       id     (:id board)
+                       won?   (board :won?)
+                       new?   (nil? (@winners id))
+                       final? (= 99 (count @winners))
+                       _upd   (when won? (swap! winners conj id))]
+                   (if (and won? new? final?)
+                     (reduced (get-score draw board))
+                     (conj acc board))))
+         [])))
 
-(defn next-state-or-result
-  [state]
-  (if (integer? state) (reduced state) state))
+(defn next-state-or-result [state] (if (integer? state) (reduced state) state))
 
 (defn part-2
   "Solve part 2 - Get the last board that wins"
@@ -109,21 +103,19 @@
     (->> draws
          (reduce (comp next-state-or-result
                        (partial update-board-state winners))
-                 boards))))
+           boards))))
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2021 4))
-
+  (def raw-input (io/read-input-data 2021 4))
   (def input (parse raw-input))
-
   (time (solve raw-input))
-
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2021 4))
      (= (solve (io/read-input-data 2021 4))

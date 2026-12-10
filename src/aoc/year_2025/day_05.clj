@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Cafeteria",
-    :doc        "Module for solving Advent of Code 2025 Day 5 problem.",
-    :url        "http://www.adventofcode.com/2025/day/5",
-    :difficulty :xs,
-    :theme      :north-pole,
-    :year       2025,
-    :day        5,
-    :stars      2,
-    :tags       [:range]}
-  aoc.year-2025.day-05
+(ns ^{:title      "Cafeteria",
+      :doc        "Module for solving Advent of Code 2025 Day 5 problem.",
+      :url        "http://www.adventofcode.com/2025/day/5",
+      :difficulty :xs,
+      :theme      :north-pole,
+      :year       2025,
+      :day        5,
+      :stars      2,
+      :tags       [:range]}
+    aoc.year-2025.day-05
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [medley.core :as m]
@@ -18,13 +17,11 @@
 
 (defn parse-id-range
   [r]
-  (let [[from to] (str/split r #"\-")]
-    [(parse-long from) (parse-long to)]))
+  (let [[from to] (str/split r #"\-")] [(parse-long from) (parse-long to)]))
 
 (defn merge-range-pair
   [[i f] [i' f']]
-  (when (or (= i i') (<= i' (inc f)))
-    [i (max f f')]))
+  (when (or (= i i') (<= i' (inc f))) [i (max f f')]))
 
 (defn belongs? [id [i f]] (<= i id f))
 
@@ -36,10 +33,8 @@
                  (if (empty? acc)
                    (conj acc x)
                    (let [merged (merge-range-pair (peek acc) x)]
-                     (if (nil? merged)
-                       (conj acc x)
-                       (conj (pop acc) merged)))))
-               [])))
+                     (if (nil? merged) (conj acc x) (conj (pop acc) merged)))))
+         [])))
 
 (defn parse
   [raw-input]
@@ -50,8 +45,7 @@
 
 (defn part-1
   [[ids ranges]]
-  (count
-   (keep (fn [id] (m/find-first #(belongs? id %) ranges)) ids)))
+  (count (keep (fn [id] (m/find-first #(belongs? id %) ranges)) ids)))
 
 (defn part-2
   [[_ ranges]]
@@ -62,16 +56,11 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2025 5))
-
+  (def raw-input (io/read-input-data 2025 5))
   (def input (parse raw-input))
-
   (-> input)
-
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
 ;!zprint {:format :off}
 (rcf/enable! false)

@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Syntax Scoring",
-    :doc        "Module for solving Advent of Code 2021 Day 10 problem.",
-    :url        "http://www.adventofcode.com/2021/day/10",
-    :difficulty :xs,
-    :theme      :computers,
-    :year       2021,
-    :day        10,
-    :stars      2,
-    :tags       [:parens :stack]}
-  aoc.year-2021.day-10
+(ns ^{:title      "Syntax Scoring",
+      :doc        "Module for solving Advent of Code 2021 Day 10 problem.",
+      :url        "http://www.adventofcode.com/2021/day/10",
+      :difficulty :xs,
+      :theme      :computers,
+      :year       2021,
+      :day        10,
+      :stars      2,
+      :tags       [:parens :stack]}
+    aoc.year-2021.day-10
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -23,11 +22,10 @@
         closing-chars   #{\( \{ \[ \<}]
     (->> syntax
          (reduce (fn [[x & xs :as stck] cur]
-                   (cond
-                     (closing-chars cur)         (cons cur stck)
-                     (= x (matching-opener cur)) xs
-                     :else                       (reduced [:corrupt cur])))
-                 nil))))
+                   (cond (closing-chars cur)         (cons cur stck)
+                         (= x (matching-opener cur)) xs
+                         :else                       (reduced [:corrupt cur])))
+           nil))))
 
 (defn corrupted? [[x & _]] (= x :corrupt))
 
@@ -50,9 +48,7 @@
   [completions]
   (let [score {\) 1, \] 2, \} 3, \> 4}]
     (->> (seq completions)
-         (reduce (fn [total x]
-                   (+ (* total 5) (score x)))
-                 0))))
+         (reduce (fn [total x] (+ (* total 5) (score x))) 0))))
 
 (defn middle-score [colls] ((vec (sort colls)) (quot (count colls) 2)))
 
@@ -68,16 +64,14 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2021 10))
-
+  (def raw-input (io/read-input-data 2021 10))
   (def input (parse raw-input))
-
   (->> input)
-
   (time (solve raw-input))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2021 10))
      (= (solve (io/read-input-data 2021 10))

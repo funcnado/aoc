@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Lobby",
-    :doc        "Module for solving Advent of Code 2025 Day 3 problem.",
-    :url        "http://www.adventofcode.com/2025/day/3",
-    :difficulty :m,
-    :theme      :north-pole,
-    :year       2025,
-    :day        3,
-    :stars      2,
-    :tags       [:greedy :indexed :sorting]}
-  aoc.year-2025.day-03
+(ns ^{:title      "Lobby",
+      :doc        "Module for solving Advent of Code 2025 Day 3 problem.",
+      :url        "http://www.adventofcode.com/2025/day/3",
+      :difficulty :m,
+      :theme      :north-pole,
+      :year       2025,
+      :day        3,
+      :stars      2,
+      :tags       [:greedy :indexed :sorting]}
+    aoc.year-2025.day-03
   (:require [aoc.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]))
 
@@ -18,7 +17,7 @@
   [raw-input]
   (map (comp (partial map-indexed vector)
              (partial map #(Character/digit (char %) 10)))
-       (io/lines raw-input)))
+    (io/lines raw-input)))
 
 (defn find-best-candidate
   [icoll after-idx need]
@@ -38,8 +37,7 @@
          acc      []]
     (if (zero? need)
       (apply str acc)
-      (let [[new-idx val]
-            (find-best-candidate icoll last-idx need)]
+      (let [[new-idx val] (find-best-candidate icoll last-idx need)]
         (recur (long new-idx) (dec need) (conj acc val))))))
 
 (defn total-output-joltage
@@ -54,11 +52,8 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2025 3))
-
+  (def raw-input (io/read-input-data 2025 3))
   (def input (parse raw-input))
-
   (time (solve raw-input))
   "</Explore>")
 

@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Crossed Wires",
-    :doc        "Module for solving Advent of Code 2019 Day 3 problem.",
-    :url        "http://www.adventofcode.com/2019/day/3",
-    :difficulty :m,
-    :theme      :computers,
-    :year       2019,
-    :day        3,
-    :stars      2,
-    :tags       [:geometry :grid]}
-  aoc.year-2019.day-03
+(ns ^{:title      "Crossed Wires",
+      :doc        "Module for solving Advent of Code 2019 Day 3 problem.",
+      :url        "http://www.adventofcode.com/2019/day/3",
+      :difficulty :m,
+      :theme      :computers,
+      :year       2019,
+      :day        3,
+      :stars      2,
+      :tags       [:geometry :grid]}
+    aoc.year-2019.day-03
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [fastmath.distance :as dist]
@@ -46,7 +45,7 @@
        (drop 1)
        (reduce (fn [acc wire-seg]
                  (update acc (orientation wire-seg) conj wire-seg))
-               {:horizontal [], :vertical []})))
+         {:horizontal [], :vertical []})))
 
 (defn parse-wires
   [[wire-1 wire-2]]
@@ -76,9 +75,8 @@
   [[[a b] [a* b*] :as line-1] [[x y] [x* y*] :as line-2]]
   {:pre [(cond (= a a*) (= y y*)
                (= b b*) (= x x*))]}
-  (let [common (cond
-                 (= a a*) [a y]
-                 (= b b*) [x b])]
+  (let [common (cond (= a a*) [a y]
+                     (= b b*) [x b])]
     (when (and (within? line-1 common) (within? line-2 common)) common)))
 
 (defn pairs
@@ -122,15 +120,13 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2019 3))
-
+  (def raw-input (io/read-input-data 2019 3))
   (def input (parse raw-input))
-
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2019 3))
      (= (solve (io/read-input-data 2019 3))

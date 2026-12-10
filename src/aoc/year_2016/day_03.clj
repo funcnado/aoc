@@ -18,15 +18,9 @@
 (defn parse
   [input]
   (->> input
-       (io/lines (comp #(mapv parse-long %)
-                       #(str/split % #"\s+")
-                       io/line))))
+       (io/lines (comp #(mapv parse-long %) #(str/split % #"\s+") io/line))))
 
-(defn triangle?
-  [[a b c]]
-  (and (> (+ a b) c)
-       (> (+ b c) a)
-       (> (+ c a) b)))
+(defn triangle? [[a b c]] (and (> (+ a b) c) (> (+ b c) a) (> (+ c a) b)))
 
 (defn transpose-triplets
   [triplets]

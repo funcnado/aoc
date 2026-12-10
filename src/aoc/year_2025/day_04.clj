@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Printing Department",
-    :doc        "Module for solving Advent of Code 2025 Day 4 problem.",
-    :url        "http://www.adventofcode.com/2025/day/4",
-    :difficulty :s,
-    :theme      :logistics,
-    :year       2025,
-    :day        4,
-    :stars      2,
-    :tags       [:graph :grid :jaal :k-core]}
-  aoc.year-2025.day-04
+(ns ^{:title      "Printing Department",
+      :doc        "Module for solving Advent of Code 2025 Day 4 problem.",
+      :url        "http://www.adventofcode.com/2025/day/4",
+      :difficulty :s,
+      :theme      :logistics,
+      :year       2025,
+      :day        4,
+      :stars      2,
+      :tags       [:graph :grid :jaal :k-core]}
+    aoc.year-2025.day-04
   (:require [aoc.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]
             [jaal.connectivity :as conn]
@@ -22,8 +21,7 @@
   "Builds an undirected 8-way (queen) grid graph of paper-roll (`@`) cells."
   [raw-input]
   (-> (io/lines raw-input)
-      (grid/from-2d {:topology  :queen
-                     :can-move? (grid/walkable \@)})
+      (grid/from-2d {:topology :queen, :can-move? (grid/walkable \@)})
       grid/to-graph
       (tx/filter-nodes #(= \@ %))))
 
@@ -41,11 +39,8 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2025 4))
-
+  (def raw-input (io/read-input-data 2025 4))
   (def input (parse raw-input))
-
   (time (solve raw-input))
   "</Explore>")
 

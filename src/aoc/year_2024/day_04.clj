@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Ceres Search",
-    :doc        "Module for solving Advent of Code 2024 Day 4 problem.",
-    :url        "http://www.adventofcode.com/2024/day/4",
-    :difficulty :m,
-    :theme      :games,
-    :year       2024,
-    :day        4,
-    :stars      2,
-    :tags       [:grid]}
-  aoc.year-2024.day-04
+(ns ^{:title      "Ceres Search",
+      :doc        "Module for solving Advent of Code 2024 Day 4 problem.",
+      :url        "http://www.adventofcode.com/2024/day/4",
+      :difficulty :m,
+      :theme      :games,
+      :year       2024,
+      :day        4,
+      :stars      2,
+      :tags       [:grid]}
+    aoc.year-2024.day-04
   (:require [aoc.helpers.io :as io]
             [aoc.helpers.matrix :as mat]
             [clojure.string :as str]
@@ -35,24 +34,19 @@
   [dir-f grid]
   (let [rows (count grid)
         cols (count (first grid))]
-    (count
-     (for [r     (range rows)
-           c     (range cols)
-           :let  [pos  (dir-f r c)
-                  word (->> pos
-                            (map (comp str (partial get-in grid)))
-                            (apply str))]
-           :when (is-xmas word)]
-       true))))
+    (count (for [r     (range rows)
+                 c     (range cols)
+                 :let  [pos  (dir-f r c)
+                        word (->> pos
+                                  (map (comp str (partial get-in grid)))
+                                  (apply str))]
+                 :when (is-xmas word)]
+             true))))
 
 (defn x-mas?
   [grid [r c]]
-  (let [lr [[(dec r) (dec c)]
-            [r c]
-            [(inc r) (inc c)]]
-        rl [[(dec r) (inc c)]
-            [r c]
-            [(inc r) (dec c)]]]
+  (let [lr [[(dec r) (dec c)] [r c] [(inc r) (inc c)]]
+        rl [[(dec r) (inc c)] [r c] [(inc r) (dec c)]]]
     (not-any? nil?
               [(is-mas (apply str (map #(get-in grid %) rl)))
                (is-mas (apply str (map #(get-in grid %) lr)))])))
@@ -67,34 +61,31 @@
 (defn part-1
   [input]
   (reduce +
-          ((juxt get-vh-count
-                 #(get-vh-count (mat/transpose %))
-                 #(get-diag-count tl-br %)
-                 #(get-diag-count tr-bl %))
-           input))
-)
+    ((juxt get-vh-count
+           #(get-vh-count (mat/transpose %))
+           #(get-diag-count tl-br %)
+           #(get-diag-count tr-bl %))
+      input)))
 
 (defn part-2
   [input]
-  (count
-   (for [r     (range (count input))
-         c     (range (count (first input)))
-         :when (x-mas? input [r c])]
-     true)))
+  (count (for [r     (range (count input))
+               c     (range (count (first input)))
+               :when (x-mas? input [r c])]
+           true)))
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
+(comment
+  "<Explore>"
+  (def input-data (io/read-input-data 2024 4))
+  (def input (parse input-data))
+  (time (solve input-data))
+  "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2024 4))
      (= (solve (io/read-input-data 2024 4))
         [2575 2041])) := true)
-
-(comment
-  "<Explore>"
-  (def input-data
-    (io/read-input-data 2024 4))
-
-  (def input (parse input-data))
-
-  (time (solve input-data))
-  "</Explore>")

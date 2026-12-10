@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Scratchcards",
-    :doc        "Module for solving Advent of Code 2023 Day 4 problem.",
-    :url        "http://www.adventofcode.com/2023/day/4",
-    :difficulty :m,
-    :theme      :games,
-    :year       2023,
-    :day        4,
-    :stars      2,
-    :tags       [:map :recursion]}
-  aoc.year-2023.day-04
+(ns ^{:title      "Scratchcards",
+      :doc        "Module for solving Advent of Code 2023 Day 4 problem.",
+      :url        "http://www.adventofcode.com/2023/day/4",
+      :difficulty :m,
+      :theme      :games,
+      :year       2023,
+      :day        4,
+      :stars      2,
+      :tags       [:map :recursion]}
+    aoc.year-2023.day-04
   (:require [aoc.helpers.io :as io]
             [clojure.set :as set]
             [clojure.string :as str]
@@ -20,8 +19,7 @@
   [line]
   (let [[_ id left right] (re-find #"Card\s+(\d+):\s+(.+)\s+\|\s+(.+)" line)
         to-ints #(mapv parse-long (str/split % #"\s+"))]
-    [(parse-long id)
-     [(into #{} (to-ints left)) (into #{} (to-ints right))]]))
+    [(parse-long id) [(into #{} (to-ints left)) (into #{} (to-ints right))]]))
 
 
 (defn parse
@@ -34,9 +32,7 @@
          (mapv (comp count-matches parse-line))
          (into {}))))
 
-(defn- score-for
-  [len]
-  (if (< len 1) len (bit-shift-left 1 (dec len))))
+(defn- score-for [len] (if (< len 1) len (bit-shift-left 1 (dec len))))
 
 (defn part-1
   "Solve part 1 - calculate total points when each matching numbers
@@ -70,17 +66,16 @@
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
+(comment
+  "<Explore>"
+  (def raw-input (io/read-input-data 2023 4))
+  (def input (parse raw-input))
+  (time (solve raw-input))
+  "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2023 4))
      (= (solve (io/read-input-data 2023 4))
         [24542 8736438])) := true)
-
-(comment
-  "<Explore>"
-  (def raw-input
-    (io/read-input-data 2023 4))
-
-  (def input (parse raw-input))
-
-  (time (solve raw-input))
-  "</Explore>")

@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "The Treachery of Whales",
-    :doc        "Module for solving Advent of Code 2021 Day 7 problem.",
-    :url        "http://www.adventofcode.com/2021/day/7",
-    :difficulty :xs,
-    :theme      :submarine,
-    :year       2021,
-    :day        7,
-    :stars      2,
-    :tags       [:formula :statistics]}
-  aoc.year-2021.day-07
+(ns ^{:title      "The Treachery of Whales",
+      :doc        "Module for solving Advent of Code 2021 Day 7 problem.",
+      :url        "http://www.adventofcode.com/2021/day/7",
+      :difficulty :xs,
+      :theme      :submarine,
+      :year       2021,
+      :day        7,
+      :stars      2,
+      :tags       [:formula :statistics]}
+    aoc.year-2021.day-07
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -37,26 +36,24 @@
   "Solve part 2 - find minimum fuel using triangular cost"
   [positions]
   (let [mean       (/ (reduce + positions) (count positions))
-        candidates (range (int (Math/floor mean))
-                          (+ 2 (int (Math/ceil mean))))]
+        candidates (range (int (Math/floor mean)) (+ 2 (int (Math/ceil mean))))]
     (->> candidates
-         (map
-          (fn [target]
-            (reduce + (map #(triangular-number (abs (- % target))) positions))))
+         (map (fn [target]
+                (reduce +
+                  (map #(triangular-number (abs (- % target))) positions))))
          (apply min))))
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2021 7))
-
+  (def raw-input (io/read-input-data 2021 7))
   (def input (parse raw-input))
-
   (time (solve raw-input))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2021 7))
      (= (solve (io/read-input-data 2021 7))

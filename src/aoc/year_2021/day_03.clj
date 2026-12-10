@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Binary Diagnostic",
-    :doc        "Module for solving Advent of Code 2021 Day 3 problem.",
-    :url        "http://www.adventofcode.com/2021/day/3",
-    :difficulty :s,
-    :theme      :submarine,
-    :year       2021,
-    :day        3,
-    :stars      2,
-    :tags       [:transpose]}
-  aoc.year-2021.day-03
+(ns ^{:title      "Binary Diagnostic",
+      :doc        "Module for solving Advent of Code 2021 Day 3 problem.",
+      :url        "http://www.adventofcode.com/2021/day/3",
+      :difficulty :s,
+      :theme      :submarine,
+      :year       2021,
+      :day        3,
+      :stars      2,
+      :tags       [:transpose]}
+    aoc.year-2021.day-03
   (:require [aoc.helpers.io :as io]
             [aoc.helpers.matrix :as mat]
             [clojure.string :as str]
@@ -19,8 +18,7 @@
 (def binvec->int
   "Return binary number given sequence of 0s and 1s
    TODO: Move it to util?"
-  (comp #(Integer/parseInt % 2)
-        #(apply str %)))
+  (comp #(Integer/parseInt % 2) #(apply str %)))
 
 (defn parse
   "Parse raw string input into a processable data structure"
@@ -62,9 +60,7 @@
           next-position (long (mod (inc position) width))]
       (if (= 1 (count bits))
         (binvec->int (first bits))
-        (recur next-position
-               (remove #(= del-val (% position))
-                       bits))))))
+        (recur next-position (remove #(= del-val (% position)) bits))))))
 
 (defn part-2
   "Solve part 2 - Calculate the life support ratings O2 * CO2"
@@ -78,15 +74,13 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2021 3))
-
+  (def raw-input (io/read-input-data 2021 3))
   (def input (parse raw-input))
-
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2021 3))
      (= (solve (io/read-input-data 2021 3))

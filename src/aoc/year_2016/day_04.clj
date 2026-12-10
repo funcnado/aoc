@@ -44,9 +44,7 @@
   (letfn [(rotate [by ch] (char (+ 97 (mod (+ (mod (int ch) 97) by) 26))))]
     (apply str (map (partial rotate sector-id) name))))
 
-(defn parse
-  [input]
-  (io/lines parse-room input))
+(defn parse [input] (io/lines parse-room input))
 
 (defn part-1
   [input]

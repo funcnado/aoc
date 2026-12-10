@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Handheld Halting",
-    :doc        "Module for solving Advent of Code 2020 Day 8 problem.",
-    :url        "http://www.adventofcode.com/2020/day/8",
-    :difficulty :s,
-    :theme      :computers,
-    :year       2020,
-    :day        8,
-    :stars      2,
-    :tags       [:opcode]}
-  aoc.year-2020.day-08
+(ns ^{:title      "Handheld Halting",
+      :doc        "Module for solving Advent of Code 2020 Day 8 problem.",
+      :url        "http://www.adventofcode.com/2020/day/8",
+      :difficulty :s,
+      :theme      :computers,
+      :year       2020,
+      :day        8,
+      :stars      2,
+      :tags       [:opcode]}
+    aoc.year-2020.day-08
   (:require [aoc.helpers.io :as io]
             [clojure.core.match :refer [match]]
             [clojure.string :as str]
@@ -40,14 +39,12 @@
   "Given instruction map, runs the whole program - either finishing or
    reporting loop."
   [m]
-  (reduce
-   (fn [[ac p v] _]
-     (cond
-       (not (nil? (v p))) (reduced [:loop ac])
-       (nil? (m p))       (reduced [:done ac])
-       :else              (run-one ac p (m p) v)))
-   [0 0 #{}]
-   m))
+  (reduce (fn [[ac p v] _]
+            (cond (not (nil? (v p))) (reduced [:loop ac])
+                  (nil? (m p))       (reduced [:done ac])
+                  :else              (run-one ac p (m p) v)))
+    [0 0 #{}]
+    m))
 
 (defn part-1 [input] (second (run-all input)))
 
@@ -75,14 +72,13 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2020 8))
-
+  (def raw-input (io/read-input-data 2020 8))
   (def input (parse raw-input))
-
   (time (solve raw-input))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2020 8))
      (= (solve (io/read-input-data 2020 8))

@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Fulminating Farmland",
-    :doc        "Module for solving Advent of Code 2026 Day 2 problem.",
-    :url        "http://www.adventofcode.com/2026/day/2",
-    :difficulty :s,
-    :theme      :nature,
-    :year       2026,
-    :day        2,
-    :stars      2,
-    :tags       [:distance :modular-algebra]}
-  aoc.year-2026.day-02
+(ns ^{:title      "Fulminating Farmland",
+      :doc        "Module for solving Advent of Code 2026 Day 2 problem.",
+      :url        "http://www.adventofcode.com/2026/day/2",
+      :difficulty :s,
+      :theme      :nature,
+      :year       2026,
+      :day        2,
+      :stars      2,
+      :tags       [:distance :modular-algebra]}
+    aoc.year-2026.day-02
   (:require [aoc.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]))
 
@@ -22,9 +21,7 @@
 
 (defn parse [raw-input] (vec (first (io/lines raw-input))))
 
-(defn part-1
-  [input]
-  (reduce + (map distance-between (cons \r input) input)))
+(defn part-1 [input] (reduce + (map distance-between (cons \r input) input)))
 
 (defn part-2
   [input]
@@ -36,13 +33,9 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2026 2))
-
+  (def raw-input (io/read-input-data 2026 2))
   (def input (parse raw-input))
-
   (->> input)
-
   (time (solve raw-input))
   "</Explore>")
 

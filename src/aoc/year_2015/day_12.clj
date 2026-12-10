@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "JSAbacusFramework.io",
-    :doc        "Module for solving Advent of Code 2015 Day 12 problem.",
-    :url        "http://www.adventofcode.com/2015/day/12",
-    :difficulty :s,
-    :theme      :computers,
-    :year       2015,
-    :day        12,
-    :stars      2,
-    :tags       [:json :tree]}
-  aoc.year-2015.day-12
+(ns ^{:title      "JSAbacusFramework.io",
+      :doc        "Module for solving Advent of Code 2015 Day 12 problem.",
+      :url        "http://www.adventofcode.com/2015/day/12",
+      :difficulty :s,
+      :theme      :computers,
+      :year       2015,
+      :day        12,
+      :stars      2,
+      :tags       [:json :tree]}
+    aoc.year-2015.day-12
   (:require [aoc.helpers.io :as io]
             [cheshire.core :as json]
             [clojure.walk :refer [postwalk]]
@@ -18,18 +17,15 @@
 
 (defn red? [m] (some #((set %) "red") m))
 
-(defn part-1
-  [input]
-  (reduce + (map parse-long (re-seq #"-?[0-9]+" input))))
+(defn part-1 [input] (reduce + (map parse-long (re-seq #"-?[0-9]+" input))))
 
 (defn part-2
   [input]
   (->> input
        json/decode
-       (postwalk #(cond
-                    (and (map? %) (red? %)) nil
-                    (map? %) (seq %)
-                    :else %))
+       (postwalk #(cond (and (map? %) (red? %)) nil
+                        (map? %) (seq %)
+                        :else %))
        flatten
        (filter number?)
        (reduce +)))
@@ -38,12 +34,9 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2015 12))
-
+  (def raw-input (io/read-input-data 2015 12))
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
 ;!zprint {:format :off}
 (rcf/enable! false)

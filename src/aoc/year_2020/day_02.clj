@@ -19,10 +19,7 @@
 (defn make-password-policy
   [line]
   (let [[_ lo hi ch pwd] (re-matches #"(\d+)-(\d+) (.): (.+)" line)]
-    (->PasswordPolicy (parse-long lo)
-                      (parse-long hi)
-                      (first ch)
-                      pwd)))
+    (->PasswordPolicy (parse-long lo) (parse-long hi) (first ch) pwd)))
 
 (defn valid-by-frequency?
   [{:keys [lo hi ch pwd]}]
@@ -52,6 +49,8 @@
   (time (solve input-data))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2020 2))
      (= (solve (io/read-input-data 2020 2))

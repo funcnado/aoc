@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Two-Factor Authentication",
-    :doc        "Module for solving Advent of Code 2016 Day 8 problem.",
-    :url        "http://www.adventofcode.com/2016/day/8",
-    :difficulty :s,
-    :theme      :security,
-    :year       2016,
-    :day        8,
-    :stars      2,
-    :tags       [:grid :parsing :visual-output]}
-  aoc.year-2016.day-08
+(ns ^{:title      "Two-Factor Authentication",
+      :doc        "Module for solving Advent of Code 2016 Day 8 problem.",
+      :url        "http://www.adventofcode.com/2016/day/8",
+      :difficulty :s,
+      :theme      :security,
+      :year       2016,
+      :day        8,
+      :stars      2,
+      :tags       [:grid :parsing :visual-output]}
+    aoc.year-2016.day-08
   (:require [aoc.helpers.io :as io]
             [aoc.helpers.matrix :as mat]
             [clojure.string :as str]
@@ -25,7 +24,7 @@
 
 (def parser
   (insta/parser
-   "S ::= Rect|Rot
+    "S ::= Rect|Rot
       Rect ::= RectL T N T N
       Rot ::= RotL T By
       By ::= R | C
@@ -53,9 +52,7 @@
   [raw-input]
   {:post [(s/valid? ::instruction-set %)]}
   (->> raw-input
-       (io/lines (comp extract-info
-                       transform-numbers
-                       parser))))
+       (io/lines (comp extract-info transform-numbers parser))))
 
 (defn make-screen
   "Create a screen that's width x height"
@@ -75,7 +72,7 @@
   (let [width   (count (first screen))
         old-row (nth screen row)
         new-row (vec (map #(nth old-row (mod (- % amount) width))
-                          (range width)))]
+                       (range width)))]
     (assoc screen row new-row)))
 
 (defn rot-col
@@ -116,11 +113,8 @@
 (comment
   "<Explore>"
   (def raw-input (io/read-input-data 2016 8))
-
   (def input (parse raw-input))
-
   (time (solve raw-input))
-
   "</Explore>")
 
 ;!zprint {:format :off}

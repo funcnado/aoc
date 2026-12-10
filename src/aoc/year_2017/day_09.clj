@@ -30,7 +30,7 @@
       [[_ & r] _ _ _ true _] (recur r level group garbage? false chars)
       [["{" & r] _ _ false _ _] (recur r (inc level) group false cancel? chars)
       [["}" & r] _ _ false _ _]
-      (recur r (dec level) (+ (dec level) group) false cancel? chars)
+        (recur r (dec level) (+ (dec level) group) false cancel? chars)
       [["<" & r] _ _ false _ _] (recur r level group true cancel? chars)
       [[">" & r] _ _ true _ _] (recur r level group false cancel? chars)
       [["!" & r] _ _ _ _ _] (recur r level group garbage? true chars)

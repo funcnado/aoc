@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Camel Cards",
-    :doc        "Module for solving Advent of Code 2023 Day 7 problem.",
-    :url        "http://www.adventofcode.com/2023/day/7",
-    :difficulty :l,
-    :theme      :games,
-    :year       2023,
-    :day        7,
-    :stars      2,
-    :tags       [:pattern-matching :ranking]}
-  aoc.year-2023.day-07
+(ns ^{:title      "Camel Cards",
+      :doc        "Module for solving Advent of Code 2023 Day 7 problem.",
+      :url        "http://www.adventofcode.com/2023/day/7",
+      :difficulty :l,
+      :theme      :games,
+      :year       2023,
+      :day        7,
+      :stars      2,
+      :tags       [:pattern-matching :ranking]}
+    aoc.year-2023.day-07
   (:require [aoc.helpers.io :as io]
             [clojure.core.match :refer [match]]
             [clojure.string :as str]
@@ -65,16 +64,14 @@
   (->> raw-input
        str/split-lines
        (map #(str/split % #"\s"))
-       (map (fn [[hand bid]] [(get-rank (map str hand))
-                              (mapv str hand)
+       (map (fn [[hand bid]] [(get-rank (map str hand)) (mapv str hand)
                               (parse-long bid)]))))
 
 (defn smaller?
   [[x & xs] [y & ys] mapping]
-  (cond
-    (> (mapping x) (mapping y)) false
-    (< (mapping x) (mapping y)) true
-    :else                       (recur xs ys mapping)))
+  (cond (> (mapping x) (mapping y)) false
+        (< (mapping x) (mapping y)) true
+        :else                       (recur xs ys mapping)))
 
 (defn jokered-rank-freq
   [rank freq]
@@ -101,8 +98,7 @@
        (sort-by first)
        (mapcat (fn [[_ hands]]
                  (->> hands
-                      (sort (fn [[_ a _] [_ b _]]
-                              (smaller? a b mapping))))))
+                      (sort (fn [[_ a _] [_ b _]] (smaller? a b mapping))))))
        (map-indexed (fn [a b] [(inc a) b]))
        (reduce (fn [acc [rank [_ _ bid]]] (+ acc (* rank bid))) 0)))
 
@@ -117,17 +113,16 @@
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
+(comment
+  "<Explore>"
+  (def raw-input (io/read-input-data 2023 7))
+  (def input (parse raw-input))
+  (time (solve raw-input))
+  "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2023 7))
      (= (solve (io/read-input-data 2023 7))
         [255048101 253718286])) := true)
-
-(comment
-  "<Explore>"
-  (def raw-input
-    (io/read-input-data 2023 7))
-
-  (def input (parse raw-input))
-
-  (time (solve raw-input))
-  "</Explore>")

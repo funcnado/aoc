@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Resonant Collinearity",
-    :doc        "Module for solving Advent of Code 2024 Day 8 problem.",
-    :url        "http://www.adventofcode.com/2024/day/8",
-    :difficulty :m,
-    :theme      :communications,
-    :year       2024,
-    :day        8,
-    :stars      2,
-    :tags       [:geometry :needs-improvement]}
-  aoc.year-2024.day-08
+(ns ^{:title      "Resonant Collinearity",
+      :doc        "Module for solving Advent of Code 2024 Day 8 problem.",
+      :url        "http://www.adventofcode.com/2024/day/8",
+      :difficulty :m,
+      :theme      :communications,
+      :year       2024,
+      :day        8,
+      :stars      2,
+      :tags       [:geometry :needs-improvement]}
+    aoc.year-2024.day-08
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [clojure.math.combinatorics :as comb]
@@ -23,9 +22,7 @@
 ;; -
 ;; nice to know!
 
-(defn solves?
-  [{:keys [m c]} x y]
-  (< (abs (- y (+ (* m x) c))) 0.001))
+(defn solves? [{:keys [m c]} x y] (< (abs (- y (+ (* m x) c))) 0.001))
 
 (defn slope-intercept-from-points
   "Create slope-intercept from two points"
@@ -40,10 +37,7 @@
 (defn valid-coord?
   "Check if coordinate is within bounds"
   [v-size h-size [v h]]
-  (and (<= 0 v)
-       (< v v-size)
-       (<= 0 h)
-       (< h h-size)))
+  (and (<= 0 v) (< v v-size) (<= 0 h) (< h h-size)))
 
 (defn double-distance
   "Calculate double distance point"
@@ -55,16 +49,13 @@
   [antennas]
   (->> (comb/cartesian-product antennas antennas)
        (remove (fn [[a b]] (= a b)))
-       (map (fn [[[av ah] [bv bh]]]
-              [(double-distance av bv)
-               (double-distance ah bh)]))))
+       (map (fn [[[av ah] [bv bh]]] [(double-distance av bv)
+                                     (double-distance ah bh)]))))
 
 (defn bigger-than?
   "Check if point a comes before point b in ordering"
   [[av ah] [bv bh]]
-  (if (= av bv)
-    (< ah bh)
-    (< av bv)))
+  (if (= av bv) (< ah bh) (< av bv)))
 
 (defn get-same-frequency-pairs
   "Get pairs of antennas for same frequency"
@@ -91,14 +82,12 @@
         h-size   (count (first lines))
         antennas (->> lines
                       (map-indexed (fn [v line]
-                                     (map-indexed (fn [h cell]
-                                                    [[v h] cell])
+                                     (map-indexed (fn [h cell] [[v h] cell])
                                                   line)))
                       (apply concat)
                       (remove (fn [[_ cell]] (= cell \.)))
                       (group-by second)
-                      (map (fn [[_ positions]]
-                             (map first positions))))]
+                      (map (fn [[_ positions]] (map first positions))))]
     [antennas v-size h-size]))
 
 (defn part-1
@@ -114,26 +103,23 @@
   "Solve part 2"
   [[antennas v-size h-size]]
   (let [equations  (get-equations antennas)
-        all-points (for [x (range v-size)
-                         y (range h-size)]
-                     [x y])]
+        all-points (for [x (range v-size) y (range h-size)] [x y])]
     (->> all-points
-         (map (fn [[x y]]
-                (some #(solves? % x y) equations)))
+         (map (fn [[x y]] (some #(solves? % x y) equations)))
          (filter some?)
          count)))
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
+(comment
+  "<Explore>"
+  (def raw-input (io/read-input-data 2024 8))
+  (time (solve raw-input))
+  "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2024 8))
      (= (solve (io/read-input-data 2024 8))
         [291 1015])) := true)
-
-(comment
-  "<Explore>"
-  (def raw-input
-    (io/read-input-data 2024 8))
-
-  (time (solve raw-input))
-  "</Explore>")

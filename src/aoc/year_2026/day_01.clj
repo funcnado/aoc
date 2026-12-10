@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Dusty Shed",
-    :doc        "Module for solving Advent of Code 2026 Day 1 problem.",
-    :url        "http://www.adventofcode.com/2026/day/1",
-    :difficulty :xs,
-    :theme      :north-pole,
-    :year       2026,
-    :day        1,
-    :stars      2,
-    :tags       [:frequency]}
-  aoc.year-2026.day-01
+(ns ^{:title      "Dusty Shed",
+      :doc        "Module for solving Advent of Code 2026 Day 1 problem.",
+      :url        "http://www.adventofcode.com/2026/day/1",
+      :difficulty :xs,
+      :theme      :north-pole,
+      :year       2026,
+      :day        1,
+      :stars      2,
+      :tags       [:frequency]}
+    aoc.year-2026.day-01
   (:require [aoc.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]))
 
@@ -21,22 +20,16 @@
                               frequencies
                               (sort-by second)
                               (map first))
-        [most-3 least-3] ((juxt #(take-last 3 %)
-                                #(take 3 %))
-                          sorted-freq)]
+        [most-3 least-3] ((juxt #(take-last 3 %) #(take 3 %)) sorted-freq)]
     [most-3 least-3]))
 
 (defn solve [raw-input] (mapv #(apply * %) (parse raw-input)))
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2026 1))
-
+  (def raw-input (io/read-input-data 2026 1))
   (def input (parse raw-input))
-
   input
-
   (time (solve raw-input))
   "</Explore>")
 

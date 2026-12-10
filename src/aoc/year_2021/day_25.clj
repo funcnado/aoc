@@ -1,19 +1,18 @@
-(ns
-  ^{:title      "Sea Cucumber",
-    :doc        "Module for solving Advent of Code 2021 Day 25 problem.",
-    :url        "http://www.adventofcode.com/2021/day/25",
-    :difficulty :m,
-    :theme      :submarine,
-    :year       2021,
-    :day        25,
-    :stars      2,
-    :tags       [:simulation :slow]}
-  aoc.year-2021.day-25
+(ns ^{:title      "Sea Cucumber",
+      :doc        "Module for solving Advent of Code 2021 Day 25 problem.",
+      :url        "http://www.adventofcode.com/2021/day/25",
+      :difficulty :m,
+      :theme      :submarine,
+      :year       2021,
+      :day        25,
+      :stars      2,
+      :tags       [:simulation :slow]}
+    aoc.year-2021.day-25
   (:require [aoc.helpers.io :as io]
             [clojure.core.reducers :as r]
             [clojure.math.combinatorics :refer [cartesian-product]]
             [clojure.string :as str]
-            #_[hyperfiddle.rcf :as rcf]))
+            [hyperfiddle.rcf :as rcf]))
 
 (set! *warn-on-reflection* true)
 
@@ -43,7 +42,7 @@
                            (dissoc! [v h])
                            (assoc! next-pos dir))
                        acc)))
-                 (transient grid))
+         (transient grid))
        persistent!))
 
 (defn simulate
@@ -55,9 +54,7 @@
           stopped?    (= after-down grid*)]
       (if stopped? (inc iter) (recur after-down (inc iter))))))
 
-(defn parse
-  [raw-input]
-  (to-grid-map (mapv vec (str/split-lines raw-input))))
+(defn parse [raw-input] (to-grid-map (mapv vec (str/split-lines raw-input))))
 
 (defn solve
   [raw-input]
@@ -68,14 +65,13 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2021 25))
-
+  (def raw-input (io/read-input-data 2021 25))
   (time (solve raw-input))
-
   "</Explore>")
 
-#_(rcf/tests
+;!zprint {:format :off}
+(rcf/enable! false)
+(rcf/tests
  (or (not (io/input-exists? 2021 25))
      (= (solve (io/read-input-data 2021 25))
         [504 :🎉])) := true)

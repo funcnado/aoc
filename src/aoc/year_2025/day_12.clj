@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Christmas Tree Farm",
-    :doc        "Module for solving Advent of Code 2025 Day 12 problem.",
-    :url        "http://www.adventofcode.com/2025/day/12",
-    :difficulty :l,
-    :theme      :nature,
-    :year       2025,
-    :day        12,
-    :stars      2,
-    :tags       [:backtracking :geometry]}
-  aoc.year-2025.day-12
+(ns ^{:title      "Christmas Tree Farm",
+      :doc        "Module for solving Advent of Code 2025 Day 12 problem.",
+      :url        "http://www.adventofcode.com/2025/day/12",
+      :difficulty :l,
+      :theme      :nature,
+      :year       2025,
+      :day        12,
+      :stars      2,
+      :tags       [:backtracking :geometry]}
+    aoc.year-2025.day-12
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -28,22 +27,20 @@
   (let [chunks       (str/split raw-input #"\n\n")
         shape-chunks (filter #(re-find #"^\s*\d+:" %) chunks)
         task-chunks  (filter #(re-find #"^\s*\d+x\d+:" %) chunks)]
-    {:shapes (mapv (fn [s]
-                     (parse-shape (drop 1 (str/split-lines s))))
-                   shape-chunks),
+    {:shapes (mapv (fn [s] (parse-shape (drop 1 (str/split-lines s))))
+               shape-chunks),
      :tasks  (mapcat (fn [chunk]
                        (->> (str/split-lines chunk)
                             (filter #(re-find #"^\s*\d+x\d+:" %))
                             (map (fn [line]
                                    (let [[dims counts] (str/split line #": ")
                                          [w h]         (map parse-long
-                                                            (str/split dims
-                                                                       #"x"))
+                                                         (str/split dims #"x"))
                                          reqs          (map parse-long
-                                                            (str/split counts
-                                                                       #" "))]
+                                                         (str/split counts
+                                                                    #" "))]
                                      {:w w, :h h, :reqs reqs})))))
-              task-chunks)}))
+               task-chunks)}))
 
 (defn normalize
   [coords]
@@ -61,12 +58,9 @@
         r1   (rot r0)
         r2   (rot r1)
         r3   (rot r2)]
-    (vec (distinct (concat [r0 r1 r2 r3]
-                           (map flip [r0 r1 r2 r3]))))))
+    (vec (distinct (concat [r0 r1 r2 r3] (map flip [r0 r1 r2 r3]))))))
 
-(defn precompute-shapes
-  [shapes]
-  (mapv transformations shapes))
+(defn precompute-shapes [shapes] (mapv transformations shapes))
 
 (defn fits?
   [grid w h shape-coords off-r off-c]
@@ -83,8 +77,8 @@
 (defn place
   [grid shape-coords off-r off-c]
   (reduce (fn [g [dr dc]] (conj g [(+ off-r dr) (+ off-c dc)]))
-          grid
-          shape-coords))
+    grid
+    shape-coords))
 
 (defn solve-packing
   [grid w h pieces variations-map]
@@ -102,11 +96,11 @@
                         (some (fn [c]
                                 (when (fits? grid w h shape-coords r c)
                                   (if (solve-packing
-                                       (place grid shape-coords r c)
-                                       w
-                                       h
-                                       remaining
-                                       variations-map)
+                                        (place grid shape-coords r c)
+                                        w
+                                        h
+                                        remaining
+                                        variations-map)
                                     true
                                     false)))
                               (range valid-w)))
@@ -118,13 +112,12 @@
   (let [total-area   (* w h)
         total-pieces (reduce + reqs)
         pieces-area  (reduce + (map * shape-areas reqs))]
-    (cond
-      (> pieces-area total-area) false
-      (<= total-pieces (* (quot w box-size) (quot h box-size))) true
-      :else
-      (let [piece-ids  (mapcat (fn [id cnt] (repeat cnt id)) (range) reqs)
-            sorted-ids (sort-by #(nth shape-areas %) > piece-ids)]
-        (solve-packing #{} w h sorted-ids shapes-vars)))))
+    (cond (> pieces-area total-area) false
+          (<= total-pieces (* (quot w box-size) (quot h box-size))) true
+          :else
+            (let [piece-ids  (mapcat (fn [id cnt] (repeat cnt id)) (range) reqs)
+                  sorted-ids (sort-by #(nth shape-areas %) > piece-ids)]
+              (solve-packing #{} w h sorted-ids shapes-vars)))))
 
 (defn solve
   [input]
@@ -137,13 +130,9 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2025 12))
-
+  (def raw-input (io/read-input-data 2025 12))
   (def input (parse raw-input))
-
   input
-
   (time (solve raw-input))
   "</Explore>")
 

@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Some Assembly Required",
-    :doc        "Module for solving Advent of Code 2015 Day 7 problem.",
-    :url        "http://www.adventofcode.com/2015/day/7",
-    :difficulty :m,
-    :theme      :computers,
-    :year       2015,
-    :day        7,
-    :stars      2,
-    :tags       [:graph :jaal :topological-sort]}
-  aoc.year-2015.day-07
+(ns ^{:title      "Some Assembly Required",
+      :doc        "Module for solving Advent of Code 2015 Day 7 problem.",
+      :url        "http://www.adventofcode.com/2015/day/7",
+      :difficulty :m,
+      :theme      :computers,
+      :year       2015,
+      :day        7,
+      :stars      2,
+      :tags       [:graph :jaal :topological-sort]}
+    aoc.year-2015.day-07
   (:require [aoc.helpers.io :as io]
             [clojure.core.match :refer [match]]
             [clojure.string :as str]
@@ -31,8 +30,7 @@
         [:val a]    a
         [:assign a] (table a)
         [f a]       (f (at table a))
-        [f a b]     (f (at table a)
-                       (at table b))))))
+        [f a b]     (f (at table a) (at table b))))))
 
 (defn parse-rule
   [tokens]
@@ -51,30 +49,30 @@
   [raw-input]
   (let [entries (io/lines (fn [line]
                             (let [[lhs [rhs]] (map #(str/split % #"\s+")
-                                                   (str/split line #" -> "))]
+                                                (str/split line #" -> "))]
                               [rhs (parse-rule lhs)]))
                           raw-input)
         g0      (reduce (fn [g [wire [params _]]] (jaal/add-node g wire params))
-                        (jaal/directed)
-                        entries)
+                  (jaal/directed)
+                  entries)
         g       (reduce (fn [g [wire [_ deps]]]
                           (reduce (fn [acc dep]
                                     (if (numeric-string? dep)
                                       acc
                                       (jaal/add-edge acc dep wire 1)))
-                                  g
-                                  deps))
-                        g0
-                        entries)]
-    {:graph g
-     :order (trav/topological-sort g)}))
+                            g
+                            deps))
+                  g0
+                  entries)]
+    {:graph g, :order (trav/topological-sort g)}))
 
 (defn build-signal-table
   [{:keys [graph order]} init]
   (reduce (fn [table wire]
-            (assoc table wire (evaluate wire (jaal/node-data graph wire) table)))
-          init
-          order))
+            (assoc table
+              wire (evaluate wire (jaal/node-data graph wire) table)))
+    init
+    order))
 
 (defn solve
   [raw-input]
@@ -85,11 +83,8 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2015 7))
-
+  (def raw-input (io/read-input-data 2015 7))
   (def input (parse raw-input))
-
   (time (solve raw-input))
   "</Explore>")
 

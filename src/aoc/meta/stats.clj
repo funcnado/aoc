@@ -5,9 +5,8 @@
 (defn get-stat-for
   "Get stat for a particular year/day challenge"
   [year day]
-  (let [resource-path (format "aoc/year_%d/day_%s.clj"
-                              year
-                              (meta/get-padded-day day))]
+  (let [resource-path
+          (format "aoc/year_%d/day_%s.clj" year (meta/get-padded-day day))]
     (when (io/resource resource-path)
       (let [ns-sym (symbol (meta/get-ns-string year day))]
         (require ns-sym)

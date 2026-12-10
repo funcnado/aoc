@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Matchsticks",
-    :doc        "Module for solving Advent of Code 2015 Day 8 problem.",
-    :url        "http://www.adventofcode.com/2015/day/8",
-    :difficulty :l,
-    :theme      :computers,
-    :year       2015,
-    :day        8,
-    :stars      2,
-    :tags       [:string]}
-  aoc.year-2015.day-08
+(ns ^{:title      "Matchsticks",
+      :doc        "Module for solving Advent of Code 2015 Day 8 problem.",
+      :url        "http://www.adventofcode.com/2015/day/8",
+      :difficulty :l,
+      :theme      :computers,
+      :year       2015,
+      :day        8,
+      :stars      2,
+      :tags       [:string]}
+    aoc.year-2015.day-08
   (:require [aoc.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]))
 
@@ -33,10 +32,7 @@
   [line]
   (loop [cnt   -2
          chars (seq line)]
-    (if (empty? chars)
-      cnt
-      (recur (inc cnt)
-             (truncate chars)))))
+    (if (empty? chars) cnt (recur (inc cnt) (truncate chars)))))
 
 (defn expanded-len
   "Opposite of truncate, we double up the \\ or \" and then wrap with 2 
@@ -67,8 +63,7 @@
   "<Explore>"
   (def raw-input (io/read-input-data 2015 8))
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
 ;!zprint {:format :off}
 (rcf/enable! false)

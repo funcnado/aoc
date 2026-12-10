@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Clock Signal",
-    :doc        "Module for solving Advent of Code 2016 Day 25 problem.",
-    :url        "http://www.adventofcode.com/2016/day/25",
-    :difficulty :l,
-    :theme      :communications,
-    :year       2016,
-    :day        25,
-    :stars      2,
-    :tags       [:assembly :pen-and-paper]}
-  aoc.year-2016.day-25
+(ns ^{:title      "Clock Signal",
+      :doc        "Module for solving Advent of Code 2016 Day 25 problem.",
+      :url        "http://www.adventofcode.com/2016/day/25",
+      :difficulty :l,
+      :theme      :communications,
+      :year       2016,
+      :day        25,
+      :stars      2,
+      :tags       [:assembly :pen-and-paper]}
+    aoc.year-2016.day-25
   (:require [aoc.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]))
 
@@ -31,8 +30,7 @@
    is a value of binary value of that (aka d). So what we need is, to find the binary
    value of (- d 2572) for d = 1, 2, 3 ... that produces an alternating sequence that
    starts with 1 and ends with 0 (so that the next iteration repeats it).
-   "
-)
+   ")
 
 (defn is-alternating?
   [bin]
@@ -57,10 +55,8 @@
 (comment
   "<Explore>"
   (def raw-input (io/read-input-data 2016 25))
-
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
 ;!zprint {:format :off}
 (rcf/enable! false)

@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Reactor",
-    :doc        "Module for solving Advent of Code 2025 Day 11 problem.",
-    :url        "http://www.adventofcode.com/2025/day/11",
-    :difficulty :m,
-    :theme      :logistics,
-    :year       2025,
-    :day        11,
-    :stars      2,
-    :tags       [:dag :dynamic-programming :graph :jaal]}
-  aoc.year-2025.day-11
+(ns ^{:title      "Reactor",
+      :doc        "Module for solving Advent of Code 2025 Day 11 problem.",
+      :url        "http://www.adventofcode.com/2025/day/11",
+      :difficulty :m,
+      :theme      :logistics,
+      :year       2025,
+      :day        11,
+      :stars      2,
+      :tags       [:dag :dynamic-programming :graph :jaal]}
+    aoc.year-2025.day-11
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]
@@ -22,13 +21,11 @@
   [raw-input]
   (let [edges (for [line (io/lines raw-input)
                     :let [[src dsts] (str/split line #":\s+")]
-                    dst (str/split dsts #" ")]
+                    dst  (str/split dsts #" ")]
                 [src dst 1])]
     (dag/from-graph (jaal/from-edges :directed edges))))
 
-(defn part-1
-  [d]
-  (dag/path-count d "you" "out"))
+(defn part-1 [d] (dag/path-count d "you" "out"))
 
 (defn part-2
   [d]
@@ -44,11 +41,8 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2025 11))
-
+  (def raw-input (io/read-input-data 2025 11))
   (def input (parse raw-input))
-
   (time (solve raw-input))
   "</Explore>")
 

@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Combo Breaker",
-    :doc        "Module for solving Advent of Code 2020 Day 25 problem.",
-    :url        "http://www.adventofcode.com/2020/day/25",
-    :difficulty :s,
-    :theme      :security,
-    :year       2020,
-    :day        25,
-    :stars      2,
-    :tags       [:cryptography :modular-algebra]}
-  aoc.year-2020.day-25
+(ns ^{:title      "Combo Breaker",
+      :doc        "Module for solving Advent of Code 2020 Day 25 problem.",
+      :url        "http://www.adventofcode.com/2020/day/25",
+      :difficulty :s,
+      :theme      :security,
+      :year       2020,
+      :day        25,
+      :stars      2,
+      :tags       [:cryptography :modular-algebra]}
+    aoc.year-2020.day-25
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -30,27 +29,22 @@
 
 (defn lp
   [^long x ^long k ^long s]
-  (let [r (long (t1 x 7))]
-    (if (= k r) s (recur r k (inc s)))))
+  (let [r (long (t1 x 7))] (if (= k r) s (recur r k (inc s)))))
 
 (defn solve
   [raw-input]
-  (let [[a b] (parse raw-input)]
-    [(t 1 a (lp 1 b 1)) :🎉]))
+  (let [[a b] (parse raw-input)] [(t 1 a (lp 1 b 1)) :🎉]))
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2020 25))
-
+  (def raw-input (io/read-input-data 2020 25))
   (def input (parse raw-input))
-
   (->> input)
-
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2020 25))
      (= (solve (io/read-input-data 2020 25))

@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Rope Bridge",
-    :doc        "Module for solving Advent of Code 2022 Day 9 problem.",
-    :url        "http://www.adventofcode.com/2022/day/9",
-    :difficulty :m,
-    :theme      :travel,
-    :year       2022,
-    :day        9,
-    :stars      2,
-    :tags       [:grid :needs-improvement]}
-  aoc.year-2022.day-09
+(ns ^{:title      "Rope Bridge",
+      :doc        "Module for solving Advent of Code 2022 Day 9 problem.",
+      :url        "http://www.adventofcode.com/2022/day/9",
+      :difficulty :m,
+      :theme      :travel,
+      :year       2022,
+      :day        9,
+      :stars      2,
+      :tags       [:grid :needs-improvement]}
+    aoc.year-2022.day-09
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -47,20 +46,16 @@
       ;; Vertical movement - same column
       (and (zero? dx) (= dy 2))  [tx (inc ty)]
       (and (zero? dx) (= dy -2)) [tx (dec ty)]
-
       ;; Horizontal movement - same row
       (and (zero? dy) (= dx 2))  [(inc tx) ty]
       (and (zero? dy) (= dx -2)) [(dec tx) ty]
-
       ;; Adjacent positions (including diagonally) - don't move
       (= (abs (* dx dy)) 1)      [tx ty]
-
       ;; Diagonal movements when too far
       (and (pos? dx) (pos? dy))  [(inc tx) (inc ty)]
       (and (pos? dx) (neg? dy))  [(inc tx) (dec ty)]
       (and (neg? dx) (pos? dy))  [(dec tx) (inc ty)]
       (and (neg? dx) (neg? dy))  [(dec tx) (dec ty)]
-
       ;; Default - don't move
       :else                      [tx ty])))
 
@@ -70,8 +65,8 @@
   (reduce (fn [new-tails tail-pos]
             (let [leader (if (empty? new-tails) head-pos (last new-tails))]
               (conj new-tails (move-tail leader tail-pos))))
-          []
-          tails))
+    []
+    tails))
 
 (defn move
   "Move head and all tails in given direction, return new state and updated visits"
@@ -97,7 +92,7 @@
            (if (zero? steps)
              (recur (rest instructions) head-pos tails visits)
              (let [[new-head new-tails new-visits]
-                   (move head-pos tails direction visits)]
+                     (move head-pos tails direction visits)]
                (recur (cons [direction (dec steps)] (rest instructions))
                       new-head
                       new-tails
@@ -121,17 +116,14 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2022 9))
-
+  (def raw-input (io/read-input-data 2022 9))
   (def input (parse raw-input))
-
   (->> input)
-
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2022 9))
      (= (solve (io/read-input-data 2022 9))

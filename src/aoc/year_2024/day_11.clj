@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Plutonian Pebbles",
-    :doc        "Module for solving Advent of Code 2024 Day 11 problem.",
-    :url        "http://www.adventofcode.com/2024/day/11",
-    :difficulty :m,
-    :theme      :nature,
-    :year       2024,
-    :day        11,
-    :stars      2,
-    :tags       [:bignum :frequency :memoization]}
-  aoc.year-2024.day-11
+(ns ^{:title      "Plutonian Pebbles",
+      :doc        "Module for solving Advent of Code 2024 Day 11 problem.",
+      :url        "http://www.adventofcode.com/2024/day/11",
+      :difficulty :m,
+      :theme      :nature,
+      :year       2024,
+      :day        11,
+      :stars      2,
+      :tags       [:bignum :frequency :memoization]}
+    aoc.year-2024.day-11
   (:require [aoc.helpers.io :as io]
             [clojure.math :refer [floor log10 pow]]
             [clojure.core.match :refer [match]]
@@ -53,15 +52,14 @@
   [pebbles]
   (->> pebbles
        (reduce (fn [acc [pebble freq]]
-                 (-> (match (blink-action pebble)
-                            [a b]
+                 (-> (match (blink-action pebble) [a b]
                             (-> acc
                                 (update a (add-pebbles freq))
                                 (update b (add-pebbles freq)))
-                            value
+                              value
                             (update acc value (add-pebbles freq)))
                      (update pebble #(- % freq))))
-               pebbles)
+         pebbles)
        (remove (fn [[_ b]] (>= 0 b)))
        (into {})))
 
@@ -80,17 +78,16 @@
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
+(comment
+  "<Explore>"
+  (def raw-input (io/read-input-data 2024 11))
+  (def input (parse raw-input))
+  (time (solve raw-input))
+  "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2024 11))
      (= (solve (io/read-input-data 2024 11))
         [172484 205913561055242])) := true)
-
-(comment
-  "<Explore>"
-  (def raw-input
-    (io/read-input-data 2024 11))
-
-  (def input (parse raw-input))
-
-  (time (solve raw-input))
-  "</Explore>")

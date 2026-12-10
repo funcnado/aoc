@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Alchemical Reduction",
-    :doc        "Module for solving Advent of Code 2018 Day 5 problem.",
-    :url        "http://www.adventofcode.com/2018/day/5",
-    :difficulty :xs,
-    :theme      :nature,
-    :year       2018,
-    :day        5,
-    :stars      2,
-    :tags       [:brute-force :stack]}
-  aoc.year-2018.day-05
+(ns ^{:title      "Alchemical Reduction",
+      :doc        "Module for solving Advent of Code 2018 Day 5 problem.",
+      :url        "http://www.adventofcode.com/2018/day/5",
+      :difficulty :xs,
+      :theme      :nature,
+      :year       2018,
+      :day        5,
+      :stars      2,
+      :tags       [:brute-force :stack]}
+    aoc.year-2018.day-05
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -26,21 +25,18 @@
   "Is `n` either upper or lower cased value of `X`? `n` itself can be 
    upper or lower case."
   [n x]
-  (or (= n x)
-      (= (- n 32) x)
-      (= (+ n 32) x)))
+  (or (= n x) (= (- n 32) x) (= (+ n 32) x)))
 
 (defn react
   "React polymer, with an exception of `without` unit."
   [polymer without]
   (loop [[s & ss :as stack] '()
          [x & xs :as coll]  polymer]
-    (cond
-      (empty? coll)           (count stack)
-      (empty? stack)          (recur (cons x stack) xs)
-      (reacts? x s)           (recur ss xs)
-      (equivalent? x without) (recur stack xs)
-      :else                   (recur (cons x stack) xs))))
+    (cond (empty? coll)           (count stack)
+          (empty? stack)          (recur (cons x stack) xs)
+          (reacts? x s)           (recur ss xs)
+          (equivalent? x without) (recur stack xs)
+          :else                   (recur (cons x stack) xs))))
 
 (def units (range (int \A) (inc (int \Z))))
 
@@ -52,17 +48,14 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2018 5))
-
+  (def raw-input (io/read-input-data 2018 5))
   (def input (parse raw-input))
-
   (->> input)
-
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2018 5))
      (= (solve (io/read-input-data 2018 5))

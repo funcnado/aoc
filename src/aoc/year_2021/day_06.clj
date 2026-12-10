@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Lanternfish",
-    :doc        "Module for solving Advent of Code 2021 Day 6 problem.",
-    :url        "http://www.adventofcode.com/2021/day/6",
-    :difficulty :s,
-    :theme      :submarine,
-    :year       2021,
-    :day        6,
-    :stars      2,
-    :tags       [:frequency :simulation]}
-  aoc.year-2021.day-06
+(ns ^{:title      "Lanternfish",
+      :doc        "Module for solving Advent of Code 2021 Day 6 problem.",
+      :url        "http://www.adventofcode.com/2021/day/6",
+      :difficulty :s,
+      :theme      :submarine,
+      :year       2021,
+      :day        6,
+      :stars      2,
+      :tags       [:frequency :simulation]}
+    aoc.year-2021.day-06
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -40,15 +39,13 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2021 6))
-
+  (def raw-input (io/read-input-data 2021 6))
   (def input (parse raw-input))
-
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2021 6))
      (= (solve (io/read-input-data 2021 6))

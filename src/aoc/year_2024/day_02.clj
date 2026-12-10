@@ -57,11 +57,6 @@
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
-(rcf/tests
- (or (not (io/input-exists? 2024 2))
-     (= (solve (io/read-input-data 2024 2))
-        [486 540])) := true)
-
 (comment
   "<Explore>"
   (def input-data (io/read-input-data 2024 2))
@@ -70,3 +65,10 @@
   (part-2 input)
   (time (solve input-data))
   "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
+(rcf/tests
+ (or (not (io/input-exists? 2024 2))
+     (= (solve (io/read-input-data 2024 2))
+        [486 540])) := true)

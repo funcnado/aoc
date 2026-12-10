@@ -1,24 +1,21 @@
-(ns
-  ^{:title      "One-Time Pad",
-    :doc        "Module for solving Advent of Code 2016 Day 14 problem.",
-    :url        "http://www.adventofcode.com/2016/day/14",
-    :difficulty :l,
-    :theme      :security,
-    :year       2016,
-    :day        14,
-    :stars      2,
-    :tags       [:hashing :md5 :memoization :slow]}
-  aoc.year-2016.day-14
+(ns ^{:title      "One-Time Pad",
+      :doc        "Module for solving Advent of Code 2016 Day 14 problem.",
+      :url        "http://www.adventofcode.com/2016/day/14",
+      :difficulty :l,
+      :theme      :security,
+      :year       2016,
+      :day        14,
+      :stars      2,
+      :tags       [:hashing :md5 :memoization :slow]}
+    aoc.year-2016.day-14
   (:require [aoc.helpers.io :as io]
             [aoc.algorithms.hash :refer [md5]]
             [medley.core :as m]
-            #_[hyperfiddle.rcf :as rcf]))
+            [hyperfiddle.rcf :as rcf]))
 
 (set! *warn-on-reflection* true)
 
-(defn get-hash-idx
-  [salt idx]
-  (md5 (str salt idx)))
+(defn get-hash-idx [salt idx] (md5 (str salt idx)))
 
 (defn get-stretched-hash-idx
   [salt idx]
@@ -63,15 +60,13 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2016 14))
-
+  (def raw-input (io/read-input-data 2016 14))
   (time (solve raw-input))
   "</Explore>")
 
 ;!zprint {:format :off}
-#_(rcf/enable! false)
-#_(rcf/tests
+(rcf/enable! false)
+(rcf/tests
  (or (not (io/input-exists? 2016 14))
      (= (solve (io/read-input-data 2016 14))
         [15168 20864])) := true)

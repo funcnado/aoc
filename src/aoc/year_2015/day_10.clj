@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Elves Look, Elves Say",
-    :doc        "Module for solving Advent of Code 2015 Day 10 problem.",
-    :url        "http://www.adventofcode.com/2015/day/10",
-    :difficulty :s,
-    :theme      :games,
-    :year       2015,
-    :day        10,
-    :stars      2,
-    :tags       [:brute-force :frequency]}
-  aoc.year-2015.day-10
+(ns ^{:title      "Elves Look, Elves Say",
+      :doc        "Module for solving Advent of Code 2015 Day 10 problem.",
+      :url        "http://www.adventofcode.com/2015/day/10",
+      :difficulty :s,
+      :theme      :games,
+      :year       2015,
+      :day        10,
+      :stars      2,
+      :tags       [:brute-force :frequency]}
+    aoc.year-2015.day-10
   (:require [aoc.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]))
 
@@ -23,13 +22,10 @@
 (defn look-and-say
   [line]
   (into []
-        (comp (partition-by identity)
-              (mapcat #(vector (count %) (first %))))
+        (comp (partition-by identity) (mapcat #(vector (count %) (first %))))
         line))
 
-(defn iter-look-and-say
-  [times input]
-  (nth (iterate look-and-say input) times))
+(defn iter-look-and-say [times input] (nth (iterate look-and-say input) times))
 
 (defn solve
   [raw-input]
@@ -41,11 +37,9 @@
 (comment
   "<Explore>"
   (def raw-input (io/read-input-data 2015 10))
-
   (io/line raw-input)
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
 ;!zprint {:format :off}
 (rcf/enable! false)

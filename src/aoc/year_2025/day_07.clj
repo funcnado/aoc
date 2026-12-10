@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Laboratories",
-    :doc        "Module for solving Advent of Code 2025 Day 7 problem.",
-    :url        "http://www.adventofcode.com/2025/day/7",
-    :difficulty :l,
-    :theme      :computers,
-    :year       2025,
-    :day        7,
-    :stars      2,
-    :tags       [:dynamic-programming :grid]}
-  aoc.year-2025.day-07
+(ns ^{:title      "Laboratories",
+      :doc        "Module for solving Advent of Code 2025 Day 7 problem.",
+      :url        "http://www.adventofcode.com/2025/day/7",
+      :difficulty :l,
+      :theme      :computers,
+      :year       2025,
+      :day        7,
+      :stars      2,
+      :tags       [:dynamic-programming :grid]}
+    aoc.year-2025.day-07
   (:require [aoc.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]))
 
@@ -16,11 +15,10 @@
 
 (defn get-starting-pos
   [grid]
-  (first
-   (for [[y row] (map-indexed vector grid)
-         [x val] (map-indexed vector row)
-         :when   (= val \S)]
-     [y x])))
+  (first (for [[y row] (map-indexed vector grid)
+               [x val] (map-indexed vector row)
+               :when   (= val \S)]
+           [y x])))
 
 (defn parse
   [raw-input]
@@ -37,16 +35,16 @@
       (let [next-y (inc y)]
         (if (>= next-y height)
           split-count
-          (let [next-state
-                (reduce (fn [acc x]
-                          (let [cell (get-in grid [next-y x])]
-                            (if (= cell \^)
-                              (-> acc
-                                  (update :splits inc)
-                                  (update :beams conj (dec x) (inc x)))
-                              (update acc :beams conj x))))
-                        {:beams #{}, :splits 0}
-                        beams)]
+          (let [next-state (reduce (fn [acc x]
+                                     (let [cell (get-in grid [next-y x])]
+                                       (if (= cell \^)
+                                         (->
+                                           acc
+                                           (update :splits inc)
+                                           (update :beams conj (dec x) (inc x)))
+                                         (update acc :beams conj x))))
+                             {:beams #{}, :splits 0}
+                             beams)]
             (recur next-y
                    (:beams next-state)
                    (+ split-count (long (:splits next-state))))))))))
@@ -59,32 +57,27 @@
            counts {start-x 1}]
       (if (>= (inc y) height)
         (reduce + (vals counts))
-        (let [next-y (inc y)
-              next-counts
-              (reduce-kv (fn [acc x n]
-                           (let [cell (get-in grid [next-y x])]
-                             (if (= cell \^)
-                               (-> acc
-                                   (update (dec x) (fnil + 0) n)
-                                   (update (inc x) (fnil + 0) n))
-                               (update acc x (fnil + 0) n))))
-                         {}
-                         counts)]
+        (let [next-y      (inc y)
+              next-counts (reduce-kv (fn [acc x n]
+                                       (let [cell (get-in grid [next-y x])]
+                                         (if (= cell \^)
+                                           (-> acc
+                                               (update (dec x) (fnil + 0) n)
+                                               (update (inc x) (fnil + 0) n))
+                                           (update acc x (fnil + 0) n))))
+                                     {}
+                                     counts)]
           (recur next-y next-counts))))))
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2025 7))
-
+  (def raw-input (io/read-input-data 2025 7))
   (def input (parse raw-input))
-
   input
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
 ;!zprint {:format :off}
 (rcf/enable! false)

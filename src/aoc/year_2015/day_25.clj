@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Let It Snow",
-    :doc        "Module for solving Advent of Code 2015 Day 25 problem.",
-    :url        "http://www.adventofcode.com/2015/day/25",
-    :difficulty :xs,
-    :theme      :security,
-    :year       2015,
-    :day        25,
-    :stars      2,
-    :tags       [:grid :reduction]}
-  aoc.year-2015.day-25
+(ns ^{:title      "Let It Snow",
+      :doc        "Module for solving Advent of Code 2015 Day 25 problem.",
+      :url        "http://www.adventofcode.com/2015/day/25",
+      :difficulty :xs,
+      :theme      :security,
+      :year       2015,
+      :day        25,
+      :stars      2,
+      :tags       [:grid :reduction]}
+    aoc.year-2015.day-25
   (:require [aoc.helpers.io :as io]
             [hyperfiddle.rcf :as rcf]))
 
@@ -29,9 +28,7 @@
         height (reduce + (range col (+ col (dec row))))]
     (+ width height)))
 
-(defn next-code
-  [^long prev]
-  (rem (* prev 252533) 33554393))
+(defn next-code [^long prev] (rem (* prev 252533) 33554393))
 
 (defn get-code-at
   [row col]
@@ -47,16 +44,11 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2015 25))
-
+  (def raw-input (io/read-input-data 2015 25))
   (def input (parse raw-input))
-
   (->> input)
-
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
 
 ;!zprint {:format :off}
 (rcf/enable! false)

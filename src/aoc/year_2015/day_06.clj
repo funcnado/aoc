@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Probably a Fire Hazard",
-    :doc        "Module for solving Advent of Code 2015 Day 6 problem.",
-    :url        "http://www.adventofcode.com/2015/day/6",
-    :difficulty :l,
-    :theme      :north-pole,
-    :year       2015,
-    :day        6,
-    :stars      2,
-    :tags       [:grid]}
-  aoc.year-2015.day-06
+(ns ^{:title      "Probably a Fire Hazard",
+      :doc        "Module for solving Advent of Code 2015 Day 6 problem.",
+      :url        "http://www.adventofcode.com/2015/day/6",
+      :difficulty :l,
+      :theme      :north-pole,
+      :year       2015,
+      :day        6,
+      :stars      2,
+      :tags       [:grid]}
+    aoc.year-2015.day-06
   (:require [aoc.helpers.io :as io]
             [clojure.core.async :as async]
             [clojure.spec.alpha :as s]
@@ -27,8 +26,7 @@
   [(case cmd
      "toggle"   :toggle
      "turn on"  :on
-     "turn off" :off)
-   [(parse-long fx) (parse-long fy)]
+     "turn off" :off) [(parse-long fx) (parse-long fy)]
    [(parse-long tx) (parse-long ty)]])
 
 (defn parse
@@ -36,7 +34,7 @@
   [raw-input]
   {:post [(s/valid? ::input %)]}
   (let [line-pattern
-        #"(toggle|turn on|turn off) (\d+),(\d+) through (\d+),(\d+)"]
+          #"(toggle|turn on|turn off) (\d+),(\d+) through (\d+),(\d+)"]
     (->> raw-input
          (io/lines (partial re-find line-pattern))
          (map rest)
@@ -96,13 +94,9 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2015 6))
-
+  (def raw-input (io/read-input-data 2015 6))
   (def input (parse raw-input))
-
   (time (solve raw-input))
-
   "</Explore>")
 
 ;!zprint {:format :off}

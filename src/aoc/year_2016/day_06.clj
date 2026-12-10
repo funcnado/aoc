@@ -19,7 +19,7 @@
   (->> freqs
        (reduce (fn [[[_ minv :as min] [_ maxv :as max]] [_ v :as kv]]
                  [(if (< v minv) kv min) (if (> v maxv) kv max)])
-               [[nil Integer/MAX_VALUE] [nil Integer/MIN_VALUE]])
+         [[nil Integer/MAX_VALUE] [nil Integer/MIN_VALUE]])
        ((fn [[[kmin _] [kmax _]]] [kmin kmax]))))
 
 (defn solve

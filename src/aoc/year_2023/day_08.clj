@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Haunted Wasteland",
-    :doc        "Module for solving Advent of Code 2023 Day 8 problem.",
-    :url        "http://www.adventofcode.com/2023/day/8",
-    :difficulty :l,
-    :theme      :nature,
-    :year       2023,
-    :day        8,
-    :stars      2,
-    :tags       [:lcm :map :tricky]}
-  aoc.year-2023.day-08
+(ns ^{:title      "Haunted Wasteland",
+      :doc        "Module for solving Advent of Code 2023 Day 8 problem.",
+      :url        "http://www.adventofcode.com/2023/day/8",
+      :difficulty :l,
+      :theme      :nature,
+      :year       2023,
+      :day        8,
+      :stars      2,
+      :tags       [:lcm :map :tricky]}
+    aoc.year-2023.day-08
   (:require [aoc.helpers.io :as io]
             [fastmath.core :as math]
             [clojure.string :as str]
@@ -39,7 +38,7 @@
          (reduce (fn [[n src] dir]
                    (let [dst (step dir src)]
                      (if (term? dst) (reduced n) [(inc n) dst])))
-                 [1 start]))))
+           [1 start]))))
 
 (def part-1 (partial steps-until #{"ZZZ"} "AAA"))
 
@@ -48,21 +47,20 @@
   (let [srcs  (filter #(str/ends-with? % "A") (keys (last input)))
         term? #(str/ends-with? % "Z")]
     (reduce (fn [lcm src] (math/lcm (steps-until term? src input) lcm))
-            1
-            srcs)))
+      1
+      srcs)))
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2023 8))
-
+  (def raw-input (io/read-input-data 2023 8))
   (def input (parse raw-input))
-
   (time (solve raw-input))
-  "</Explore>"
-)
+  "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2023 8))
      (= (solve (io/read-input-data 2023 8))

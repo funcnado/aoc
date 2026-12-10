@@ -12,7 +12,7 @@
             [aoc.algorithms.hash :as hash]
             [clojure.string :as str]
             [medley.core :as m]
-            #_[hyperfiddle.rcf :as rcf]))
+            [hyperfiddle.rcf :as rcf]))
 
 (set! *warn-on-reflection* true)
 
@@ -23,7 +23,7 @@
   (let [zeroes         (apply str (repeat size "0"))
         extract-prefix #(subs (first %) (count secret))
         hash-per-secret-seq (map (juxt identity hash/md5)
-                                 (map-indexed #(str %2 %1) (repeat secret)))]
+                              (map-indexed #(str %2 %1) (repeat secret)))]
     (->> (m/find-first #(= zeroes (subs (second %) 0 size)) hash-per-secret-seq)
          extract-prefix)))
 
@@ -40,7 +40,9 @@
   (time (solve raw-input))
   "</Explore>")
 
-#_(rcf/tests
+;!zprint {:format :off}
+(rcf/enable! false)
+(rcf/tests
  (or (not (io/input-exists? 2015 4))
      (= (solve (io/read-input-data 2015 4))
         ["254575" "1038736"])) := true)

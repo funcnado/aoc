@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Gear Ratios",
-    :doc        "Module for solving Advent of Code 2023 Day 3 problem.",
-    :url        "http://www.adventofcode.com/2023/day/3",
-    :difficulty :s,
-    :theme      :logistics,
-    :year       2023,
-    :day        3,
-    :stars      2,
-    :tags       [:grid :reduction :regex]}
-  aoc.year-2023.day-03
+(ns ^{:title      "Gear Ratios",
+      :doc        "Module for solving Advent of Code 2023 Day 3 problem.",
+      :url        "http://www.adventofcode.com/2023/day/3",
+      :difficulty :s,
+      :theme      :logistics,
+      :year       2023,
+      :day        3,
+      :stars      2,
+      :tags       [:grid :reduction :regex]}
+    aoc.year-2023.day-03
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -21,10 +20,9 @@
    and the number itself"
   [m row start end number]
   (->> (range start end)
-       (reduce
-        (fn [acc x]
-          (assoc acc [row x] [[row start end] (parse-long number)]))
-        m)))
+       (reduce (fn [acc x]
+                 (assoc acc [row x] [[row start end] (parse-long number)]))
+         m)))
 
 (defn mark-symbol-positions
   "Expands a range into [row n] for n in x...y"
@@ -44,8 +42,7 @@
         result
         (let [start (.start m)
               end   (.end m)]
-          (recur (re-find m)
-                 (marker result row start end number)))))))
+          (recur (re-find m) (marker result row start end number)))))))
 
 (defn collect-and-merge
   "Given collection rule for one line, map over all lines in a schematic
@@ -91,14 +88,12 @@
                      (remove nil?)
                      (group-by first)
                      (map (comp second first second)))]
-    (when (= 2 (count numbers))
-      numbers)))
+    (when (= 2 (count numbers)) numbers)))
 
 (defn parse
   "Parse raw string input into a processable data structure"
   [raw-input]
-  (let [lines (str/split-lines raw-input)]
-    [lines (collect-all-numbers lines)]))
+  (let [lines (str/split-lines raw-input)] [lines (collect-all-numbers lines)]))
 
 (defn part-1
   "Solve part 1 - sum of parts"
@@ -119,17 +114,16 @@
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
+(comment
+  "<Explore>"
+  (def raw-input (io/read-input-data 2023 3))
+  (def input (parse raw-input))
+  (time (solve raw-input))
+  "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2023 3))
      (= (solve (io/read-input-data 2023 3))
         [539713 84159075])) := true)
-
-(comment
-  "<Explore>"
-  (def raw-input
-    (io/read-input-data 2023 3))
-
-  (def input (parse raw-input))
-
-  (time (solve raw-input))
-  "</Explore>")

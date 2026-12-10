@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Balance Bots",
-    :doc        "Module for solving Advent of Code 2016 Day 10 problem.",
-    :url        "http://www.adventofcode.com/2016/day/10",
-    :difficulty :s,
-    :theme      :logistics,
-    :year       2016,
-    :day        10,
-    :stars      2,
-    :tags       [:graph :needs-improvement :topological-sort]}
-  aoc.year-2016.day-10
+(ns ^{:title      "Balance Bots",
+      :doc        "Module for solving Advent of Code 2016 Day 10 problem.",
+      :url        "http://www.adventofcode.com/2016/day/10",
+      :difficulty :s,
+      :theme      :logistics,
+      :year       2016,
+      :day        10,
+      :stars      2,
+      :tags       [:graph :needs-improvement :topological-sort]}
+    aoc.year-2016.day-10
   (:require [aoc.helpers.io :as io]
             [clojure.core.match :refer [match]]
             [clojure.set :as set]
@@ -23,25 +22,23 @@
   [input]
   (->> input
        (filter #(= :send (:type %)))
-       (reduce
-        (fn [graph {:keys [src lo hi]}]
-          (merge graph
-                 {src (->> [(when (= :bot (first lo)) (second lo))
-                            (when (= :bot (first hi)) (second hi))]
-                           (remove nil?))}))
-        {})))
+       (reduce (fn [graph {:keys [src lo hi]}]
+                 (merge graph
+                        {src (->> [(when (= :bot (first lo)) (second lo))
+                                   (when (= :bot (first hi)) (second hi))]
+                                  (remove nil?))}))
+         {})))
 
 (defn get-in-degrees
   "Get the number of bots that send values to receiving bots."
   [graph]
   (->> graph
-       (reduce
-        (fn [acc [_ nodes]]
-          (->> nodes
-               (map #(do [% 1]))
-               (into {})
-               (merge-with + acc)))
-        {})))
+       (reduce (fn [acc [_ nodes]]
+                 (->> nodes
+                      (map #(do [% 1]))
+                      (into {})
+                      (merge-with + acc)))
+         {})))
 
 (defn get-first-bot
   "Given a bot graph and bots that receive at least one value from another bot, 
@@ -58,14 +55,12 @@
   [line]
   (match (str/split line #"\s")
     [_ src _ _ _ lo-type lo _ _ _ hi-type hi]
-    {:src  (parse-long src),
-     :type :send,
-     :lo   [(keyword lo-type) (parse-long lo)],
-     :hi   [(keyword hi-type) (parse-long hi)]}
+      {:src  (parse-long src),
+       :type :send,
+       :lo   [(keyword lo-type) (parse-long lo)],
+       :hi   [(keyword hi-type) (parse-long hi)]}
     ["value" val _ _ "bot" bot]
-    {:src   (parse-long bot),
-     :type  :receive,
-     :value (parse-long val)}))
+      {:src (parse-long bot), :type :receive, :value (parse-long val)}))
 
 
 (defn parse
@@ -91,47 +86,39 @@
       (let [new-queue (pop queue)
             current   (peek queue)
             [new-in-degrees new-roots]
-            (->> (graph current)
-                 (reduce
-                  (fn [[degs ls] node]
-                    (let [degs* (update degs node dec)]
-                      [degs*
-                       (if (zero? (degs* node))
-                         (conj ls node)
-                         ls)]))
-                  [in-degrees []]))
+              (->> (graph current)
+                   (reduce (fn [[degs ls] node]
+                             (let [degs* (update degs node dec)]
+                               [degs*
+                                (if (zero? (degs* node)) (conj ls node) ls)]))
+                     [in-degrees []]))
             queue     (if-not (empty? new-roots)
                         (apply conj new-queue new-roots)
                         new-queue)]
-        (recur new-in-degrees
-               queue
-               (apply conj res new-roots))))))
+        (recur new-in-degrees queue (apply conj res new-roots))))))
 
 (defn- send-values
   "Sends the values to other bots or output. It is expected that the sending bot
    will already have its lo/hi values assigned."
   [events [outputs bots] bot]
-  (->> (events bot)
-       (reduce (fn [[outputs' bots'] event]
-                 (let [id     (:src event)
-                       lo-val (apply min (get bots' id []))
-                       hi-val (apply max (get bots' id []))]
-                   (match event
-                     {:value value}
-                     [outputs' (update bots' id conj value)]
-                     {:lo [:bot lo], :hi [:bot hi]}
-                     [outputs'
-                      (merge-with concat bots' {lo [lo-val], hi [hi-val]})]
-                     {:lo [:output lo], :hi [:output hi]}
-                     [(merge-with concat outputs' {lo [lo-val], hi [hi-val]})
-                      bots']
-                     {:lo [:bot lo], :hi [:output hi]}
-                     [(update outputs' hi conj hi-val)
-                      (update bots' lo conj lo-val)]
-                     {:lo [:output lo], :hi [:bot hi]}
-                     [(update outputs' lo conj lo-val)
-                      (update bots' hi conj hi-val)])))
-               [outputs bots])))
+  (->>
+    (events bot)
+    (reduce
+      (fn [[outputs' bots'] event]
+        (let [id     (:src event)
+              lo-val (apply min (get bots' id []))
+              hi-val (apply max (get bots' id []))]
+          (match event
+            {:value value} [outputs' (update bots' id conj value)]
+            {:lo [:bot lo], :hi [:bot hi]}
+              [outputs' (merge-with concat bots' {lo [lo-val], hi [hi-val]})]
+            {:lo [:output lo], :hi [:output hi]}
+              [(merge-with concat outputs' {lo [lo-val], hi [hi-val]}) bots']
+            {:lo [:bot lo], :hi [:output hi]} [(update outputs' hi conj hi-val)
+                                               (update bots' lo conj lo-val)]
+            {:lo [:output lo], :hi [:bot hi]} [(update outputs' lo conj lo-val)
+                                               (update bots' hi conj hi-val)])))
+      [outputs bots])))
 
 
 (defn hydrate-bots
@@ -149,32 +136,28 @@
         ordering       (topological-sort input)
         [outputs bots] (->> ordering
                             (reduce (partial send-values events)
-                                    [{} (hydrate-bots input)]))
+                              [{} (hydrate-bots input)]))
         part-1         (->> bots
                             (keep #(when (= (sort (second %)) '(17 61))
                                      (first %)))
                             first)
         part-2         (apply *
-                              (-> outputs
-                                  (select-keys [0 1 2])
-                                  vals
-                                  flatten))]
+                         (-> outputs
+                             (select-keys [0 1 2])
+                             vals
+                             flatten))]
     [part-1 part-2]))
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2016 10))
-
+  (def raw-input (io/read-input-data 2016 10))
   (def input (parse raw-input))
-
   (->> input)
-
   (time (solve raw-input))
+  "</Explore>")
 
-  "</Explore>"
-)
-
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2016 10))
      (= (solve (io/read-input-data 2016 10))

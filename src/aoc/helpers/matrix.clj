@@ -1,10 +1,7 @@
 (ns aoc.helpers.matrix
   (:require [hyperfiddle.rcf :as rcf]))
 
-(defn transpose
-  "Transposes vector `mat`"
-  [mat]
-  (apply mapv vector mat))
+(defn transpose "Transposes vector `mat`" [mat] (apply mapv vector mat))
 
 ;!zprint {:format :off}
 (rcf/enable! false)

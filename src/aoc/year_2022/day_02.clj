@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Rock Paper Scissors",
-    :doc        "Module for solving Advent of Code 2022 Day 2 problem.",
-    :url        "http://www.adventofcode.com/2022/day/2",
-    :difficulty :xs,
-    :theme      :games,
-    :year       2022,
-    :day        2,
-    :stars      2,
-    :tags       [:tabular]}
-  aoc.year-2022.day-02
+(ns ^{:title      "Rock Paper Scissors",
+      :doc        "Module for solving Advent of Code 2022 Day 2 problem.",
+      :url        "http://www.adventofcode.com/2022/day/2",
+      :difficulty :xs,
+      :theme      :games,
+      :year       2022,
+      :day        2,
+      :stars      2,
+      :tags       [:tabular]}
+    aoc.year-2022.day-02
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -105,17 +104,14 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2022 2))
-
+  (def raw-input (io/read-input-data 2022 2))
   (def input (parse raw-input))
-
-
   (->> input)
-
   (time (solve raw-input))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2022 2))
      (= (solve (io/read-input-data 2022 2))

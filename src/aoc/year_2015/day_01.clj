@@ -33,8 +33,8 @@
   (reduce (fn [acc [idx floor]]
             (let [new-floor (+ floor acc)]
               (if (= -1 new-floor) (reduced (inc idx)) new-floor)))
-          0
-          input))
+    0
+    input))
 
 (def solve (io/generic-solver part-1 part-2 parse))
 

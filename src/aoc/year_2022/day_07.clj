@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "No Space Left On Device",
-    :doc        "Module for solving Advent of Code 2022 Day 7 problem.",
-    :url        "http://www.adventofcode.com/2022/day/7",
-    :difficulty :s,
-    :theme      :computers,
-    :year       2022,
-    :day        7,
-    :stars      2,
-    :tags       [:file-system :tree]}
-  aoc.year-2022.day-07
+(ns ^{:title      "No Space Left On Device",
+      :doc        "Module for solving Advent of Code 2022 Day 7 problem.",
+      :url        "http://www.adventofcode.com/2022/day/7",
+      :difficulty :s,
+      :theme      :computers,
+      :year       2022,
+      :day        7,
+      :stars      2,
+      :tags       [:file-system :tree]}
+    aoc.year-2022.day-07
   (:require [aoc.helpers.io :as io]
             [clojure.core.match :refer [match]]
             [clojure.string :as str]
@@ -36,8 +35,7 @@
          path     path]
     (if (empty? path)
       dir-tree
-      (recur (update dir-tree path (fnil + 0) size)
-             (pop path)))))
+      (recur (update dir-tree path (fnil + 0) size) (pop path)))))
 
 (defn make-dir-tree
   [commands]
@@ -49,8 +47,8 @@
                      [:cd dir]            [tree (conj parents dir)]
                      [:leaf size _]       [(update-parents tree parents size)
                                            parents]))
-                 [{} []]
-                 commands)))
+           [{} []]
+           commands)))
 
 (defn parse
   "Traverse the commands and form a directory tree of the form {path-vector size}"
@@ -77,15 +75,13 @@
 
 (comment
   " <Explore> "
-  (def raw-input
-    (io/read-input-data 2022 7))
-
+  (def raw-input (io/read-input-data 2022 7))
   (def input (parse raw-input))
-
   (time (solve raw-input))
-  " </Explore> "
-)
+  " </Explore> ")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2022 7))
      (= (solve (io/read-input-data 2022 7))

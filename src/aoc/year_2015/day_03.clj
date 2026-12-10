@@ -32,7 +32,7 @@
        (reduce (fn [{:keys [pos visits]} dir]
                  (let [new-pos (next-pos pos dir)]
                    (->House new-pos (conj visits new-pos))))
-               (->House [0 0] #{[0 0]}))))
+         (->House [0 0] #{[0 0]}))))
 
 (defn part-1
   [input]
@@ -51,7 +51,7 @@
   [input]
   (let [[santa robot] (divide-directions input)
         [{santa-visits :visits} {robo-visits :visits}]
-        [(deliver-presents santa) (deliver-presents robot)]]
+          [(deliver-presents santa) (deliver-presents robot)]]
     (count (set/union santa-visits robo-visits))))
 
 (def solve (io/generic-solver part-1 part-2 seq))

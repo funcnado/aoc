@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Rain Risk",
-    :doc        "Module for solving Advent of Code 2020 Day 12 problem.",
-    :url        "http://www.adventofcode.com/2020/day/12",
-    :difficulty :s,
-    :theme      :travel,
-    :year       2020,
-    :day        12,
-    :stars      2,
-    :tags       [:navigation]}
-  aoc.year-2020.day-12
+(ns ^{:title      "Rain Risk",
+      :doc        "Module for solving Advent of Code 2020 Day 12 problem.",
+      :url        "http://www.adventofcode.com/2020/day/12",
+      :difficulty :s,
+      :theme      :travel,
+      :year       2020,
+      :day        12,
+      :stars      2,
+      :tags       [:navigation]}
+    aoc.year-2020.day-12
   (:require [aoc.helpers.io :as io]
             [fastmath.distance :as dist]
             [clojure.string :as str]
@@ -37,8 +36,7 @@
 
 (defn parse-direction
   [s]
-  (let [[ins amt] (str/split s #"" 2)]
-    [(dir-mapping ins) (parse-long amt)]))
+  (let [[ins amt] (str/split s #"" 2)] [(dir-mapping ins) (parse-long amt)]))
 
 (defn parse
   "Parse raw string input into a processable data structure"
@@ -60,9 +58,7 @@
     :south [(- v amt) h]
     :west  [v (- h amt)]))
 
-(defn ship-forward
-  [[facing _ :as ship] [_ amt]]
-  (ship-move ship [facing amt]))
+(defn ship-forward [[facing _ :as ship] [_ amt]] (ship-move ship [facing amt]))
 
 (defn part-1
   "Solve without Waypoint"
@@ -73,7 +69,7 @@
                    (:left :right) [(ship-rotate ship cmd) pos]
                    :forward       [facing (ship-forward ship cmd)]
                    [facing (ship-move ship cmd)]))
-               [:east [0 0]])
+         [:east [0 0]])
        second
        (dist/manhattan [0 0])
        long))
@@ -91,8 +87,7 @@
 
 (defn waypoint-forward
   [[[sv sh] [wv wh :as waypoint]] [_ amt]]
-  (let [[dv dh] [(* wv amt) (* wh amt)]]
-    [[(+ sv dv) (+ sh dh)] waypoint]))
+  (let [[dv dh] [(* wv amt) (* wh amt)]] [[(+ sv dv) (+ sh dh)] waypoint]))
 
 (defn waypoint-move
   [[ship [wv wh]] [dir amt]]
@@ -111,9 +106,9 @@
                     (:left :right) waypoint-rotate
                     :forward       waypoint-forward
                     waypoint-move)
-                  pos
-                  cmd))
-               [[0 0] [1 10]])
+                   pos
+                   cmd))
+         [[0 0] [1 10]])
        first
        (dist/manhattan [0 0])
        long))
@@ -122,14 +117,13 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2020 12))
-
+  (def raw-input (io/read-input-data 2020 12))
   (def input (parse raw-input))
-
   (time (solve raw-input))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2020 12))
      (= (solve (io/read-input-data 2020 12))

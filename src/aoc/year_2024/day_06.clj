@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Guard Gallivant",
-    :doc        "Module for solving Advent of Code 2024 Day 6 problem.",
-    :url        "http://www.adventofcode.com/2024/day/6",
-    :difficulty :m,
-    :theme      :north-pole,
-    :year       2024,
-    :day        6,
-    :stars      2,
-    :tags       [:grid :traversal]}
-  aoc.year-2024.day-06
+(ns ^{:title      "Guard Gallivant",
+      :doc        "Module for solving Advent of Code 2024 Day 6 problem.",
+      :url        "http://www.adventofcode.com/2024/day/6",
+      :difficulty :m,
+      :theme      :north-pole,
+      :year       2024,
+      :day        6,
+      :stars      2,
+      :tags       [:grid :traversal]}
+    aoc.year-2024.day-06
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]))
@@ -29,10 +28,9 @@
   (let [v-size (count grid)
         h-size (first (map count grid))]
     (first (remove nil?
-                   (for [v (range v-size)
-                         h (range h-size)]
-                     (when (= "^" ((grid v) h))
-                       [v h]))))))
+             (for [v (range v-size)
+                   h (range h-size)]
+               (when (= "^" ((grid v) h)) [v h]))))))
 
 (defn parse
   [raw-input]
@@ -82,10 +80,9 @@
             next-facing (turn-right facing)
             loop?       (contains? visited [pos facing])
             visited     (conj visited [pos facing])]
-        (cond
-          (obstacle? grid next-pos) (recur [pos next-facing] visited)
-          loop? nil
-          :else (recur [next-pos facing] visited))))))
+        (cond (obstacle? grid next-pos) (recur [pos next-facing] visited)
+              loop? nil
+              :else (recur [next-pos facing] visited))))))
 
 (defn place-marker-at [grid pos] (assoc-in grid pos "#"))
 
@@ -107,18 +104,16 @@
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
+(comment
+  "<Explore>"
+  (def raw-input (io/read-input-data 2024 6))
+  (def input (parse raw-input))
+  (time (solve raw-input))
+  "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2024 6))
      (= (solve (io/read-input-data 2024 6))
         [4982 1663])) := true)
-
-(comment
-  "<Explore>"
-
-  (def raw-input
-    (io/read-input-data 2024 6))
-
-  (def input (parse raw-input))
-
-  (time (solve raw-input))
-  "</Explore>")

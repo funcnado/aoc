@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Supply Stacks",
-    :doc        "Module for solving Advent of Code 2022 Day 5 problem.",
-    :url        "http://www.adventofcode.com/2022/day/5",
-    :difficulty :m,
-    :theme      :logistics,
-    :year       2022,
-    :day        5,
-    :stars      2,
-    :tags       [:parsing :stack :string]}
-  aoc.year-2022.day-05
+(ns ^{:title      "Supply Stacks",
+      :doc        "Module for solving Advent of Code 2022 Day 5 problem.",
+      :url        "http://www.adventofcode.com/2022/day/5",
+      :difficulty :m,
+      :theme      :logistics,
+      :year       2022,
+      :day        5,
+      :stars      2,
+      :tags       [:parsing :stack :string]}
+    aoc.year-2022.day-05
   (:require [aoc.helpers.io :as io]
             [aoc.helpers.matrix :as mat]
             [clojure.string :as str]
@@ -62,8 +61,7 @@
   (->> (str/split-lines raw-input)
        (partition-by (partial = ""))
        ((fn [[crates _ procedure]]
-          {:crates (parse-crates crates),
-           :moves  (parse-moves procedure)}))))
+          {:crates (parse-crates crates), :moves (parse-moves procedure)}))))
 
 (defn move
   "Performs one move on crate. Since the movement algorithm differs in
@@ -73,9 +71,7 @@
   (let [a-crates       (crates a)
         b-crates       (crates b)
         transfer-crate (f (take n a-crates))]
-    (merge crates
-           {a (drop n a-crates),
-            b (concat transfer-crate b-crates)})))
+    (merge crates {a (drop n a-crates), b (concat transfer-crate b-crates)})))
 
 (defn top-crates
   "Returnes a string representing the names of all top crates"
@@ -102,14 +98,13 @@
 
 (comment
   "<Explore>"
-  (def raw-input
-    (io/read-input-data 2022 5))
-
+  (def raw-input (io/read-input-data 2022 5))
   (def input (parse raw-input))
-
   (time (solve raw-input))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2022 5))
      (= (solve (io/read-input-data 2022 5))

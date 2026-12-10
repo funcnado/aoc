@@ -39,7 +39,7 @@
                        (pairs current-pair)       (reduced true)
                        :else                      [(conj pairs current-pair)
                                                    current-pair]))
-               [#{} nil])
+         [#{} nil])
        true?))
 
 (def is-nice-v1?

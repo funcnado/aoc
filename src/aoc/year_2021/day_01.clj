@@ -48,6 +48,8 @@
   (time (solve input-data))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2021 1))
      (= (solve (io/read-input-data 2021 1))

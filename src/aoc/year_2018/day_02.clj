@@ -33,7 +33,7 @@
       [_ [] []] true
       [(_ :guard #(> % 1)) _ _] false
       [_ [x & xs] [y & ys]]
-      (if (= x y) (recur mismatch xs ys) (recur (inc mismatch) xs ys)))))
+        (if (= x y) (recur mismatch xs ys) (recur (inc mismatch) xs ys)))))
 
 (defn remove-difference
   [[[a b]]]
@@ -67,6 +67,8 @@
   (time (solve input-data))
   "</Explore>")
 
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2018 2))
      (= (solve (io/read-input-data 2018 2))

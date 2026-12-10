@@ -1,14 +1,13 @@
-(ns
-  ^{:title      "Cube Conundrum",
-    :doc        "Module for solving Advent of Code 2023 Day 2 problem.",
-    :url        "http://www.adventofcode.com/2023/day/2",
-    :difficulty :s,
-    :theme      :games,
-    :year       2023,
-    :day        2,
-    :stars      2,
-    :tags       [:parsing]}
-  aoc.year-2023.day-02
+(ns ^{:title      "Cube Conundrum",
+      :doc        "Module for solving Advent of Code 2023 Day 2 problem.",
+      :url        "http://www.adventofcode.com/2023/day/2",
+      :difficulty :s,
+      :theme      :games,
+      :year       2023,
+      :day        2,
+      :stars      2,
+      :tags       [:parsing]}
+    aoc.year-2023.day-02
   (:require [aoc.helpers.io :as io]
             [clojure.string :as str]
             [hyperfiddle.rcf :as rcf]
@@ -18,7 +17,7 @@
 
 (def parser
   (insta/parser
-   "S ::= 'Game ' ID ': ' Rest
+    "S ::= 'Game ' ID ': ' Rest
     ID ::= Num
     Rest ::= (Combs '; '?)+
     Combs ::= (Comb ', '?)+
@@ -47,9 +46,7 @@
 
 (defn winning-pick?
   [{:keys [red green blue], :or {red 0, green 0, blue 0}}]
-  (and (<= red 12)
-       (<= green 13)
-       (<= blue 14)))
+  (and (<= red 12) (<= green 13) (<= blue 14)))
 
 (defn wins? [[_ picks]] (every? winning-pick? picks))
 
@@ -72,7 +69,7 @@
                  {:red   (max red red-x),
                   :green (max green green-x),
                   :blue  (max blue blue-x)})
-               {:red 0, :green 0, :blue 0})
+         {:red 0, :green 0, :blue 0})
        vals
        (apply *)))
 
@@ -85,17 +82,16 @@
 
 (def solve (io/generic-solver part-1 part-2 parse))
 
+(comment
+  "<Explore>"
+  (def raw-input (io/read-input-data 2023 2))
+  (def input (parse raw-input))
+  (time (solve raw-input))
+  "</Explore>")
+
+;!zprint {:format :off}
+(rcf/enable! false)
 (rcf/tests
  (or (not (io/input-exists? 2023 2))
      (= (solve (io/read-input-data 2023 2))
         [2085 79315])) := true)
-
-(comment
-  "<Explore>"
-  (def raw-input
-    (io/read-input-data 2023 2))
-
-  (def input (parse raw-input))
-
-  (time (solve raw-input))
-  "</Explore>")
