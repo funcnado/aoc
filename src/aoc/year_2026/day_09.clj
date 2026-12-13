@@ -30,7 +30,6 @@
 (def ^:private base-time {\| 2, \- 3, \F 5, \7 7, \L 11, \J 13})
 
 (defn parse
-  "Builds candidate and fixed undirected circuit graphs from the board grid."
   [raw-input]
   (let [rows         (mapv vec (io/lines (str/trim raw-input)))
         gm           (grid/from-2d rows
@@ -194,17 +193,6 @@
               acc))
     0
     (jaal/nodes fixed)))
-
-(defn render-board
-  [{:keys [rows cols]} fixed]
-  (str/join "\n"
-            (for [r (range rows)]
-              (apply str
-                (for [c    (range cols)
-                      :let [id (grid/coord->id r c cols)]]
-                  (if (jaal/has-node? fixed id)
-                    (or (deduced-char fixed cols id) \.)
-                    \#))))))
 
 (defn part-1
   "Print time of all traces deducible by local degree-2 propagation."
