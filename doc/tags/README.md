@@ -5,7 +5,7 @@
 | Tag | Solutions |
 |:---|---:|
 | [array](/doc/tags/array.md) | 2 |
-| [assembly](/doc/tags/assembly.md) | 1 |
+| [assembly](/doc/tags/assembly.md) | 2 |
 | [backtracking](/doc/tags/backtracking.md) | 3 |
 | [bignum](/doc/tags/bignum.md) | 1 |
 | [binary-decomposition](/doc/tags/binary-decomposition.md) | 1 |
@@ -17,7 +17,7 @@
 | [dag](/doc/tags/dag.md) | 3 |
 | [decoding](/doc/tags/decoding.md) | 1 |
 | [distance](/doc/tags/distance.md) | 1 |
-| [dynamic-programming](/doc/tags/dynamic-programming.md) | 4 |
+| [dynamic-programming](/doc/tags/dynamic-programming.md) | 5 |
 | [file-system](/doc/tags/file-system.md) | 1 |
 | [flood-fill](/doc/tags/flood-fill.md) | 1 |
 | [formula](/doc/tags/formula.md) | 3 |
@@ -56,7 +56,7 @@
 | [pattern-matching](/doc/tags/pattern-matching.md) | 3 |
 | [pen-and-paper](/doc/tags/pen-and-paper.md) | 1 |
 | [polygon](/doc/tags/polygon.md) | 1 |
-| [range](/doc/tags/range.md) | 5 |
+| [range](/doc/tags/range.md) | 6 |
 | [ranking](/doc/tags/ranking.md) | 1 |
 | [recursion](/doc/tags/recursion.md) | 4 |
 | [reduction](/doc/tags/reduction.md) | 5 |

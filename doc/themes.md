@@ -2,7 +2,7 @@
 
 [Home](/README.md) | [By Difficulty](/doc/difficulty.md) | [By Tag](/doc/tags/README.md) | [Benchmarks](/doc/benchmarks.md)
 
-[:computer: Computers & VM (22)](#computers) | [:lock: Security & Crypto (18)](#security) | [:compass: Travel & Navigation (16)](#travel) | [:ocean: Submarine & Ocean (9)](#submarine) | [:package: Logistics & Factory (18)](#logistics) | [:game_die: Games & Puzzles (12)](#games) | [:satellite: Signals & Communications (7)](#communications) | [:evergreen_tree: Nature & Expedition (11)](#nature) | [:santa: North Pole & Elves (14)](#north-pole)
+[:computer: Computers & VM (22)](#computers) | [:lock: Security & Crypto (18)](#security) | [:compass: Travel & Navigation (16)](#travel) | [:ocean: Submarine & Ocean (9)](#submarine) | [:package: Logistics & Factory (19)](#logistics) | [:game_die: Games & Puzzles (12)](#games) | [:satellite: Signals & Communications (7)](#communications) | [:evergreen_tree: Nature & Expedition (11)](#nature) | [:santa: North Pole & Elves (14)](#north-pole)
 
 <a id="computers"></a>
 ## :computer: Computers & VM (22)
@@ -102,7 +102,7 @@ _Sonar, diving, vents, marine life, smoke basins, and piers_
 | [2026](/src/aoc/year_2026/) | 04 | [Perilous Pier](http://www.adventofcode.com/2026/day/4) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_04.clj](/src/aoc/year_2026/day_04.clj) | [string](/doc/tags/string.md), [validation](/doc/tags/validation.md) |
 
 <a id="logistics"></a>
-## :package: Logistics & Factory (18)
+## :package: Logistics & Factory (19)
 
 _Wrapping, packing, inventory, cranes, printing, gears, and factories_
 
@@ -125,6 +125,7 @@ _Wrapping, packing, inventory, cranes, printing, gears, and factories_
 | [2025](/src/aoc/year_2025/) | 10 | [Factory](http://www.adventofcode.com/2025/day/10) | :snowflake: :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_10.clj](/src/aoc/year_2025/day_10.clj) | [binary-decomposition](/doc/tags/binary-decomposition.md), [parity-matching](/doc/tags/parity-matching.md), [tricky](/doc/tags/tricky.md) |
 | [2025](/src/aoc/year_2025/) | 11 | [Reactor](http://www.adventofcode.com/2025/day/11) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_11.clj](/src/aoc/year_2025/day_11.clj) | [dag](/doc/tags/dag.md), [dynamic-programming](/doc/tags/dynamic-programming.md), [graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md) |
 | [2026](/src/aoc/year_2026/) | 05 | [Rhythmic Factory](http://www.adventofcode.com/2026/day/5) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_05.clj](/src/aoc/year_2026/day_05.clj) | [graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md), [parsing](/doc/tags/parsing.md), [traversal](/doc/tags/traversal.md) |
+| [2026](/src/aoc/year_2026/) | 11 | [Sprawling Warehouse](https://adventofcode.com/2026/day/11) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_11.clj](/src/aoc/year_2026/day_11.clj) | [assembly](/doc/tags/assembly.md), [dynamic-programming](/doc/tags/dynamic-programming.md), [range](/doc/tags/range.md) |
 | [2026](/src/aoc/year_2026/) | 12 | [Unfathomable Workshop](https://adventofcode.com/2026/day/12) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_12.clj](/src/aoc/year_2026/day_12.clj) | [dynamic-programming](/doc/tags/dynamic-programming.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [recursion](/doc/tags/recursion.md) |
 
 <a id="games"></a>

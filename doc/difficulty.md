@@ -2,7 +2,7 @@
 
 [Home](/README.md) | [By Theme](/doc/themes.md) | [By Tag](/doc/tags/README.md) | [Benchmarks](/doc/benchmarks.md)
 
-[XS (36)](#xs) | [S (34)](#s) | [M (33)](#m) | [L (19)](#l) | [XL (4)](#xl) | [TODO (1)](#todo)
+[XS (36)](#xs) | [S (34)](#s) | [M (33)](#m) | [L (20)](#l) | [XL (4)](#xl) | [TODO (1)](#todo)
 
 <a id="xs"></a>
 ## XS :snowflake: (36)
@@ -126,7 +126,7 @@
 | [2026](/src/aoc/year_2026/) | 08 | [Word Pass](https://adventofcode.com/2026/day/8) | [:lock:](/doc/themes.md#security) | :star2: :star2: | [day_08.clj](/src/aoc/year_2026/day_08.clj) | [formula](/doc/tags/formula.md), [math](/doc/tags/math.md), [recursion](/doc/tags/recursion.md), [string](/doc/tags/string.md) |
 
 <a id="l"></a>
-## L :snowflake: :snowflake: :snowflake: :snowflake: (19)
+## L :snowflake: :snowflake: :snowflake: :snowflake: (20)
 
 | Year | Day | Problem | Theme | Stars | Links | Tags |
 |:---:|:---:|:---|:---:|:---:|:---:|:---|
@@ -148,6 +148,7 @@
 | [2025](/src/aoc/year_2025/) | 12 | [Christmas Tree Farm](http://www.adventofcode.com/2025/day/12) | [:evergreen_tree:](/doc/themes.md#nature) | :star2: :star2: | [day_12.clj](/src/aoc/year_2025/day_12.clj) | [backtracking](/doc/tags/backtracking.md), [geometry](/doc/tags/geometry.md) |
 | [2026](/src/aoc/year_2026/) | 07 | [Lava Flows](http://www.adventofcode.com/2026/day/7) | [:evergreen_tree:](/doc/themes.md#nature) | :star2: :star2: | [day_07.clj](/src/aoc/year_2026/day_07.clj) | [dag](/doc/tags/dag.md), [graph](/doc/tags/graph.md), [jaal](/doc/tags/jaal.md), [math](/doc/tags/math.md), [parsing](/doc/tags/parsing.md), [topological-sort](/doc/tags/topological-sort.md) |
 | [2026](/src/aoc/year_2026/) | 09 | [Peaceful Parlor](http://www.adventofcode.com/2026/day/9) | [:computer:](/doc/themes.md#computers) | :star2: :star2: | [day_09.clj](/src/aoc/year_2026/day_09.clj) | [backtracking](/doc/tags/backtracking.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md) |
+| [2026](/src/aoc/year_2026/) | 11 | [Sprawling Warehouse](https://adventofcode.com/2026/day/11) | [:package:](/doc/themes.md#logistics) | :star2: :star2: | [day_11.clj](/src/aoc/year_2026/day_11.clj) | [assembly](/doc/tags/assembly.md), [dynamic-programming](/doc/tags/dynamic-programming.md), [range](/doc/tags/range.md) |
 | [2026](/src/aoc/year_2026/) | 12 | [Unfathomable Workshop](https://adventofcode.com/2026/day/12) | [:package:](/doc/themes.md#logistics) | :star2: :star2: | [day_12.clj](/src/aoc/year_2026/day_12.clj) | [dynamic-programming](/doc/tags/dynamic-programming.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [recursion](/doc/tags/recursion.md) |
 
 <a id="xl"></a>

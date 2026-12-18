@@ -3,7 +3,7 @@
   :jvm "OpenJDK 64-Bit Server VM 25.0.5.1",
   :clojure "1.12.2",
   :cpus 20,
-  :updated "2026-12-09"},
+  :updated "2026-12-18"},
  :results
  {[2015 1]
   {:mean-ms 1.1284,
@@ -679,4 +679,11 @@
    :min-ms 404.4037,
    :max-ms 459.6227,
    :samples 3,
+   :method :sampled},
+  [2026 12]
+  {:mean-ms 145.0614,
+   :median-ms 140.2537,
+   :min-ms 137.9963,
+   :max-ms 155.6438,
+   :samples 5,
    :method :sampled}}}
