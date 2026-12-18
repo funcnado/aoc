@@ -54,4 +54,4 @@
 (rcf/tests
  (or (not (io/input-exists? 2026 4))
      (= (solve (io/read-input-data 2026 4))
-        [7960 1681])) := true)
+        [7835 1832])) := true)
