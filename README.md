@@ -24,13 +24,13 @@ Puzzle inputs under `resources/inputs/*.txt` are gitignored to respect Advent of
 * I've tried to document important pieces of the code, you can view the documentation in literate programming style with the command `clj -M:marginalia`.
 
 ## Progress
-### :star: 251/548 :dart: 297 :trophy: 126/274 :dart: 148
+### :star: 253/548 :dart: 295 :trophy: 127/274 :dart: 147
 
 Browse solutions: [By Difficulty](doc/difficulty.md) | [By Theme](doc/themes.md) | [By Tag](doc/tags/README.md) | [Benchmarks](doc/benchmarks.md)
 
 | Day | [2015](src/aoc/year_2015) | [2016](src/aoc/year_2016) | [2017](src/aoc/year_2017) | [2018](src/aoc/year_2018) | [2019](src/aoc/year_2019) | [2020](src/aoc/year_2020) | [2021](src/aoc/year_2021) | [2022](src/aoc/year_2022) | [2023](src/aoc/year_2023) | [2024](src/aoc/year_2024) | [2025](src/aoc/year_2025) | [2026](src/aoc/year_2026) |
 |:---:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| :star: | 26 | 28 | 22 | 11 | 8 | 24 | 22 | 22 | 20 | 24 | 24 | 20 |
+| :star: | 26 | 28 | 22 | 11 | 8 | 24 | 22 | 22 | 20 | 24 | 24 | 22 |
 | 1 | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: |
 | 2 | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: |
 | 3 | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: |
@@ -42,7 +42,7 @@ Browse solutions: [By Difficulty](doc/difficulty.md) | [By Theme](doc/themes.md)
 | 9 | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: |   |   | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: |
 | 10 | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: |   |   | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: |   | :1st_place_medal: | :1st_place_medal: | :1st_place_medal: |
 | 11 | :1st_place_medal: |   |   |   |   |   |   |   |   | :1st_place_medal: | :1st_place_medal: |   |
-| 12 | :1st_place_medal: |   |   |   |   | :1st_place_medal: |   |   |   |   | :1st_place_medal: |   |
+| 12 | :1st_place_medal: |   |   |   |   | :1st_place_medal: |   |   |   |   | :1st_place_medal: | :1st_place_medal: |
 | 13 |   |   |   |   |   |   |   |   |   |   | — | — |
 | 14 |   | :1st_place_medal: |   |   |   |   |   |   |   |   | — | — |
 | 15 |   |   |   |   |   |   |   |   |   |   | — | — |

@@ -2,7 +2,7 @@
 
 [Main Page](https://adventofcode.com/2026) | [Year 2015](/src/aoc/year_2015/) | [Year 2016](/src/aoc/year_2016/) | [Year 2017](/src/aoc/year_2017/) | [Year 2018](/src/aoc/year_2018/) | [Year 2019](/src/aoc/year_2019/) | [Year 2020](/src/aoc/year_2020/) | [Year 2021](/src/aoc/year_2021/) | [Year 2022](/src/aoc/year_2022/) | [Year 2023](/src/aoc/year_2023/) | [Year 2024](/src/aoc/year_2024/) | [Year 2025](/src/aoc/year_2025/) | 2026
 
-## :trophy: 20/24
+## :trophy: 22/24
 
 | Day | Theme | Difficulty | Stars | Links | Tags |
 |:---: | :---: | :---: | :---: | :---: | :----: |
@@ -16,3 +16,4 @@
 [Word Pass](https://adventofcode.com/2026/day/8)|[:lock:](/doc/themes.md#security)|:snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_08.clj](/src/aoc/year_2026/day_08.clj)|[formula](/doc/tags/formula.md), [math](/doc/tags/math.md), [recursion](/doc/tags/recursion.md), [string](/doc/tags/string.md)
 [Peaceful Parlor](http://www.adventofcode.com/2026/day/9)|[:computer:](/doc/themes.md#computers)|:snowflake: :snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_09.clj](/src/aoc/year_2026/day_09.clj)|[backtracking](/doc/tags/backtracking.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md)
 [Icy Expanse](https://adventofcode.com/2026/day/10)|[:compass:](/doc/themes.md#travel)|:snowflake: :snowflake: :snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_10.clj](/src/aoc/year_2026/day_10.clj)|[graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [matching](/doc/tags/matching.md), [search](/doc/tags/search.md), [slow](/doc/tags/slow.md)
+[Unfathomable Workshop](https://adventofcode.com/2026/day/12)|[:package:](/doc/themes.md#logistics)|:snowflake: :snowflake: :snowflake: :snowflake:|:star2: :star2:|[day_12.clj](/src/aoc/year_2026/day_12.clj)|[dynamic-programming](/doc/tags/dynamic-programming.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [recursion](/doc/tags/recursion.md)

@@ -1,4 +1,4 @@
-# Tag: `grid` (23)
+# Tag: `grid` (24)
 
 [Home](/README.md) | [All Tags](/doc/tags/README.md) | [By Difficulty](/doc/difficulty.md) | [By Theme](/doc/themes.md) | [Benchmarks](/doc/benchmarks.md)
 
@@ -27,3 +27,4 @@
 | [2026](/src/aoc/year_2026/) | 06 | [Obscured Airfield](http://www.adventofcode.com/2026/day/6) | [:compass:](/doc/themes.md#travel) | :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_06.clj](/src/aoc/year_2026/day_06.clj) | [geometry](/doc/tags/geometry.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [traversal](/doc/tags/traversal.md) |
 | [2026](/src/aoc/year_2026/) | 09 | [Peaceful Parlor](http://www.adventofcode.com/2026/day/9) | [:computer:](/doc/themes.md#computers) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_09.clj](/src/aoc/year_2026/day_09.clj) | [backtracking](/doc/tags/backtracking.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md) |
 | [2026](/src/aoc/year_2026/) | 10 | [Icy Expanse](https://adventofcode.com/2026/day/10) | [:compass:](/doc/themes.md#travel) | :snowflake: :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_10.clj](/src/aoc/year_2026/day_10.clj) | [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [matching](/doc/tags/matching.md), [search](/doc/tags/search.md), [slow](/doc/tags/slow.md) |
+| [2026](/src/aoc/year_2026/) | 12 | [Unfathomable Workshop](https://adventofcode.com/2026/day/12) | [:package:](/doc/themes.md#logistics) | :snowflake: :snowflake: :snowflake: :snowflake: | :star2: :star2: | [day_12.clj](/src/aoc/year_2026/day_12.clj) | [dynamic-programming](/doc/tags/dynamic-programming.md), [graph](/doc/tags/graph.md), [grid](/doc/tags/grid.md), [jaal](/doc/tags/jaal.md), [recursion](/doc/tags/recursion.md) |
